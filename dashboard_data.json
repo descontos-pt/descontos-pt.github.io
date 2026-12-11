@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-11T07:50:52.898Z",
-  "updated_at_pt": "11/12/2026, 07:50:52",
+  "updated_at": "2026-12-11T08:10:52.754Z",
+  "updated_at_pt": "11/12/2026, 08:10:52",
   "discord": {
     "name": "DescontosPT.pt",
     "guild_id": "1566025491297730603",
     "members": 7,
-    "online": 4,
+    "online": 3,
     "status": "online"
   },
   "shopify": {
@@ -39,7 +39,7 @@
       "discord-bot": "online"
     },
     "disk_free": "15G",
-    "mem_free": "20Gi",
+    "mem_free": "19Gi",
     "network": "OK"
   }
 }
