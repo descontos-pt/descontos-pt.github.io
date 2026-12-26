@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<!-- Google Tag (gtag.js) GA4 & GTM -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0RQ6J310VG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0RQ6J310VG');
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GN8283Q"></script>
+<meta charset="UTF-8"/>
+<meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dryvo lança o Radar: a app que indica vagas de estacionamento livres ao instante | Descontos PT</title>
+<meta name="description" content="A nova funcionalidade da Dryvo avisa em tempo real onde surgem lugares de estacionamento, facilitando a vida dos condutores em Portugal."/>
+<meta name="robots" content="index, follow"/>
+<meta name="google-site-verification" content="-yT-AuIAjHED98mj0rGiJLF47AGgtcY5w-Jc3wNH540"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="manifest" href="/manifest.json"/>
+<meta name="theme-color" content="#ff6a00"/>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
+<link rel="canonical" href="https://descontospt.pt/noticias/nova-app-portuguesa-chega-com-funcionalidade/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:locale" content="pt_PT"/>
+<meta property="og:title" content="Dryvo lança o Radar: a app que indica vagas de estacionamento livres ao instante"/>
+<meta property="og:description" content="A nova funcionalidade da Dryvo avisa em tempo real onde surgem lugares de estacionamento, facilitando a vida dos condutores em Portugal."/>
+<meta property="og:url" content="https://descontospt.pt/noticias/nova-app-portuguesa-chega-com-funcionalidade/"/>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
+     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/c.css?v=5ea080ff87">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-topbar">
+        <a class="wa-channel-pill" href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">🟢 Canal WhatsApp</a>
+        <div class="header-actions">
+          <button class="darkbtn" id="darkbtn" title="Modo claro/escuro">🌙</button>
+          <button class="menubtn" id="menubtn" onclick="toggleHeaderMenu(this)" aria-label="Abrir Menu" aria-expanded="false"><span class="menu-icon">☰</span><span class="menu-label">Menu</span></button>
+        </div>
+      </div>
+      <div class="logo"><a href="../../" class="px-brand" aria-label="Descontos PT"><img src="/mascot.png" width="36" height="36" alt=""><span>Descontos<b>PT</b><i>.PT</i></span></a></div>
+      <div class="tag">As melhores ofertas da Amazon e AliExpress em Portugal 🔥</div>
+      <div class="header-collapsible" id="header-menu">
+        
+      <nav class="topnav">
+        <a href="../../">🔥 Melhores Ofertas</a>
+        <a href="../../categoria/">🗂️ Categorias</a>
+        <a href="../../noticias/">📰 Notícias Tech</a>
+        <a href="../../guias/">📚 Guias de Poupança</a>
+        <a href="../../artigos/">🛡️ Segurança &amp; Golpes</a>
+        <a href="../../recomendados/">🎁 Recomendados</a>
+        <a href="../../subscreve/">📩 Newsletter</a>
+        <a href="../../sobre/">ℹ️ Sobre Nós</a>
+        <a href="../../como-funciona/">📈 Como Funciona</a>
+      </nav>
+      </div>
+    </header>
+
+    
+    <style>
+  .nr-live{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;padding:14px 18px;margin:6px 0 22px;box-shadow:var(--shadow,0 4px 14px rgba(0,0,0,.05));}
+  .nr-live-dot{width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:nrPulse 1.6s infinite;flex:none;}
+  @keyframes nrPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+  @media (prefers-reduced-motion:reduce){.nr-live-dot{animation:none}}
+  .nr-live-txt{flex:1;min-width:220px;}
+  .nr-live-k{display:block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#dc2626;text-transform:uppercase;}
+  .nr-live-t{display:block;font-weight:700;color:var(--text,#0f172a);text-decoration:none;line-height:1.35;margin-top:2px;}
+  .nr-live-t:hover{text-decoration:underline;}
+  .nr-live-btn{background:var(--accent,#ff5500);color:#fff!important;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:10px;text-decoration:none;white-space:nowrap;}
+  .nr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px;}
+  .nr-head h2{font-size:clamp(22px,3.2vw,32px);line-height:1.15;margin:0;text-wrap:balance;color:var(--text,#0f172a);}
+  .nr-head p{margin:6px 0 0;color:var(--muted,#64748b);font-size:14.5px;max-width:58ch;}
+  .nr-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .nr-chip{border:1px solid var(--line,#e2e8f0);background:var(--card,#fff);color:var(--text,#334155);font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:999px;cursor:pointer;letter-spacing:.02em;}
+  .nr-chip.active,.nr-chip:hover{background:#0f172a;color:#fff;border-color:#0f172a;}
+  .nr-chip:focus-visible{outline:2px solid var(--accent,#ff5500);outline-offset:2px;}
+  .nr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+  .nr-card{display:flex;flex-direction:column;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text,#0f172a);transition:transform .15s ease,box-shadow .15s ease;}
+  .nr-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,42,.10);}
+  .nr-card:focus-visible{outline:2px solid var(--accent,#ff5500);outline-offset:2px;}
+  .nr-card-img{aspect-ratio:16/9;background:#f1f5f9;overflow:hidden;}
+  .nr-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .nr-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .nr-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .nr-tag{font-size:10.5px;font-weight:900;letter-spacing:.07em;padding:3px 9px;border-radius:7px;border:1px solid;}
+  .nr-time{font-size:12px;color:var(--muted,#64748b);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .nr-time::before{content:"🕒 ";}
+  .nr-card-title{font-size:16px;line-height:1.3;margin:0;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .nr-card-desc{font-size:13.5px;line-height:1.5;color:var(--muted,#64748b);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .nr-card-foot{margin-top:auto;font-size:12px;color:var(--muted,#94a3b8);padding-top:6px;}
+  @media(min-width:900px){.nr-card--feat{grid-column:span 2;flex-direction:row;}.nr-card--feat .nr-card-img{aspect-ratio:auto;flex:1.15;min-height:240px;}.nr-card--feat .nr-card-body{flex:1;padding:22px;}.nr-card--feat .nr-card-title{font-size:21px;}.nr-card--feat .nr-card-desc{-webkit-line-clamp:7;font-size:14.5px;}}
+  .nr-article{max-width:760px;margin:0 auto;}
+  .nr-crumb{font-size:13.5px;color:var(--muted,#64748b);margin:4px 0 16px;}
+  .nr-crumb a{color:inherit;text-decoration:none;}
+  .nr-crumb a:hover{text-decoration:underline;}
+  .nr-figure{margin:0 0 20px;border-radius:16px;overflow:hidden;border:1px solid var(--line,#e2e8f0);box-shadow:0 10px 28px rgba(15,23,42,.10);}
+  .nr-figure img{width:100%;max-height:420px;object-fit:cover;display:block;}
+  .nr-figure figcaption{background:#0f172a;color:#e2e8f0;font-size:12px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;}
+  .nr-article h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:12px 0 10px;text-wrap:balance;}
+  .nr-meta{color:var(--muted,#64748b);font-size:14px;margin-bottom:22px;}
+  .nr-meta a{color:inherit;}
+  .nr-article p,.nr-article li{font-size:17px;line-height:1.75;}
+  .nr-article .article-hero,.nr-article .article-hero-img{display:none;} /* o cabeçalho novo já mostra a imagem e a fonte */
+  .nr-related{margin-top:40px;border-top:1px solid var(--line,#e2e8f0);padding-top:24px;}
+</style>
+    <article class="article nr-article">
+      <nav class="nr-crumb" aria-label="Caminho"><a href="../../">Início</a> › <a href="../">Notícias</a></nav>
+      
+      <figure class="nr-figure">
+        <img src="/img/news/nova-app-portuguesa-chega-com-funcionalidade.jpg" alt="Dryvo lança o Radar: a app que indica vagas de estacionamento livres ao instante">
+        <figcaption><span>Imagem: 4gnews</span><span>Radar Descontos PT</span></figcaption>
+      </figure>
+      <span class="nr-tag" style="color:#1d4ed8;background:#dbeafe;border-color:#1d4ed833">GADGETS</span>
+      <h1>Dryvo lança o Radar: a app que indica vagas de estacionamento livres ao instante</h1>
+      <div class="nr-meta"><time class="nr-time" data-ts="1797109220439" data-exact="1" datetime="2026-12-12T21:00:20.439Z">12 de dezembro de 2026</time> · 5 min de leitura · Redação Descontos PT · Fonte: <a href="https://4gnews.pt/nova-app-portuguesa-chega-com-funcionalidade-genial-que-resolve-problema-diario-dos-condutores-portugueses/" target="_blank" rel="noopener nofollow">4gnews</a></div>
+      <figure class="article-hero"><img class="article-hero-img" src="/img/news/nova-app-portuguesa-chega-com-funcionalidade.jpg" alt="Dryvo lança o Radar: a app que indica vagas de estacionamento livres ao instante"><figcaption class="img-credit">Imagem: 4gnews</figcaption></figure>
+<p>Se já passaste horas a procurar um espaço para estacionar nas ruas de Lisboa ou do Porto, a última novidade da Dryvo pode mudar esse cenário. A empresa portuguesa lançou o “Radar”, uma funcionalidade integrada na sua aplicação gratuita que sinaliza, no mapa, os lugares que acabaram de ficar disponíveis nas imediações do utilizador. Para quem compra tecnologia e procura soluções que realmente poupem tempo e stress, esta ferramenta chega num momento em que a mobilidade urbana está a tornar‑se cada vez mais desafiante.</p>
+
+<h2>O que precisas de saber</h2>
+<ul>
+  <li>O Radar funciona em tempo real, mostrando no ecrã do teu telemóvel as vagas que foram libertadas a poucos metros de ti.</li>
+  <li>A informação provém de sensores instalados em parques e de utilizadores que partilham a sua localização ao sair de um lugar.</li>
+  <li>A aplicação Dryvo está disponível gratuitamente nas lojas Google Play e App Store, compatível com Android 8.0+ e iOS 13+.</li>
+  <li>É necessário ter o GPS ativado e conceder permissões de localização para que o Radar funcione corretamente.</li>
+  <li>A app também oferece alertas sonoros e vibração para que não percas a oportunidade de estacionar.</li>
+</ul>
+
+<h2>Análise: prós, contras e alternativas no mercado português</h2>
+<p><strong>Prós</strong></p>
+<ul>
+  <li><strong>Atualização instantânea</strong>: ao contrário de outras soluções que mostram vagas ocupadas, o Radar indica apenas os lugares que acabaram de ficar livres, reduzindo o tempo de procura.</li>
+  <li><strong>Gratuita e sem anúncios intrusivos</strong>: a Dryvo não cobra subscrições e mantém a experiência limpa.</li>
+  <li><strong>Integração com outras funcionalidades</strong>: a app ainda permite reservar lugares em parques pagos e receber notificações de limites de velocidade.</li>
+  <li><strong>Contribuição da comunidade</strong>: os utilizadores que partilham a sua posição ajudam a melhorar a precisão do mapa.</li>
+</ul>
+
+<p><strong>Contras</strong></p>
+<ul>
+  <li>Depende de uma base de utilizadores suficientemente grande; em áreas menos movimentadas a cobertura pode ser limitada.</li>
+  <li>O consumo de bateria pode aumentar ao manter o GPS ativo por longos períodos.</li>
+  <li>Alguns sensores de parques ainda não estão integrados, o que pode deixar “buracos” no mapa.</li>
+</ul>
+
+<p><strong>Alternativas</strong></p>
+<ul>
+  <li><em>Google Maps</em> e <em>Waze</em> oferecem indicações de estacionamento, mas geralmente mostram vagas ocupadas ou áreas de estacionamento geral, sem a atualização de libertação em tempo real.</li>
+  <li>Aplicações locais como <em>Parque.pt</em> concentram‑se em parques pagos e não têm a mesma cobertura de ruas.</li>
+</ul>
+
+<p>Do ponto de vista de consumo inteligente, a escolha do telemóvel que vais usar com o Radar é crucial. Um dispositivo com GPS preciso, boa autonomia e suporte a atualizações regulares garante que a aplicação funciona sem falhas. Em Portugal, os smartphones com melhor relação qualidade/preço costumam ser encontrados nas lojas online da Amazon Espanha (com portes gratuitos a partir de determinado valor) ou no programa AliExpress Choice, que inclui o IVA IOSS e devoluções simplificadas.</p>
+
+<table>
+  <tr><th>Modelo</th><th>Principais características</th><th>Onde comprar (recomendado)</th></tr>
+  <tr><td><a href="https://www.amazon.es/s?k=Samsung%20Galaxy%20A54%205G&tag=descontoseopo-21" target="_blank" rel="sponsored noopener nofollow">Samsung Galaxy A54 5G</a></td><td>Processador Exynos, bateria 5000 mAh, GPS de alta precisão, ecrã Super AMOLED de 6,5"</td><td>Amazon Espanha</td></tr>
+  <tr><td><a href="https://www.amazon.es/s?k=Apple%20iPhone%2015&tag=descontoseopo-21" target="_blank" rel="sponsored noopener nofollow">Apple iPhone 15</a></td><td>Chip A16 Bionic, suporte a iOS 17, GPS dual‑frequency, bateria otimizada</td><td>Apple Store (com garantia de 3 anos na UE)</td></tr>
+  <tr><td><a href="https://www.amazon.es/s?k=Xiaomi%2013%20Lite&tag=descontoseopo-21" target="_blank" rel="sponsored noopener nofollow">Xiaomi 13 Lite</a></td><td>Snapdragon 7 Gen 2, bateria 4700 mAh, ecrã AMOLED de 6,4", preço competitivo</td><td>AliExpress Choice</td></tr>
+</table>
+
+<p>Todos estes modelos beneficiam da garantia legal de três anos prevista na UE, o que significa que, caso surja algum defeito de fabrico, poderás recorrer ao suporte do vendedor ou do fabricante sem custos adicionais. Ao comprar, verifica se o vendedor indica claramente a cobertura da garantia e se oferece devolução gratuita dentro do prazo legal.</p>
+
+<h2>Vale a pena?</h2>
+<p>Se passas regularmente por zonas urbanas com grande procura de estacionamento, o Radar da Dryvo representa um investimento de tempo quase nulo – a aplicação é gratuita e a única despesa potencial é a energia que o teu telemóvel consome. Para quem já possui um telemóvel compatível, não há razão para não experimentar a funcionalidade. Mesmo em cidades menores, a comunidade de utilizadores tende a crescer, melhorando a precisão ao longo do tempo.</p>
+<p>Para quem ainda está à procura de um novo telemóvel, escolher um modelo com boa autonomia e GPS avançado garante que a experiência com o Radar será fluida. Os três dispositivos listados acima oferecem um equilíbrio entre preço, desempenho e suporte pós‑venda, tornando‑os escolhas sensatas para quem deseja otimizar a mobilidade urbana.</p>
+
+<h2>Conclusão e conselho de compra acionável</h2>
+<p>Em resumo, o Radar da Dryvo surge como uma solução prática e sem custos para um dos maiores incómodos dos condutores portugueses: a falta de vagas de estacionamento. A aplicação funciona melhor quando combinada com um telemóvel que ofereça GPS preciso e bateria duradoura. Se ainda não tens um aparelho com estas características, considera adquirir um dos modelos recomendados – o Samsung Galaxy A54 5G, o Apple iPhone 15 ou o Xiaomi 13 Lite – em plataformas confiáveis como a Amazon Espanha ou o AliExpress Choice, garantindo a cobertura da garantia de três anos e a possibilidade de devolução fácil.</p>
+<p>Instala a Dryvo, ativa o Radar e começa a poupar minutos preciosos nas tuas deslocações diárias. A tecnologia está a teu favor; basta escolher o equipamento certo e tirar partido das ferramentas gratuitas que surgem no mercado português.</p>
+<p class="news-source"><strong>Fonte:</strong> <a href="https://4gnews.pt/nova-app-portuguesa-chega-com-funcionalidade-genial-que-resolve-problema-diario-dos-condutores-portugueses/" target="_blank" rel="noopener nofollow">4gnews</a> · <strong>Imagem:</strong> 4gnews (via feed RSS). Este artigo é uma reescrita própria em pt-PT com contexto para o mercado português.</p>
+      
+  <div class="recomenda-box">
+    <div class="recomenda-tag">🏷️ Descontos PT Recomenda</div>
+    <div class="recomenda-inner">
+      <a class="recomenda-img" href="../../d/fzwg47.html"><img loading="lazy" src="https://m.media-amazon.com/images/I/61Uy28HtGHL._SL500_.jpg" alt="Xmenha Auscultadores invisíveis Bluetooth para dormir, sem fios, orelhas pequena"></a>
+      <div class="recomenda-info">
+        <a class="recomenda-title" href="../../d/fzwg47.html">Xmenha Auscultadores invisíveis Bluetooth para dormir, sem fios, orelhas pequenas, dormir de lado, sem fios, para dormir de lado, cancelamento de ruído, auscultadores para dormir</a>
+        <div class="recomenda-prices"><span class="recomenda-new">21,57€</span><span class="recomenda-old">55,90€</span><span class="recomenda-disc">-61%</span></div>
+        <a class="recomenda-btn" href="https://www.amazon.es/dp/B0H5QKBKMD?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta na loja →</a>
+      </div>
+    </div>
+  </div>
+
+      <div class="nr-related">
+        <div class="sectionh">📰 Mais notícias do radar</div>
+        <div class="nr-grid" style="margin-top:16px;">
+          
+    <a class="nr-card" href="../hp-quer-levar-a-ia-a-todos-os-locais-de/" data-category="💻 Informática &amp; PC">
+      <div class="nr-card-img"><img loading="lazy" src="/img/news/hp-quer-levar-a-ia-a-todos-os-locais-de.jpg" alt="HP traz IA para todos os escritórios: novidades que podem mudar a tua compra de tecnologia em Portugal"></div>
+      <div class="nr-card-body">
+        <div class="nr-card-top">
+          <span class="nr-tag" style="color:#0f766e;background:#ccfbf1;border-color:#0f766e33">INFORMÁTICA</span>
+          <time class="nr-time" data-ts="1797541284419" data-exact="1" datetime="2026-12-17T21:01:24.419Z">17 de dezembro de 2026</time>
+        </div>
+        <h3 class="nr-card-title">HP traz IA para todos os escritórios: novidades que podem mudar a tua compra de tecnologia em Portugal</h3>
+        <p class="nr-card-desc">A HP apresentou, na HP Amplify Conference, novos PCs, impressoras e soluções de IA, oferecendo opções para empresas e consumidores que buscam eficiência e segurança.</p>
+        <div class="nr-card-foot">Fonte: Pplware · 5 min de leitura</div>
+      </div>
+    </a>
+    <a class="nr-card" href="../action-gadgets-de-menos-de-10-que-vao-fazer-o/" data-category="📱 Gadgets &amp; Mobile">
+      <div class="nr-card-img"><img loading="lazy" src="/img/news/action-gadgets-de-menos-de-10-que-vao-fazer-o.jpg" alt="Gadgets abaixo de 10 € para animar a noite de Natal até à hora das prendas"></div>
+      <div class="nr-card-body">
+        <div class="nr-card-top">
+          <span class="nr-tag" style="color:#1d4ed8;background:#dbeafe;border-color:#1d4ed833">GADGETS</span>
+          <time class="nr-time" data-ts="1797541280956" data-exact="1" datetime="2026-12-17T21:01:20.956Z">17 de dezembro de 2026</time>
+        </div>
+        <h3 class="nr-card-title">Gadgets abaixo de 10 € para animar a noite de Natal até à hora das prendas</h3>
+        <p class="nr-card-desc">Descobre pequenas tecnologias baratas que mantêm a família entretida entre a ceia e a troca de presentes.</p>
+        <div class="nr-card-foot">Fonte: 4gnews · 5 min de leitura</div>
+      </div>
+    </a>
+    <a class="nr-card" href="../como-um-relogio-de-pulso-ajudou-a-salvar-a/" data-category="💻 Informática &amp; PC">
+      <div class="nr-card-img"><img loading="lazy" src="/img/news/como-um-relogio-de-pulso-ajudou-a-salvar-a.jpg" alt="O relógio que salvou a Apollo 13: lições para quem compra tecnologia em Portugal"></div>
+      <div class="nr-card-body">
+        <div class="nr-card-top">
+          <span class="nr-tag" style="color:#0f766e;background:#ccfbf1;border-color:#0f766e33">INFORMÁTICA</span>
+          <time class="nr-time" data-ts="1797526887769" data-exact="1" datetime="2026-12-17T17:01:27.769Z">17 de dezembro de 2026</time>
+        </div>
+        <h3 class="nr-card-title">O relógio que salvou a Apollo 13: lições para quem compra tecnologia em Portugal</h3>
+        <p class="nr-card-desc">Descobre como um Omega Speedmaster ajudou a NASA e o que isso significa para escolher o teu próximo relógio com garantia e bom preço.</p>
+        <div class="nr-card-foot">Fonte: Pplware · 5 min de leitura</div>
+      </div>
+    </a>
+        </div>
+      </div>
+    </article>
+    <script>
+(function(){
+  var now=Date.now(), d0=new Date(); d0.setHours(0,0,0,0);
+  var hoje=d0.getTime(), ontem=hoje-864e5;
+  var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  function hm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  document.querySelectorAll('.nr-time[data-ts]').forEach(function(el){
+    var ts=+el.getAttribute('data-ts'), exact=el.getAttribute('data-exact')==='1';
+    if(!ts) return; var d=new Date(ts), diff=now-ts, t;
+    if(exact && diff>=0 && diff<36e5) t='Há '+Math.max(1,Math.round(diff/6e4))+' min';
+    else if(ts>=hoje) t=exact?'Hoje, '+hm(d):'Hoje';
+    else if(ts>=ontem) t=exact?'Ontem, '+hm(d):'Ontem';
+    else if(diff<7*864e5) t='Há '+Math.max(2,Math.floor((hoje-ts)/864e5)+1)+' dias';
+    else t=d.getDate()+' '+meses[d.getMonth()]+' '+d.getFullYear();
+    el.textContent=t; el.title=d.toLocaleString('pt-PT');
+  });
+})();
+</script>
+
+    
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Sobre o Descontos PT</h4>
+          <p>Monitorizamos descontos, notícias tech e histórico de preços em Portugal. Registamos o preço de cada artigo sempre que o encontramos, para se perceber quando um desconto é real.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação Rápida</h4>
+          <ul>
+            <li><a href="../../">🔥 Melhores Ofertas</a></li>
+            <li><a href="../../categoria/">🗂️ Ofertas por Categoria</a></li>
+            <li><a href="../../noticias/">📰 Notícias Tech</a></li>
+            <li><a href="../../guias/">📚 Guias de Poupança</a></li>
+            <li><a href="../../artigos/">🛡️ Segurança &amp; Golpes</a></li>
+            <li><a href="../../recomendados/">🎁 Produtos Recomendados</a></li>
+            <li><a href="../../como-funciona/">📈 Metodologia de Preços</a></li>
+            <li><a href="../../sobre/">ℹ️ Sobre Nós</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Comunidade &amp; Redes</h4>
+          <ul>
+            <li><a href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">🟢 Canal no WhatsApp</a></li>
+            <li><a href="https://t.me/DescontosPT_pt" target="_blank" rel="noopener">📢 Canal no Telegram</a></li>
+            <li><a href="https://t.me/+P8kL0G8M5Xw4Zjdk" target="_blank" rel="noopener">💬 Grupo de Chat Telegram</a></li>
+            <li><a href="https://www.threads.net/@descontospontuais" target="_blank" rel="noopener">🧵 Seguir no Threads</a></li>
+            <li><a href="https://instagram.com/" target="_blank" rel="noopener">📸 Instagram</a></li>
+            
+            <li><a href="https://tipme.to/smmc_pro" target="_blank" rel="noopener">❤️ Apoiar o projeto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>📩 Newsletter</h4>
+          <p style="font-size:13px;margin-bottom:8px;">As melhores ofertas da semana, direto ao email. Sem spam.</p>
+          <form id="newsletter-form" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
+              style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
+            <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
+          </form>
+          <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto &amp; Legal</h4>
+          <ul>
+            <li><a href="mailto:contacto@descontospt.pt">✉️ contacto@descontospt.pt</a></li>
+            <li><a href="../../privacy-policy/">🔒 Política de Privacidade</a></li>
+            <li><a href="../../terms-of-service/">⚖️ Termos e Condições</a></li>
+            <li><a href="../../cookies/">🍪 Política de Cookies</a></li>
+          </ul>
+          <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" aria-label="Livro de Reclamações Eletrónico" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border-radius:8px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;text-decoration:none;font-size:11.5px;font-weight:700;line-height:1.2;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#dc2626;color:#fff;font-size:10px;font-weight:900;">LR</span>
+            <span>Livro de Reclamações<br><span style="font-size:10px;font-weight:500;color:#475569;">livroreclamacoes.pt</span></span>
+          </a>
+          <p style="margin-top:10px;font-size:12px;color:var(--muted);">Agregador independente com links de afiliado (sem venda direta). Podemos receber uma comissão por compras qualificadas, sem custo extra para ti. Por proteção de dados, a identificação fiscal/legal completa do responsável é facultada mediante pedido para contacto@descontospt.pt ou em contexto de faturação/parcerias.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras.</p>
+      </div>
+    </footer>
+
+    <!-- Banner de Consentimento de Cookies e Privacidade (RGPD / Google AdSense) -->
+    <div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Aviso de Cookies e Privacidade">
+      <div class="cookie-text">
+        🍪 <strong>A tua privacidade é prioridade:</strong> Utilizamos cookies essenciais, analíticos e de publicidade (incluindo <strong>Google AdSense</strong>) para personalizar anúncios e garantir a melhor experiência de poupança em conformidade com o RGPD. Consulta a nossa <a href="../../privacy-policy/">Política de Privacidade</a>.
+      </div>
+      <div class="cookie-actions">
+        <button id="cookie-accept" class="cookie-btn-accept">Aceitar Todos</button>
+        <button id="cookie-essential" class="cookie-btn-essential">Apenas Essenciais</button>
+      </div>
+    </div>
+    <script>
+      (function(){
+        try {
+          var consent = localStorage.getItem('descontos_cookie_consent');
+          var el = document.getElementById('cookie-consent');
+          if (!consent && el) {
+            el.style.display = 'flex';
+            document.getElementById('cookie-accept').onclick = function() {
+              localStorage.setItem('descontos_cookie_consent', 'all');
+              el.style.display = 'none';
+            };
+            document.getElementById('cookie-essential').onclick = function() {
+              localStorage.setItem('descontos_cookie_consent', 'essential');
+              el.style.display = 'none';
+            };
+          }
+        } catch(e) {}
+      })();
+      (function(){
+        document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            var statusEl = form.querySelector('.nl-status') || form.querySelector('#newsletter-msg') || document.getElementById('newsletter-msg');
+            var emailInput = form.querySelector('input[type="email"]') || document.getElementById('newsletter-email');
+            var nameInput = form.querySelector('input[name="nome"]');
+            var hpInput = form.querySelector('input[name="hp"]');
+
+            var email = emailInput ? emailInput.value.trim() : '';
+            var nome = nameInput ? nameInput.value.trim() : '';
+            var hp = hpInput ? hpInput.value.trim() : '';
+
+            if (!email) return;
+
+            if (statusEl) {
+              statusEl.style.display = 'block';
+              statusEl.style.color = 'var(--muted)';
+              statusEl.textContent = '⏳ A registar subscrição...';
+            }
+
+            fetch('https://go.descontospt.pt/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, nome: nome, hp: hp, source: 'descontospt-site' })
+            }).then(function(r){
+              return r.json().catch(function(){ return { ok: r.ok }; });
+            }).then(function(data){
+              if (data && data.ok) {
+                if (statusEl) {
+                  statusEl.style.color = '#10b981';
+                  statusEl.textContent = '✅ Subscrição confirmada com sucesso! A próxima edição chega à sexta-feira.';
+                }
+                form.reset();
+              } else {
+                throw new Error((data && data.error) || 'Falha ao subscrever');
+              }
+            }).catch(function(err){
+              if (statusEl) {
+                statusEl.style.color = '#ef4444';
+                statusEl.textContent = '❌ ' + (err.message || 'Erro ao processar. Tenta novamente.');
+              }
+            });
+          });
+        });
+      })();
+    </script>
+  </div>
+<script>
+  function toggleHeaderMenu(btn){
+    var b=btn||document.getElementById('menubtn');
+    var m=document.getElementById('header-menu');
+    if(!b||!m)return;
+    var open=m.classList.toggle('open');
+    b.classList.toggle('active',open);
+    b.setAttribute('aria-expanded',open?'true':'false');
+    var icon=b.querySelector('.menu-icon');
+    var lbl=b.querySelector('.menu-label');
+    if(icon)icon.textContent=open?'✕':'☰';
+    if(lbl)lbl.textContent=open?'Fechar':'Menu';
+  }
+  window.toggleHeaderMenu=toggleHeaderMenu;
+  var darkbtn=document.getElementById('darkbtn');
+  function setDark(on){document.documentElement.classList.toggle('dark',on);darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
+  setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
+  if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};
+</script>
+</body>
+</html>
