@@ -621,9 +621,9 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important;}
 
   :root{
     --bg:#f8fafc; --card:#ffffff; --card-sub:#f1f5f9;
-    --accent:#0284c7; --accent2:#0369a1; --accent-light:rgba(2,132,199,.08);
-    --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --imgbg:#ffffff;
-    --navy:#0f172a; --navy2:#1e293b; --cta:#0284c7;
+    --accent:#0369a1; --accent2:#075985; --accent-light:rgba(2,132,199,.08);
+    --text:#0f172a; --muted:#475569; --line:#e2e8f0; --imgbg:#ffffff;
+    --navy:#0f172a; --navy2:#1e293b; --cta:#0369a1;
     --shadow:0 1px 2px rgba(15,23,42,.05); --shadow-hover:0 10px 24px rgba(15,23,42,.10);
   }
   html.dark{
@@ -962,4 +962,5 @@ html:not(.dark) .imgwrap img,html:not(.dark) .hx-rank-item img,html:not(.dark) .
 .nl-legal{font-size:11.5px;line-height:1.4;color:var(--muted,#64748b);margin:6px 0 0;width:100%}
 .nl-legal a{color:inherit;text-decoration:underline}
 html.dp-sem-transicoes,html.dp-sem-transicoes *,html.dp-sem-transicoes *::before,html.dp-sem-transicoes *::after{transition:none!important}
+main{display:block}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
