@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -203,30 +247,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>Manter o controlo das tuas subscrições não tem de ser complicado. Faz um inventário regular, cancela imediatamente as que não precisas, marca lembretes antes de períodos gratuitos terminarem e estabelece uma revisão mensal. Assim, evitarás a fuga silenciosa de dinheiro e garantirás que cada euro gasto corresponde a um serviço que realmente utilizas.</p>
       
     <div class="sectionh">🛒 Ofertas em destaque de hoje</div>
-    <div class="article-deals"><a class="adeal" href="../../d/1sd2zuj.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DLGZCY59.01.LZZZZZZZ.jpg" alt="Swarovski Idyllia Colección"><span class="adeal-disc">-61%</span></div>
-    <div class="adeal-t">Swarovski Idyllia Colección</div>
-    <div class="adeal-p"><span class="adeal-new">71,78€</span><span class="adeal-old">181,95€</span></div>
-  </a><a class="adeal" href="../../d/kwc6eq.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DFWHDCZH.01.LZZZZZZZ.jpg" alt="Remigton NE3890 Corta-pelos nariz e orelhas, 2 acessórios, cortador de precisão,"><span class="adeal-disc">-36%</span></div>
-    <div class="adeal-t">Remigton NE3890 Corta-pelos nariz e orelhas, 2 acessórios, corta</div>
-    <div class="adeal-p"><span class="adeal-new">10,38€</span><span class="adeal-old">16,16€</span></div>
-  </a><a class="adeal" href="../../d/1485j5d.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B00X9WDJBI.01.LZZZZZZZ.jpg" alt="L'Oréal Paris Revitalift Laser Creme de dia n.º 1, antienvelhecimento"><span class="adeal-disc">-49%</span></div>
-    <div class="adeal-t">L'Oréal Paris Revitalift Laser Creme de dia n.º 1, antienvelheci</div>
-    <div class="adeal-p"><span class="adeal-new">11,44€</span><span class="adeal-old">22,26€</span></div>
-  </a><a class="adeal" href="../../d/cfqsyy.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CC9KVC6Q.01.LZZZZZZZ.jpg" alt="Calvin Klein Conjunto de 3 cuecas boxers para homem algodão elástico"><span class="adeal-disc">-41%</span></div>
-    <div class="adeal-t">Calvin Klein Conjunto de 3 cuecas boxers para homem algodão elás</div>
-    <div class="adeal-p"><span class="adeal-new">29,78€</span><span class="adeal-old">50,73€</span></div>
-  </a><a class="adeal" href="../../d/1exa8uq.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B01MXEBFDK.01.LZZZZZZZ.jpg" alt="Philips myLiving Runner Foco de interior com 3 luzes LED, 690 lúmenes, cor branc"><span class="adeal-disc">-36%</span></div>
-    <div class="adeal-t">Philips myLiving Runner Foco de interior com 3 luzes LED, 690 lú</div>
-    <div class="adeal-p"><span class="adeal-new">63,84€</span><span class="adeal-old">99,75€</span></div>
-  </a><a class="adeal" href="../../d/1ah98fl.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FWRVQXN5.01.LZZZZZZZ.jpg" alt="FILA Skye V Kids Sapatilhas Meninas"><span class="adeal-disc">-43%</span></div>
-    <div class="adeal-t">FILA Skye V Kids Sapatilhas Meninas</div>
-    <div class="adeal-p"><span class="adeal-new">31,61€</span><span class="adeal-old">55,90€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/19e31k3.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71cFuITH8kL._SL500_.jpg" alt="HEX BOTS Robotic Rhino Beetle, Autonomous Mechanic Insect Toys for Kids, Adjusta"><span class="adeal-disc">-54%</span></div>
+    <div class="adeal-t">HEX BOTS Robotic Rhino Beetle, Autonomous Mechanic Insect Toys f</div>
+    <div class="adeal-p"><span class="adeal-new">5,93€</span><span class="adeal-old">12,99€</span></div>
+  </a><a class="adeal" href="../../d/3l76ed.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71NsR7A5VaL._SL500_.jpg" alt="Tommy Hilfiger Packable Ivy Jacket Mw0mw40582 Outros casacos para homem (pack de"><span class="adeal-disc">-74%</span></div>
+    <div class="adeal-t">Tommy Hilfiger Packable Ivy Jacket Mw0mw40582 Outros casacos par</div>
+    <div class="adeal-p"><span class="adeal-new">51,76€</span><span class="adeal-old">199,90€</span></div>
+  </a><a class="adeal" href="../../d/1c3kimj.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81kyi7tGTtL._SL500_.jpg" alt="Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, presente para criança 4"><span class="adeal-disc">-64%</span></div>
+    <div class="adeal-t">Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, present</div>
+    <div class="adeal-p"><span class="adeal-new">5,58€</span><span class="adeal-old">15,55€</span></div>
+  </a><a class="adeal" href="../../d/1v9ocxp.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61MKdC2-gmL._SL500_.jpg" alt="KIKO Milano Micro Precision Eyebrow Pencil 02 Llondes e Redhaireds | Ponta de mi"><span class="adeal-disc">-55%</span></div>
+    <div class="adeal-t">KIKO Milano Micro Precision Eyebrow Pencil 02 Llondes e Redhaire</div>
+    <div class="adeal-p"><span class="adeal-new">5,00€</span><span class="adeal-old">10,99€</span></div>
+  </a><a class="adeal" href="../../d/3s6bdt.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/817ZmXpT13L._SL500_.jpg" alt="Charmofun Pista de Carros Flexível 5M, Pista de Carros para Crianças com 4 Carro"><span class="adeal-disc">-67%</span></div>
+    <div class="adeal-t">Charmofun Pista de Carros Flexível 5M, Pista de Carros para Cria</div>
+    <div class="adeal-p"><span class="adeal-new">12,34€</span><span class="adeal-old">36,99€</span></div>
+  </a><a class="adeal" href="../../d/1gfoaf2.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71r+7TX6ROL._SL500_.jpg" alt="Nova Amazon Alexa Tablet 11, 8 GB de RAM, 128 GB, ecrã espetacular de 2,5 K de 1"><span class="adeal-disc">-40%</span></div>
+    <div class="adeal-t">Nova Amazon Alexa Tablet 11, 8 GB de RAM, 128 GB, ecrã espetacul</div>
+    <div class="adeal-p"><span class="adeal-new">229,00€</span><span class="adeal-old">379,99€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

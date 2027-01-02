@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -181,30 +225,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       
     <div class="sectionh">🛒 Ofertas em destaque de hoje</div>
-    <div class="article-deals"><a class="adeal" href="../../d/1yj3oza.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B00X3M22GC.01.LZZZZZZZ.jpg" alt="WMF Gourmet Moedor para ervas aromáticas, aço inoxidável Cromargan, especiarias "><span class="adeal-disc">-22%</span></div>
-    <div class="adeal-t">WMF Gourmet Moedor para ervas aromáticas, aço inoxidável Cromarg</div>
-    <div class="adeal-p"><span class="adeal-new">14,51€</span><span class="adeal-old">18,65€</span></div>
-  </a><a class="adeal" href="../../d/13ldcil.html">
-    <div class="adeal-img"><img loading="lazy" src="https://ae-pic-a1.aliexpress-media.com/kf/S5df35cc4892b40b680854ccc85ebf180w.jpg" alt="Decoração de cabine de telefone de Natal com Papai Noel, boneco de neve e árvore"><span class="adeal-disc">-51%</span></div>
-    <div class="adeal-t">Decoração de cabine de telefone de Natal com Papai Noel, boneco </div>
-    <div class="adeal-p"><span class="adeal-new">6,24€</span><span class="adeal-old">12,80€</span></div>
-  </a><a class="adeal" href="../../d/valkmu.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51FF+Um5-0L._SL500_.jpg" alt="NYX Professional Makeup Epic Ink Liner, delineador líquido à prova de água com f"><span class="adeal-disc">-30%</span></div>
-    <div class="adeal-t">NYX Professional Makeup Epic Ink Liner, delineador líquido à pro</div>
-    <div class="adeal-p"><span class="adeal-new">7,05€</span><span class="adeal-old">10,11€</span></div>
-  </a><a class="adeal" href="../../d/pp3suw.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/710IegQv68L._SL500_.jpg" alt="Gladdon Bolsa de ombro para mulheres, bolsa de ombro, bolsa crossbody, pequena b"><span class="adeal-disc">-27%</span></div>
-    <div class="adeal-t">Gladdon Bolsa de ombro para mulheres, bolsa de ombro, bolsa cros</div>
-    <div class="adeal-p"><span class="adeal-new">19,22€</span><span class="adeal-old">26,42€</span></div>
-  </a><a class="adeal" href="../../d/142u2ak.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B09RSLTNX8.01.LZZZZZZZ.jpg" alt="Reusch Luvas de guarda-roupa, unissexo, com costura ao ar livre, corte sólido, a"><span class="adeal-disc">-29%</span></div>
-    <div class="adeal-t">Reusch Luvas de guarda-roupa, unissexo, com costura ao ar livre,</div>
-    <div class="adeal-p"><span class="adeal-new">12,49€</span><span class="adeal-old">17,59€</span></div>
-  </a><a class="adeal" href="../../d/d0ktf0.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B004ZC0SGA.01.LZZZZZZZ.jpg" alt="Rayher Caixa classificada com alça, sortido, 15,5 x 15,5 x 12,9 cm, 3 x 6 compar"><span class="adeal-disc">-33%</span></div>
-    <div class="adeal-t">Rayher Caixa classificada com alça, sortido, 15,5 x 15,5 x 12,9 </div>
-    <div class="adeal-p"><span class="adeal-new">7,52€</span><span class="adeal-old">11,17€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/6z4f29.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B09TW215N7.01.LZZZZZZZ.jpg" alt="Rowenta x Karl Lagerfeld Studio Dry, secador de cabelo, CV581LF0"><span class="adeal-disc">-24%</span></div>
+    <div class="adeal-t">Rowenta x Karl Lagerfeld Studio Dry, secador de cabelo, CV581LF0</div>
+    <div class="adeal-p"><span class="adeal-new">19,30€</span><span class="adeal-old">25,40€</span></div>
+  </a><a class="adeal" href="../../d/h4tlkd.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B08H8F74MW.01.LZZZZZZZ.jpg" alt="Ufesa CE7238 Cream Cafeteira expresso e cappuccino, vaporizador orientável, 20 b"><span class="adeal-disc">-22%</span></div>
+    <div class="adeal-t">Ufesa CE7238 Cream Cafeteira expresso e cappuccino, vaporizador </div>
+    <div class="adeal-p"><span class="adeal-new">50,41€</span><span class="adeal-old">64,54€</span></div>
+  </a><a class="adeal" href="../../d/1wzuzuy.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B08QV3V5Y4.01.LZZZZZZZ.jpg" alt="Tommy Hilfiger HW Bikini Uw0uw06640 Calzoncillo Mulher (Pack de 1)"><span class="adeal-disc">-41%</span></div>
+    <div class="adeal-t">Tommy Hilfiger HW Bikini Uw0uw06640 Calzoncillo Mulher (Pack de </div>
+    <div class="adeal-p"><span class="adeal-new">14,85€</span><span class="adeal-old">25,31€</span></div>
+  </a><a class="adeal" href="../../d/kex1tk.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61BCKnTvJDL._SL500_.jpg" alt="Merrell Vapor Glove 7 sapatilhas para homem | Sapatilhas de Trail Running"><span class="adeal-disc">-41%</span></div>
+    <div class="adeal-t">Merrell Vapor Glove 7 sapatilhas para homem | Sapatilhas de Trai</div>
+    <div class="adeal-p"><span class="adeal-new">70,50€</span><span class="adeal-old">120,00€</span></div>
+  </a><a class="adeal" href="../../d/ehp4c4.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B09D84Y44J.01.LZZZZZZZ.jpg" alt="REVLON PROFESSIONAL UniqOne Champô e condicionador de cabelo tudo em um, tratame"><span class="adeal-disc">-26%</span></div>
+    <div class="adeal-t">REVLON PROFESSIONAL UniqOne Champô e condicionador de cabelo tud</div>
+    <div class="adeal-p"><span class="adeal-new">9,29€</span><span class="adeal-old">12,51€</span></div>
+  </a><a class="adeal" href="../../d/1lhxlzf.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0D7Z9L61J.01.LZZZZZZZ.jpg" alt="Seiko Relógio Analógico para homem de Cuarzo com Correa em Nailon"><span class="adeal-disc">-21%</span></div>
+    <div class="adeal-t">Seiko Relógio Analógico para homem de Cuarzo com Correa em Nailo</div>
+    <div class="adeal-p"><span class="adeal-new">232,79€</span><span class="adeal-old">294,79€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

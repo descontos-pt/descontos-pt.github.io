@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -184,30 +228,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       
     <div class="sectionh">🛒 Ofertas em destaque de hoje</div>
-    <div class="article-deals"><a class="adeal" href="../../d/1c3kimj.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81kyi7tGTtL._SL500_.jpg" alt="Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, presente para criança 4"><span class="adeal-disc">-64%</span></div>
-    <div class="adeal-t">Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, present</div>
-    <div class="adeal-p"><span class="adeal-new">5,58€</span><span class="adeal-old">15,55€</span></div>
-  </a><a class="adeal" href="../../d/1v9ocxp.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61MKdC2-gmL._SL500_.jpg" alt="KIKO Milano Micro Precision Eyebrow Pencil 02 Llondes e Redhaireds | Ponta de mi"><span class="adeal-disc">-55%</span></div>
-    <div class="adeal-t">KIKO Milano Micro Precision Eyebrow Pencil 02 Llondes e Redhaire</div>
-    <div class="adeal-p"><span class="adeal-new">5,00€</span><span class="adeal-old">10,99€</span></div>
-  </a><a class="adeal" href="../../d/3s6bdt.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/817ZmXpT13L._SL500_.jpg" alt="Charmofun Pista de Carros Flexível 5M, Pista de Carros para Crianças com 4 Carro"><span class="adeal-disc">-67%</span></div>
-    <div class="adeal-t">Charmofun Pista de Carros Flexível 5M, Pista de Carros para Cria</div>
-    <div class="adeal-p"><span class="adeal-new">12,34€</span><span class="adeal-old">36,99€</span></div>
-  </a><a class="adeal" href="../../d/1gfoaf2.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71r+7TX6ROL._SL500_.jpg" alt="Nova Amazon Alexa Tablet 11, 8 GB de RAM, 128 GB, ecrã espetacular de 2,5 K de 1"><span class="adeal-disc">-40%</span></div>
-    <div class="adeal-t">Nova Amazon Alexa Tablet 11, 8 GB de RAM, 128 GB, ecrã espetacul</div>
-    <div class="adeal-p"><span class="adeal-new">229,00€</span><span class="adeal-old">379,99€</span></div>
-  </a><a class="adeal" href="../../d/1ot2esv.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0BM9KSK3K.01.LZZZZZZZ.jpg" alt="Greenworks 40 V Soprador aspirador de folhas a bateria com motor sem"><span class="adeal-disc">-49%</span></div>
-    <div class="adeal-t">Greenworks 40 V Soprador aspirador de folhas a bateria com motor</div>
-    <div class="adeal-p"><span class="adeal-new">72,68€</span><span class="adeal-old">143,60€</span></div>
-  </a><a class="adeal" href="../../d/ccxa5s.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0C8T7SRYL.01.LZZZZZZZ.jpg" alt="NIVEA MEN Creme Facial Anti-Age Power 2-in-1 SPF 30, 50 ml"><span class="adeal-disc">-37%</span></div>
-    <div class="adeal-t">NIVEA MEN Creme Facial Anti-Age Power 2-in-1 SPF 30, 50 ml</div>
-    <div class="adeal-p"><span class="adeal-new">14,48€</span><span class="adeal-old">23,06€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/svx8xn.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CZPLF3R7.01.LZZZZZZZ.jpg" alt="adidas Women's Leggings Essentials Cotton 3 bandas"><span class="adeal-disc">-42%</span></div>
+    <div class="adeal-t">adidas Women's Leggings Essentials Cotton 3 bandas</div>
+    <div class="adeal-p"><span class="adeal-new">17,77€</span><span class="adeal-old">30,49€</span></div>
+  </a><a class="adeal" href="../../d/1on6t7i.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0F1XBX8D9.01.LZZZZZZZ.jpg" alt="adidas Unissexo adulto Response Runner 2 sapatilhas de corrida"><span class="adeal-disc">-37%</span></div>
+    <div class="adeal-t">adidas Unissexo adulto Response Runner 2 sapatilhas de corrida</div>
+    <div class="adeal-p"><span class="adeal-new">31,96€</span><span class="adeal-old">50,82€</span></div>
+  </a><a class="adeal" href="../../d/B0GRJTPB6R.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61CRh04RcJL._SL500_.jpg" alt="Oura Ring 5 Stealth, tamanho 13: descubra o seu tamanho antes de comprar"><span class="adeal-disc">-25%</span></div>
+    <div class="adeal-t">Oura Ring 5 Stealth, tamanho 13: descubra o seu tamanho antes de</div>
+    <div class="adeal-p"><span class="adeal-new">405,59€</span><span class="adeal-old">537,74€</span></div>
+  </a><a class="adeal" href="../../d/1p594wa.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0GY1GLNDT.01.LZZZZZZZ.jpg" alt="Razer Seiren V3 Chroma com DSP de 32 bits - Microfone USB RGB com processador de"><span class="adeal-disc">-23%</span></div>
+    <div class="adeal-t">Razer Seiren V3 Chroma com DSP de 32 bits - Microfone USB RGB co</div>
+    <div class="adeal-p"><span class="adeal-new">101,65€</span><span class="adeal-old">132,14€</span></div>
+  </a><a class="adeal" href="../../d/1n0nfs7.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DN6B3Z6Z.01.LZZZZZZZ.jpg" alt="soundcore Anker AeroClip Auscultadores Open-Ear em forma de anel aberto"><span class="adeal-disc">-42%</span></div>
+    <div class="adeal-t">soundcore Anker AeroClip Auscultadores Open-Ear em forma de anel</div>
+    <div class="adeal-p"><span class="adeal-new">76,24€</span><span class="adeal-old">132,14€</span></div>
+  </a><a class="adeal" href="../../d/13v0d4q.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FW45HMK4.01.LZZZZZZZ.jpg" alt="adidas Unissexo adulto Response Runner 2 sapatilhas de corrida"><span class="adeal-disc">-37%</span></div>
+    <div class="adeal-t">adidas Unissexo adulto Response Runner 2 sapatilhas de corrida</div>
+    <div class="adeal-p"><span class="adeal-new">31,96€</span><span class="adeal-old">50,82€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -206,30 +250,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>Ao adotar estas práticas, reduzes significativamente o risco de cair numa armadilha de phishing. Mantém-te alerta, verifica sempre antes de clicar e reage rapidamente caso algo suspeito aconteça.</p>
       
     <div class="sectionh">🛒 Ofertas em destaque de hoje</div>
-    <div class="article-deals"><a class="adeal" href="../../d/f3sg2h.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B00375L8R4.01.LZZZZZZZ.jpg" alt="Elizabeth Arden - Eight Hour Lip Protectant, Bschleich para lábios em barra, com"><span class="adeal-disc">-63%</span></div>
-    <div class="adeal-t">Elizabeth Arden - Eight Hour Lip Protectant, Bschleich para lábi</div>
-    <div class="adeal-p"><span class="adeal-new">9,80€</span><span class="adeal-old">26,43€</span></div>
-  </a><a class="adeal" href="../../d/s5t0qg.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B00DG9SEEG.01.LZZZZZZZ.jpg" alt="KEEN Sandália unissexo para crianças Newport H2"><span class="adeal-disc">-65%</span></div>
-    <div class="adeal-t">KEEN Sandália unissexo para crianças Newport H2</div>
-    <div class="adeal-p"><span class="adeal-new">24,91€</span><span class="adeal-old">71,16€</span></div>
-  </a><a class="adeal" href="../../d/mjpp0k.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0BRCRKBCK.01.LZZZZZZZ.jpg" alt="L'Oréal Paris Men Expert Power Age Sérum Hialurónico Anti-Idade, 30 ml"><span class="adeal-disc">-49%</span></div>
-    <div class="adeal-t">L'Oréal Paris Men Expert Power Age Sérum Hialurónico Anti-Idade,</div>
-    <div class="adeal-p"><span class="adeal-new">8,15€</span><span class="adeal-old">16,03€</span></div>
-  </a><a class="adeal" href="../../d/1krlpgl.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B09N3Q6XVV.01.LZZZZZZZ.jpg" alt="Salomon X Ultra Pioneer Gore-Tex Sapatilhas de caminhada para mulher"><span class="adeal-disc">-36%</span></div>
-    <div class="adeal-t">Salomon X Ultra Pioneer Gore-Tex Sapatilhas de caminhada para mu</div>
-    <div class="adeal-p"><span class="adeal-new">91,64€</span><span class="adeal-old">142,31€</span></div>
-  </a><a class="adeal" href="../../d/135uvkn.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B083VMJHTC.01.LZZZZZZZ.jpg" alt="VTech Switch &amp; Go Dinos Barro, o Tiranossauro Rex 4x4, Dinossauro eletrônico int"><span class="adeal-disc">-55%</span></div>
-    <div class="adeal-t">VTech Switch &amp; Go Dinos Barro, o Tiranossauro Rex 4x4, Dinossaur</div>
-    <div class="adeal-p"><span class="adeal-new">15,24€</span><span class="adeal-old">33,53€</span></div>
-  </a><a class="adeal" href="../../d/j0r5dl.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DYLFBV99.01.LZZZZZZZ.jpg" alt="KIKO Milano Spiral Shine Hair Enhancer Creme"><span class="adeal-disc">-50%</span></div>
-    <div class="adeal-t">KIKO Milano Spiral Shine Hair Enhancer Creme</div>
-    <div class="adeal-p"><span class="adeal-new">10,68€</span><span class="adeal-old">21,34€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/29ey8s.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71w3NF6dyuL._SL500_.jpg" alt="NIVEA Q10 Expert Sérum Preenchedor Anti-Rugas, 15 ml | Tratamento direcionado co"><span class="adeal-disc">-32%</span></div>
+    <div class="adeal-t">NIVEA Q10 Expert Sérum Preenchedor Anti-Rugas, 15 ml | Tratament</div>
+    <div class="adeal-p"><span class="adeal-new">9,63€</span><span class="adeal-old">14,22€</span></div>
+  </a><a class="adeal" href="../../d/1h3fqpb.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G8K7HCQR.01.LZZZZZZZ.jpg" alt="Paw Patrol Filme de Chase 3"><span class="adeal-disc">-38%</span></div>
+    <div class="adeal-t">Paw Patrol Filme de Chase 3</div>
+    <div class="adeal-p"><span class="adeal-new">9,51€</span><span class="adeal-old">15,24€</span></div>
+  </a><a class="adeal" href="../../d/1i604js.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CLV1NZQ9.01.LZZZZZZZ.jpg" alt="bugatti Perfume para mulher bella donna GOLD edP 60 ml, perfume floral frutado p"><span class="adeal-disc">-40%</span></div>
+    <div class="adeal-t">bugatti Perfume para mulher bella donna GOLD edP 60 ml, perfume </div>
+    <div class="adeal-p"><span class="adeal-new">15,18€</span><span class="adeal-old">25,30€</span></div>
+  </a><a class="adeal" href="../../d/B0B7NLK2T1.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51iLyuKbfnL._SL500_.jpg" alt="eufy Security eufyCam S330 (eufyCam 3) Câmara Solar 4K, Kit 2 Câmaras"><span class="adeal-disc">-47%</span></div>
+    <div class="adeal-t">eufy Security eufyCam S330 (eufyCam 3) Câmara Solar 4K, Kit 2 Câ</div>
+    <div class="adeal-p"><span class="adeal-new">258,20€</span><span class="adeal-old">486,92€</span></div>
+  </a><a class="adeal" href="../../d/1pfv1lv.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0B6P7CWR8.01.LZZZZZZZ.jpg" alt="Joma - T-shirt desportiva de manga curta para homem, 6XS - 3XL - respirável e se"><span class="adeal-disc">-76%</span></div>
+    <div class="adeal-t">Joma - T-shirt desportiva de manga curta para homem, 6XS - 3XL -</div>
+    <div class="adeal-p"><span class="adeal-new">5,99€</span><span class="adeal-old">25,39€</span></div>
+  </a><a class="adeal" href="../../d/klqwjr.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B081NQVXCN.01.LZZZZZZZ.jpg" alt="Wynn's Gasolina tripla ação: limpeza do sistema de combustível, redução das emis"><span class="adeal-disc">-32%</span></div>
+    <div class="adeal-t">Wynn's Gasolina tripla ação: limpeza do sistema de combustível, </div>
+    <div class="adeal-p"><span class="adeal-new">10,05€</span><span class="adeal-old">14,77€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

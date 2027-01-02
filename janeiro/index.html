@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -394,10 +438,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51BI0WUB4IS._SL500_.jpg" alt="Canterbury Homem Thermoreg Secagem Rápida T-shirt de Manga Comprida Baselayer"><span class="adeal-disc">-49%</span></div>
     <div class="adeal-t">Canterbury Homem Thermoreg Secagem Rápida T-shirt de Manga Compr</div>
     <div class="adeal-p"><span class="adeal-new">27,00€</span><span class="adeal-old">53,00€</span></div>
-  </a><a class="adeal" href="../../d/wclg5o.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71qT7+MQnbL._SL500_.jpg" alt="Skechers Mulher Glide-Step Serene Newport Slip-In Treinador"><span class="adeal-disc">-48%</span></div>
-    <div class="adeal-t">Skechers Mulher Glide-Step Serene Newport Slip-In Treinador</div>
-    <div class="adeal-p"><span class="adeal-new">47,03€</span><span class="adeal-old">89,95€</span></div>
   </a><a class="adeal" href="../../d/1ghem71.html">
     <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DHZTBTW6.01.LZZZZZZZ.jpg" alt="ZAPATILLAS ADIDAS BREAKNET #Amazon #Moda"><span class="adeal-disc">-47%</span></div>
     <div class="adeal-t">ZAPATILLAS ADIDAS BREAKNET #Amazon #Moda</div>
@@ -448,6 +488,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="adeal-p"><span class="adeal-new">36,67€</span><span class="adeal-old">59,95€</span></div>
   </a><a class="adeal" href="../../d/1on6t7i.html">
     <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0F1XBX8D9.01.LZZZZZZZ.jpg" alt="adidas Unissexo adulto Response Runner 2 sapatilhas de corrida"><span class="adeal-disc">-37%</span></div>
+    <div class="adeal-t">adidas Unissexo adulto Response Runner 2 sapatilhas de corrida</div>
+    <div class="adeal-p"><span class="adeal-new">31,96€</span><span class="adeal-old">50,82€</span></div>
+  </a><a class="adeal" href="../../d/13v0d4q.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FW45HMK4.01.LZZZZZZZ.jpg" alt="adidas Unissexo adulto Response Runner 2 sapatilhas de corrida"><span class="adeal-disc">-37%</span></div>
     <div class="adeal-t">adidas Unissexo adulto Response Runner 2 sapatilhas de corrida</div>
     <div class="adeal-p"><span class="adeal-new">31,96€</span><span class="adeal-old">50,82€</span></div>
   </a></div><h2 id="ate-100" style="scroll-margin-top:80px">💶 De 50€ a 100€ <small style="font-weight:400;color:#888">(24)</small></h2>

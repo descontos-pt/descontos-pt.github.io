@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -186,30 +230,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       
     <div class="sectionh">🛒 Ofertas para pôres em prática</div>
-    <div class="article-deals"><a class="adeal" href="../../d/1ot2esv.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0BM9KSK3K.01.LZZZZZZZ.jpg" alt="Greenworks 40 V Soprador aspirador de folhas a bateria com motor sem"><span class="adeal-disc">-49%</span></div>
-    <div class="adeal-t">Greenworks 40 V Soprador aspirador de folhas a bateria com motor</div>
-    <div class="adeal-p"><span class="adeal-new">72,68€</span><span class="adeal-old">143,60€</span></div>
-  </a><a class="adeal" href="../../d/ccxa5s.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0C8T7SRYL.01.LZZZZZZZ.jpg" alt="NIVEA MEN Creme Facial Anti-Age Power 2-in-1 SPF 30, 50 ml"><span class="adeal-disc">-37%</span></div>
-    <div class="adeal-t">NIVEA MEN Creme Facial Anti-Age Power 2-in-1 SPF 30, 50 ml</div>
-    <div class="adeal-p"><span class="adeal-new">14,48€</span><span class="adeal-old">23,06€</span></div>
-  </a><a class="adeal" href="../../d/1trps17.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71keryLYgKL._SL500_.jpg" alt="Massajador facial antirrugas, luz vermelha LED, radiofrequência e vibração | Emb"><span class="adeal-disc">-74%</span></div>
-    <div class="adeal-t">Massajador facial antirrugas, luz vermelha LED, radiofrequência </div>
-    <div class="adeal-p"><span class="adeal-new">10,44€</span><span class="adeal-old">39,99€</span></div>
-  </a><a class="adeal" href="../../d/1e8yaeu.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61D2eYOF2HL._SL500_.jpg" alt="Joma Fato de treino Academy Iv Fato de treino para crianças (pack de 1)"><span class="adeal-disc">-43%</span></div>
-    <div class="adeal-t">Joma Fato de treino Academy Iv Fato de treino para crianças (pac</div>
-    <div class="adeal-p"><span class="adeal-new">21,84€</span><span class="adeal-old">38,57€</span></div>
-  </a><a class="adeal" href="../../d/mmqli8.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0D7HSZG45.01.LZZZZZZZ.jpg" alt="Tommy Jeans Polo de manga curta homem Slim Placket Slim Fit"><span class="adeal-disc">-53%</span></div>
-    <div class="adeal-t">Tommy Jeans Polo de manga curta homem Slim Placket Slim Fit</div>
-    <div class="adeal-p"><span class="adeal-new">35,76€</span><span class="adeal-old">76,14€</span></div>
-  </a><a class="adeal" href="../../d/1037yqt.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FVXYXBRL.01.LZZZZZZZ.jpg" alt="Tommy Hilfiger Lightweight Runner Knit Fm0fm05909, parte superior baixa para hom"><span class="adeal-disc">-60%</span></div>
-    <div class="adeal-t">Tommy Hilfiger Lightweight Runner Knit Fm0fm05909, parte superio</div>
-    <div class="adeal-p"><span class="adeal-new">40,85€</span><span class="adeal-old">101,55€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/1rb0mzg.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51n9TKmqNtL._SL500_.jpg" alt="JACK &amp; JONES Blazer de Um Peito e Calças Sob Medida JPRSOLARIS Conjunto de Terno"><span class="adeal-disc">-70%</span></div>
+    <div class="adeal-t">JACK &amp; JONES Blazer de Um Peito e Calças Sob Medida JPRSOLARIS C</div>
+    <div class="adeal-p"><span class="adeal-new">59,50€</span><span class="adeal-old">199,99€</span></div>
+  </a><a class="adeal" href="../../d/q1ujhj.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81CSo68rT7L._SL500_.jpg" alt="Hot Wheels Monster Trucks Mutant Monster Takedown e Rhinomite | Jogo de truck mo"><span class="adeal-disc">-33%</span></div>
+    <div class="adeal-t">Hot Wheels Monster Trucks Mutant Monster Takedown e Rhinomite | </div>
+    <div class="adeal-p"><span class="adeal-new">39,99€</span><span class="adeal-old">59,99€</span></div>
+  </a><a class="adeal" href="../../d/1wr1b0o.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/717BzildVfL._SL500_.jpg" alt="DRASANVI CITRATO DE MAGNÉSIO EM PÓ | Para o cansaço e a fadiga | Citrato de magn"><span class="adeal-disc">-36%</span></div>
+    <div class="adeal-t">DRASANVI CITRATO DE MAGNÉSIO EM PÓ | Para o cansaço e a fadiga |</div>
+    <div class="adeal-p"><span class="adeal-new">7,99€</span><span class="adeal-old">12,45€</span></div>
+  </a><a class="adeal" href="../../d/1e77ivp.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71i2yHF8XjL._SL500_.jpg" alt="LEGO Editions Capacete de Ayrton Senna – Merchandising de F1 – Kit de construção"><span class="adeal-disc">-33%</span></div>
+    <div class="adeal-t">LEGO Editions Capacete de Ayrton Senna – Merchandising de F1 – K</div>
+    <div class="adeal-p"><span class="adeal-new">59,99€</span><span class="adeal-old">89,99€</span></div>
+  </a><a class="adeal" href="../../d/1bldfsw.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/91DyYj3+DCL._SL500_.jpg" alt="PureCozy Tapete exterior 240 x 300 cm sala de estar terraço impermeável taupe an"><span class="adeal-disc">-31%</span></div>
+    <div class="adeal-t">PureCozy Tapete exterior 240 x 300 cm sala de estar terraço impe</div>
+    <div class="adeal-p"><span class="adeal-new">110,34€</span><span class="adeal-old">159,91€</span></div>
+  </a><a class="adeal" href="../../d/hc0h17.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71LuHQOcteL._SL500_.jpg" alt="LEGO Technic Custom Garage Ford Mustang GT 42236 Brinquedo de Construção | Brinq"><span class="adeal-disc">-25%</span></div>
+    <div class="adeal-t">LEGO Technic Custom Garage Ford Mustang GT 42236 Brinquedo de Co</div>
+    <div class="adeal-p"><span class="adeal-new">67,45€</span><span class="adeal-old">89,99€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

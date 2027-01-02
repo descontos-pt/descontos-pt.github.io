@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -184,30 +228,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </html>
       
     <div class="sectionh">🛒 Ofertas em destaque de hoje</div>
-    <div class="article-deals"><a class="adeal" href="../../d/1r3aepf.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71cpZmMWdRL._SL500_.jpg" alt="Bresdk Pijama homem verão pijamas algodão homem confortável conjunto de pijama t"><span class="adeal-disc">-44%</span></div>
-    <div class="adeal-t">Bresdk Pijama homem verão pijamas algodão homem confortável conj</div>
-    <div class="adeal-p"><span class="adeal-new">16,28€</span><span class="adeal-old">28,99€</span></div>
-  </a><a class="adeal" href="../../d/1me4kdh.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81WJzXUHyyL._SL500_.jpg" alt="Demegimi Camisola de Natal para mulher, de manga comprida, com flores e | Camiso"><span class="adeal-disc">-41%</span></div>
-    <div class="adeal-t">Demegimi Camisola de Natal para mulher, de manga comprida, com f</div>
+    <div class="article-deals"><a class="adeal" href="../../d/1xqznko.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0B26LWKTL.01.LZZZZZZZ.jpg" alt="Blue Ocean LEGO Star Wars AT-AT Conjunto de papel de alumínio 912282 (embalado)"><span class="adeal-disc">-38%</span></div>
+    <div class="adeal-t">Blue Ocean LEGO Star Wars AT-AT Conjunto de papel de alumínio 91</div>
+    <div class="adeal-p"><span class="adeal-new">11,22€</span><span class="adeal-old">18,24€</span></div>
+  </a><a class="adeal" href="../../d/4exdii.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B072FHSBJT.01.LZZZZZZZ.jpg" alt="Arcos Série Universal - Faca para Tomate Faca para Legumes - Lâmina de Aço Inoxi"><span class="adeal-disc">-39%</span></div>
+    <div class="adeal-t">Arcos Série Universal - Faca para Tomate Faca para Legumes - Lâm</div>
+    <div class="adeal-p"><span class="adeal-new">10,22€</span><span class="adeal-old">16,74€</span></div>
+  </a><a class="adeal" href="../../d/1e3zo5d.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DYWSQ1BV.01.LZZZZZZZ.jpg" alt="Turtle Beach Atlas 200 Capacetes multiplataforma com cabo para PS5, PS4, PC"><span class="adeal-disc">-42%</span></div>
+    <div class="adeal-t">Turtle Beach Atlas 200 Capacetes multiplataforma com cabo para P</div>
+    <div class="adeal-p"><span class="adeal-new">35,57€</span><span class="adeal-old">60,98€</span></div>
+  </a><a class="adeal" href="../../d/1ycv6ro.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61brp7lAuoL._SL500_.jpg" alt="SEAFEW Saco de viagem 40 x 30 x 20 para Ryanair saco desportivo para | Mala de m"><span class="adeal-disc">-41%</span></div>
+    <div class="adeal-t">SEAFEW Saco de viagem 40 x 30 x 20 para Ryanair saco desportivo </div>
     <div class="adeal-p"><span class="adeal-new">9,99€</span><span class="adeal-old">16,99€</span></div>
-  </a><a class="adeal" href="../../d/B0BGLTYW59.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81Q7GtEiP8L._SL500_.jpg" alt="Blocos magnéticos de construção, brinquedo educativo Montessori para meninos e m"><span class="adeal-disc">-34%</span></div>
-    <div class="adeal-t">Blocos magnéticos de construção, brinquedo educativo Montessori </div>
-    <div class="adeal-p"><span class="adeal-new">16,72€</span><span class="adeal-old">25,40€</span></div>
-  </a><a class="adeal" href="../../d/B0HW1272L7.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61S-E2ufiuL._SL500_.jpg" alt="Donerton Auriculares sem fios, Bluetooth 5.4, com cancelamento de ruído, estéreo"><span class="adeal-disc">-74%</span></div>
-    <div class="adeal-t">Donerton Auriculares sem fios, Bluetooth 5.4, com cancelamento d</div>
-    <div class="adeal-p"><span class="adeal-new">24,13€</span><span class="adeal-old">91,48€</span></div>
-  </a><a class="adeal" href="../../d/B0GRJY112R.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61B+a-2vWQL._SL500_.jpg" alt="Oura Ring 5 Deep Rose, tamanho 10: descubra o seu tamanho antes de comprar"><span class="adeal-disc">-25%</span></div>
-    <div class="adeal-t">Oura Ring 5 Deep Rose, tamanho 10: descubra o seu tamanho antes </div>
-    <div class="adeal-p"><span class="adeal-new">405,59€</span><span class="adeal-old">537,74€</span></div>
-  </a><a class="adeal" href="../../d/29hce4.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/918wNLt6j-L._SL500_.jpg" alt="Conjunto de 102 cremes para mãos, creme de mãos, mini conjunto de presente para "><span class="adeal-disc">-50%</span></div>
-    <div class="adeal-t">Conjunto de 102 cremes para mãos, creme de mãos, mini conjunto d</div>
-    <div class="adeal-p"><span class="adeal-new">19,94€</span><span class="adeal-old">39,99€</span></div>
+  </a><a class="adeal" href="../../d/i1wnfs.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CKSQFBCK.01.LZZZZZZZ.jpg" alt="Helly Hansen Crew Hooded Waterproof Windproof Breathable Rain Coat Jacket Casaco"><span class="adeal-disc">-45%</span></div>
+    <div class="adeal-t">Helly Hansen Crew Hooded Waterproof Windproof Breathable Rain Co</div>
+    <div class="adeal-p"><span class="adeal-new">102,66€</span><span class="adeal-old">188,05€</span></div>
+  </a><a class="adeal" href="../../d/7fe3hv.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0H7XTFVHD.01.LZZZZZZZ.jpg" alt="STABILO swing cool KPop Demon Hunters"><span class="adeal-disc">-35%</span></div>
+    <div class="adeal-t">STABILO swing cool KPop Demon Hunters</div>
+    <div class="adeal-p"><span class="adeal-new">5,29€</span><span class="adeal-old">8,12€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

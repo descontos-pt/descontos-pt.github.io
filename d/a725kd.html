@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -92,10 +114,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -156,7 +200,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
         <span class="bigsave">Poupas 5,33€ (-32%)</span>
         
-        
+        <div class="freshness-warn" style="margin:6px 0;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:var(--text,#0f172a);font-size:12.5px;line-height:1.45;max-width:380px;">⏳ <strong>Oferta publicada há mais de 24 horas:</strong> os preços na Amazon mudam ao minuto. Confirma o valor atual no botão abaixo ou vê as <strong>alternativas ativas verificadas</strong> mais abaixo nesta página.</div>
         <a class="btn" href="https://www.amazon.es/dp/B0G44P3BC6?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">🛒 Ver oferta na Amazon →</a>
         <button class="sharebtn" data-t="NICI Elefante de peluche - flora, 18 cm, cinzento - 62737" data-d="11,33€ (era 16,66€, -32%)" data-u="https://www.amazon.es/dp/B0G44P3BC6?tag=descontoseopo-21" data-i="https://images-eu.ssl-images-amazon.com/images/P/B0G44P3BC6.01.LZZZZZZZ.jpg">🔗 Partilhar esta oferta</button>
         <a class="cat-alert-cta" href="https://t.me/DescontosPT_pt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:9px 12px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.25);color:var(--accent2);font-size:12.5px;font-weight:700;text-decoration:none;text-align:center;max-width:380px;">🔔 Receber alertas de Bebé &amp; Criança no Telegram</a>
@@ -264,7 +308,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
 
     <div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin:0;">🛍️ Mais em 🤖 Aspiradores robô</h2><a href="../promocoes/aspiradores-robo/" style="font-size:13px;font-weight:800;color:var(--accent,#ff5500);text-decoration:none;">Ver todas as promoções de Aspiradores robô →</a></div>
-    <div class="grid"><div class="card"><a class="imglink" href="./s5t0qg.html"><div class="imgwrap">
+    <div class="grid"><div class="card"><a class="imglink" href="./6q5110.html"><div class="imgwrap">
+    <span class="disc disc-fair">-39%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DWDRWJ2P.01.LZZZZZZZ.jpg" alt="LEGO Ideias coleção de minerais 21362"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./6q5110.html"><div class="title">LEGO Ideias coleção de minerais 21362</div></a>
+    <div class="prices">
+      <span class="new">60,98€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">99,97€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 38,99€ (-39%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0DWDRWJ2P?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./s5t0qg.html"><div class="imgwrap">
     <span class="disc disc-hot">-65%</span>
     <span class="store">Amazon</span>
     <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B00DG9SEEG.01.LZZZZZZZ.jpg" alt="KEEN Sandália unissexo para crianças Newport H2"></div></a>
@@ -341,18 +396,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">12,99€</span></span>
     </div>
     <div class="savings">💸 Poupas 7,06€ (-54%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0F672RGXM?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1c3kimj.html"><div class="imgwrap">
-    <span class="disc disc-hot">-64%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/81kyi7tGTtL._SL500_.jpg" alt="Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, presente para criança 4"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./1c3kimj.html"><div class="title">Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, presente para criança 4 anos ou mais de 60 peças, quebra-cabeças para crianças de 70 x 50 cm, Ravensburger Puzzle</div></a>
-    <div class="prices">
-      <span class="new">5,58€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">15,55€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 9,97€ (-64%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0DP38CW99?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
+    <a class="btn" href="https://www.amazon.es/dp/B0F672RGXM?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
 
     
     <footer>

@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -181,30 +225,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       
     <div class="sectionh">🛒 Ofertas em destaque de hoje</div>
-    <div class="article-deals"><a class="adeal" href="../../d/B0GRJY112R.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61B+a-2vWQL._SL500_.jpg" alt="Oura Ring 5 Deep Rose, tamanho 10: descubra o seu tamanho antes de comprar"><span class="adeal-disc">-25%</span></div>
-    <div class="adeal-t">Oura Ring 5 Deep Rose, tamanho 10: descubra o seu tamanho antes </div>
-    <div class="adeal-p"><span class="adeal-new">405,59€</span><span class="adeal-old">537,74€</span></div>
-  </a><a class="adeal" href="../../d/29hce4.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/918wNLt6j-L._SL500_.jpg" alt="Conjunto de 102 cremes para mãos, creme de mãos, mini conjunto de presente para "><span class="adeal-disc">-50%</span></div>
-    <div class="adeal-t">Conjunto de 102 cremes para mãos, creme de mãos, mini conjunto d</div>
-    <div class="adeal-p"><span class="adeal-new">19,94€</span><span class="adeal-old">39,99€</span></div>
-  </a><a class="adeal" href="../../d/fc8ewy.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81eHYFdbiOL._SL500_.jpg" alt="Gre HPM40 Mini bomba de calor para piscina removível até 40 m³ | Piscinas elevad"><span class="adeal-disc">-22%</span></div>
-    <div class="adeal-t">Gre HPM40 Mini bomba de calor para piscina removível até 40 m³ |</div>
-    <div class="adeal-p"><span class="adeal-new">641,99€</span><span class="adeal-old">819,00€</span></div>
-  </a><a class="adeal" href="../../d/utrv9g.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51yCVM6ck8L._SL500_.jpg" alt="Mandarina Duck Md20 Leather Backpack MD20 LEATHER BACKPACK mulher"><span class="adeal-disc">-58%</span></div>
-    <div class="adeal-t">Mandarina Duck Md20 Leather Backpack MD20 LEATHER BACKPACK mulhe</div>
-    <div class="adeal-p"><span class="adeal-new">108,07€</span><span class="adeal-old">260,00€</span></div>
-  </a><a class="adeal" href="../../d/rero2e.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61gxJFY-YUL._SL500_.jpg" alt="Mister Gadget Mesa de ping pong pequeno modelo 60 x 30 cm madeira verde | Madeir"><span class="adeal-disc">-35%</span></div>
-    <div class="adeal-t">Mister Gadget Mesa de ping pong pequeno modelo 60 x 30 cm madeir</div>
-    <div class="adeal-p"><span class="adeal-new">11,95€</span><span class="adeal-old">18,35€</span></div>
-  </a><a class="adeal" href="../../d/wnyitl.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/810KzmkqR0L._SL500_.jpg" alt="Granbest - Conjunto de 4 capas impermeáveis para cadeiras de sala de jantar, de "><span class="adeal-disc">-37%</span></div>
-    <div class="adeal-t">Granbest - Conjunto de 4 capas impermeáveis para cadeiras de sal</div>
-    <div class="adeal-p"><span class="adeal-new">10,04€</span><span class="adeal-old">15,99€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/ccxa5s.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0C8T7SRYL.01.LZZZZZZZ.jpg" alt="NIVEA MEN Creme Facial Anti-Age Power 2-in-1 SPF 30, 50 ml"><span class="adeal-disc">-37%</span></div>
+    <div class="adeal-t">NIVEA MEN Creme Facial Anti-Age Power 2-in-1 SPF 30, 50 ml</div>
+    <div class="adeal-p"><span class="adeal-new">14,48€</span><span class="adeal-old">23,06€</span></div>
+  </a><a class="adeal" href="../../d/1trps17.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71keryLYgKL._SL500_.jpg" alt="Massajador facial antirrugas, luz vermelha LED, radiofrequência e vibração | Emb"><span class="adeal-disc">-74%</span></div>
+    <div class="adeal-t">Massajador facial antirrugas, luz vermelha LED, radiofrequência </div>
+    <div class="adeal-p"><span class="adeal-new">10,44€</span><span class="adeal-old">39,99€</span></div>
+  </a><a class="adeal" href="../../d/1e8yaeu.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61D2eYOF2HL._SL500_.jpg" alt="Joma Fato de treino Academy Iv Fato de treino para crianças (pack de 1)"><span class="adeal-disc">-43%</span></div>
+    <div class="adeal-t">Joma Fato de treino Academy Iv Fato de treino para crianças (pac</div>
+    <div class="adeal-p"><span class="adeal-new">21,84€</span><span class="adeal-old">38,57€</span></div>
+  </a><a class="adeal" href="../../d/mmqli8.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0D7HSZG45.01.LZZZZZZZ.jpg" alt="Tommy Jeans Polo de manga curta homem Slim Placket Slim Fit"><span class="adeal-disc">-53%</span></div>
+    <div class="adeal-t">Tommy Jeans Polo de manga curta homem Slim Placket Slim Fit</div>
+    <div class="adeal-p"><span class="adeal-new">35,76€</span><span class="adeal-old">76,14€</span></div>
+  </a><a class="adeal" href="../../d/1037yqt.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FVXYXBRL.01.LZZZZZZZ.jpg" alt="Tommy Hilfiger Lightweight Runner Knit Fm0fm05909, parte superior baixa para hom"><span class="adeal-disc">-60%</span></div>
+    <div class="adeal-t">Tommy Hilfiger Lightweight Runner Knit Fm0fm05909, parte superio</div>
+    <div class="adeal-p"><span class="adeal-new">40,85€</span><span class="adeal-old">101,55€</span></div>
+  </a><a class="adeal" href="../../d/1t0xxpb.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FWKQCT9V.01.LZZZZZZZ.jpg" alt="Jack &amp; Jones Jjestar JJ Sweat Hood Noos camisola com capuz para homem, embalagem"><span class="adeal-disc">-50%</span></div>
+    <div class="adeal-t">Jack &amp; Jones Jjestar JJ Sweat Hood Noos camisola com capuz para </div>
+    <div class="adeal-p"><span class="adeal-new">20,33€</span><span class="adeal-old">40,65€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

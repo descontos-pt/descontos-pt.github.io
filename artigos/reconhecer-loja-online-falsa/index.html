@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -183,30 +227,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       
     <div class="sectionh">🛒 Ofertas em destaque de hoje</div>
-    <div class="article-deals"><a class="adeal" href="../../d/1khyh7c.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0F79LS1PB.01.LZZZZZZZ.jpg" alt="Furn. Tropicala Conjunto de capa nórdica - reversível Tropical Pastel Holiday po"><span class="adeal-disc">-62%</span></div>
-    <div class="adeal-t">Furn. Tropicala Conjunto de capa nórdica - reversível Tropical P</div>
-    <div class="adeal-p"><span class="adeal-new">15,62€</span><span class="adeal-old">40,65€</span></div>
-  </a><a class="adeal" href="../../d/5faavv.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FX9M8R5X.01.LZZZZZZZ.jpg" alt="Springfield Mid Fit Color Block Swimsuit Swimsuit para homem"><span class="adeal-disc">-46%</span></div>
-    <div class="adeal-t">Springfield Mid Fit Color Block Swimsuit Swimsuit para homem</div>
-    <div class="adeal-p"><span class="adeal-new">14,74€</span><span class="adeal-old">27,44€</span></div>
-  </a><a class="adeal" href="../../d/17tmfu4.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CHDXZVD1.01.LZZZZZZZ.jpg" alt="Beurer HK 123 Cosy Grey Green Planet Almofada Elétrica, Parte Superior e Inferio"><span class="adeal-disc">-30%</span></div>
-    <div class="adeal-t">Beurer HK 123 Cosy Grey Green Planet Almofada Elétrica, Parte Su</div>
-    <div class="adeal-p"><span class="adeal-new">31,50€</span><span class="adeal-old">44,72€</span></div>
-  </a><a class="adeal" href="../../d/1qmryah.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B078SCH7SB.01.LZZZZZZZ.jpg" alt="Swarovski Colección Attract"><span class="adeal-disc">-27%</span></div>
-    <div class="adeal-t">Swarovski Colección Attract</div>
-    <div class="adeal-p"><span class="adeal-new">51,34€</span><span class="adeal-old">70,13€</span></div>
-  </a><a class="adeal" href="../../d/vr3t42.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B086WQWSNT.01.LZZZZZZZ.jpg" alt="Tefal Duetto Conjunto de 3 panelas, aço inoxidável"><span class="adeal-disc">-31%</span></div>
-    <div class="adeal-t">Tefal Duetto Conjunto de 3 panelas, aço inoxidável</div>
-    <div class="adeal-p"><span class="adeal-new">55,90€</span><span class="adeal-old">81,32€</span></div>
-  </a><a class="adeal" href="../../d/f3sg2h.html">
-    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B00375L8R4.01.LZZZZZZZ.jpg" alt="Elizabeth Arden - Eight Hour Lip Protectant, Bschleich para lábios em barra, com"><span class="adeal-disc">-63%</span></div>
-    <div class="adeal-t">Elizabeth Arden - Eight Hour Lip Protectant, Bschleich para lábi</div>
-    <div class="adeal-p"><span class="adeal-new">9,80€</span><span class="adeal-old">26,43€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/1ah98fl.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FWRVQXN5.01.LZZZZZZZ.jpg" alt="FILA Skye V Kids Sapatilhas Meninas"><span class="adeal-disc">-43%</span></div>
+    <div class="adeal-t">FILA Skye V Kids Sapatilhas Meninas</div>
+    <div class="adeal-p"><span class="adeal-new">31,61€</span><span class="adeal-old">55,90€</span></div>
+  </a><a class="adeal" href="../../d/1pkshbu.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/816heAsITSL._SL500_.jpg" alt="GIOTTO Conjunto criativo Magic Neon com papel, cera de ponta dupla, lápis de cor"><span class="adeal-disc">-60%</span></div>
+    <div class="adeal-t">GIOTTO Conjunto criativo Magic Neon com papel, cera de ponta dup</div>
+    <div class="adeal-p"><span class="adeal-new">5,13€</span><span class="adeal-old">12,82€</span></div>
+  </a><a class="adeal" href="../../d/1839tqc.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G39WN1QJ.01.LZZZZZZZ.jpg" alt="NIVEA Sun Proteção solar facial stick UV SPF 50 +, 15 g"><span class="adeal-disc">-37%</span></div>
+    <div class="adeal-t">NIVEA Sun Proteção solar facial stick UV SPF 50 +, 15 g</div>
+    <div class="adeal-p"><span class="adeal-new">8,34€</span><span class="adeal-old">13,21€</span></div>
+  </a><a class="adeal" href="../../d/iqec47.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71lxjUqKBHL._SL500_.jpg" alt="RAISEVERN T-shirt masculina 3D personalizada engraçadas estampadas t-shirts hort"><span class="adeal-disc">-40%</span></div>
+    <div class="adeal-t">RAISEVERN T-shirt masculina 3D personalizada engraçadas estampad</div>
+    <div class="adeal-p"><span class="adeal-new">17,99€</span><span class="adeal-old">29,99€</span></div>
+  </a><a class="adeal" href="../../d/wxqnml.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B01NCZJSP4.01.LZZZZZZZ.jpg" alt="Educa - Puzzle de 2000 peças para adultos | Amesterdão. Inclui cola Fix Puzzle. "><span class="adeal-disc">-38%</span></div>
+    <div class="adeal-t">Educa - Puzzle de 2000 peças para adultos | Amesterdão. Inclui c</div>
+    <div class="adeal-p"><span class="adeal-new">14,22€</span><span class="adeal-old">22,87€</span></div>
+  </a><a class="adeal" href="../../d/cixr9i.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G94PXJL4.01.LZZZZZZZ.jpg" alt="Geox U Baltmoore D Sapatilhas para homem, Azul Marinho, 39 UE"><span class="adeal-disc">-43%</span></div>
+    <div class="adeal-t">Geox U Baltmoore D Sapatilhas para homem, Azul Marinho, 39 UE</div>
+    <div class="adeal-p"><span class="adeal-new">57,43€</span><span class="adeal-old">101,55€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>

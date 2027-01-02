@@ -35,10 +35,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -97,10 +119,32 @@ function aviso(){
   d.querySelector('.dp-s').onclick=function(){escolher(true);};
   d.querySelector('.dp-n').onclick=function(){escolher(false);};
 }
-window.__dpAbrirCookies=aviso;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
 function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
-function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
@@ -190,30 +234,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       
     <div class="sectionh">🛒 Ofertas para pôres em prática</div>
-    <div class="article-deals"><a class="adeal" href="../../d/1i5h4k3.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71wf0XLCvTL._SL500_.jpg" alt="Furinno TIDUR Conjunto de 2 mesas de cabeceira, design de prateleira aberta com "><span class="adeal-disc">-51%</span></div>
-    <div class="adeal-t">Furinno TIDUR Conjunto de 2 mesas de cabeceira, design de pratel</div>
-    <div class="adeal-p"><span class="adeal-new">31,80€</span><span class="adeal-old">64,90€</span></div>
-  </a><a class="adeal" href="../../d/1ukiwqv.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/31goDD18FWL._SL500_.jpg" alt="Champion Alpha MAX Low Cut Shoe Sapatilhas para homem"><span class="adeal-disc">-59%</span></div>
-    <div class="adeal-t">Champion Alpha MAX Low Cut Shoe Sapatilhas para homem</div>
-    <div class="adeal-p"><span class="adeal-new">18,60€</span><span class="adeal-old">44,99€</span></div>
-  </a><a class="adeal" href="../../d/1twntew.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/41Mcg1xUvHL._SL500_.jpg" alt="ANUA Loção diária Heartleaf, hidratante facial com ácido hialurónico para pele s"><span class="adeal-disc">-33%</span></div>
-    <div class="adeal-t">ANUA Loção diária Heartleaf, hidratante facial com ácido hialuró</div>
-    <div class="adeal-p"><span class="adeal-new">16,43€</span><span class="adeal-old">24,58€</span></div>
-  </a><a class="adeal" href="../../d/hh2qe0.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61a8qDWonYL._SL500_.jpg" alt="Nobleza Cobertor impermeável cão XL 152 x 127 cm, macio e esponja para animal de"><span class="adeal-disc">-41%</span></div>
-    <div class="adeal-t">Nobleza Cobertor impermeável cão XL 152 x 127 cm, macio e esponj</div>
-    <div class="adeal-p"><span class="adeal-new">17,09€</span><span class="adeal-old">28,99€</span></div>
-  </a><a class="adeal" href="../../d/p850w1.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71LaNXj3C7L._SL500_.jpg" alt="ARRIGO BELLO Sapatilhas masculinas sapatos casuais desportivos moda respirável R"><span class="adeal-disc">-40%</span></div>
-    <div class="adeal-t">ARRIGO BELLO Sapatilhas masculinas sapatos casuais desportivos m</div>
-    <div class="adeal-p"><span class="adeal-new">29,57€</span><span class="adeal-old">48,99€</span></div>
-  </a><a class="adeal" href="../../d/1jewhee.html">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81K-ifp9NuL._SL500_.jpg" alt="Cross Action preto x8 SIOC | Recambios para Escova Elétrico Oral B Pro, com Indi"><span class="adeal-disc">-38%</span></div>
-    <div class="adeal-t">Cross Action preto x8 SIOC | Recambios para Escova Elétrico Oral</div>
-    <div class="adeal-p"><span class="adeal-new">22,95€</span><span class="adeal-old">36,99€</span></div>
+    <div class="article-deals"><a class="adeal" href="../../d/bt1hkr.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DP9FTB8Z.01.LZZZZZZZ.jpg" alt="Quiksilver Basic SS Tee Young T-shirt para homem (pacote de 1)"><span class="adeal-disc">-42%</span></div>
+    <div class="adeal-t">Quiksilver Basic SS Tee Young T-shirt para homem (pacote de 1)</div>
+    <div class="adeal-p"><span class="adeal-new">11,69€</span><span class="adeal-old">20,33€</span></div>
+  </a><a class="adeal" href="../../d/1xqznko.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0B26LWKTL.01.LZZZZZZZ.jpg" alt="Blue Ocean LEGO Star Wars AT-AT Conjunto de papel de alumínio 912282 (embalado)"><span class="adeal-disc">-38%</span></div>
+    <div class="adeal-t">Blue Ocean LEGO Star Wars AT-AT Conjunto de papel de alumínio 91</div>
+    <div class="adeal-p"><span class="adeal-new">11,22€</span><span class="adeal-old">18,24€</span></div>
+  </a><a class="adeal" href="../../d/4exdii.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B072FHSBJT.01.LZZZZZZZ.jpg" alt="Arcos Série Universal - Faca para Tomate Faca para Legumes - Lâmina de Aço Inoxi"><span class="adeal-disc">-39%</span></div>
+    <div class="adeal-t">Arcos Série Universal - Faca para Tomate Faca para Legumes - Lâm</div>
+    <div class="adeal-p"><span class="adeal-new">10,22€</span><span class="adeal-old">16,74€</span></div>
+  </a><a class="adeal" href="../../d/1e3zo5d.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DYWSQ1BV.01.LZZZZZZZ.jpg" alt="Turtle Beach Atlas 200 Capacetes multiplataforma com cabo para PS5, PS4, PC"><span class="adeal-disc">-42%</span></div>
+    <div class="adeal-t">Turtle Beach Atlas 200 Capacetes multiplataforma com cabo para P</div>
+    <div class="adeal-p"><span class="adeal-new">35,57€</span><span class="adeal-old">60,98€</span></div>
+  </a><a class="adeal" href="../../d/1ycv6ro.html">
+    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61brp7lAuoL._SL500_.jpg" alt="SEAFEW Saco de viagem 40 x 30 x 20 para Ryanair saco desportivo para | Mala de m"><span class="adeal-disc">-41%</span></div>
+    <div class="adeal-t">SEAFEW Saco de viagem 40 x 30 x 20 para Ryanair saco desportivo </div>
+    <div class="adeal-p"><span class="adeal-new">9,99€</span><span class="adeal-old">16,99€</span></div>
+  </a><a class="adeal" href="../../d/i1wnfs.html">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CKSQFBCK.01.LZZZZZZZ.jpg" alt="Helly Hansen Crew Hooded Waterproof Windproof Breathable Rain Coat Jacket Casaco"><span class="adeal-disc">-45%</span></div>
+    <div class="adeal-t">Helly Hansen Crew Hooded Waterproof Windproof Breathable Rain Co</div>
+    <div class="adeal-p"><span class="adeal-new">102,66€</span><span class="adeal-old">188,05€</span></div>
   </a></div>
     <p class="article-cta"><a href="../../">Ver todas as ofertas de hoje →</a></p>
     </article>
