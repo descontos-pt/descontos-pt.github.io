@@ -37,7 +37,8 @@ function aviso(){
 }
 window.__dpAbrirCookies=aviso;
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
-function pronto(){window.__dpMaybeLoad();if(!v)aviso();}
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -98,14 +99,14 @@ function aviso(){
 }
 window.__dpAbrirCookies=aviso;
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
-function pronto(){window.__dpMaybeLoad();if(!v)aviso();}
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
      crossorigin="anonymous"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/c.css?v=5ea080ff87">
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/c.css?v=f2ac4aaa1b">
 </head>
 <body>
   <div class="wrap">
@@ -162,7 +163,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="bread"><a href="../">← Todos os artigos</a></div>
     <article class="article">
       <h1>📦 Amazon: as melhores ofertas da semana</h1>
-      <p class="updated">Atualizado automaticamente: 2 de janeiro de 2027 às 13:53</p>
+      <p class="updated">Atualizado automaticamente: 2 de janeiro de 2027 às 14:12</p>
       <p>Estas são as <strong>50 ofertas da Amazon.es</strong> com maior desconto que publicámos recentemente. A Amazon.es entrega em Portugal.</p><p class="bf-note">Preço e desconto registados no momento em que publicámos cada oferta. Os preços mudam ao longo do dia: confirma sempre o valor final na loja antes de comprar.</p>
       <div class="article-deals"><a class="adeal" href="https://www.amazon.es/dp/B0FPCLJYHQ?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
     <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/817ZmXpT13L._SL500_.jpg" alt="Charmofun Pista de Carros Flexível 5M, Pista de Carros para Crianças com 4 Carro"><span class="adeal-disc">-67%</span></div>
@@ -192,6 +193,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DSW64BMS.01.LZZZZZZZ.jpg" alt="G-STAR Cinta Fina Cinto Masculino"><span class="adeal-disc">-63%</span></div>
     <div class="adeal-t">G-STAR Cinta Fina Cinto Masculino</div>
     <div class="adeal-p"><span class="adeal-new">18,60€</span><span class="adeal-old">50,77€</span></div>
+  </a><a class="adeal" href="https://www.amazon.es/dp/B0F79LS1PB?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0F79LS1PB.01.LZZZZZZZ.jpg" alt="Furn. Tropicala Conjunto de capa nórdica - reversível Tropical Pastel Holiday po"><span class="adeal-disc">-62%</span></div>
+    <div class="adeal-t">Furn. Tropicala Conjunto de capa nórdica - reversível Tropical P</div>
+    <div class="adeal-p"><span class="adeal-new">15,62€</span><span class="adeal-old">40,65€</span></div>
   </a><a class="adeal" href="https://www.amazon.es/dp/B0DLGZCY59?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
     <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DLGZCY59.01.LZZZZZZZ.jpg" alt="Swarovski Idyllia Colección"><span class="adeal-disc">-61%</span></div>
     <div class="adeal-t">Swarovski Idyllia Colección</div>
@@ -264,10 +269,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71OUMvqpXuL._SL500_.jpg" alt="FullMarks Kit tratamento anti-piolhos para crianças, elimina os piolhos, contém "><span class="adeal-disc">-52%</span></div>
     <div class="adeal-t">FullMarks Kit tratamento anti-piolhos para crianças, elimina os </div>
     <div class="adeal-p"><span class="adeal-new">11,07€</span><span class="adeal-old">23,19€</span></div>
-  </a><a class="adeal" href="https://www.amazon.es/dp/B0FVX8ZSP2?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71LS2PQibvL._SL500_.jpg" alt="Calvin Klein LV04RC272G 30S Camisola clássica"><span class="adeal-disc">-52%</span></div>
-    <div class="adeal-t">Calvin Klein LV04RC272G 30S Camisola clássica</div>
-    <div class="adeal-p"><span class="adeal-new">16,73€</span><span class="adeal-old">34,90€</span></div>
   </a><a class="adeal" href="https://www.amazon.es/dp/B0C5RY2338?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
     <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51ohVxIVNeL._SL500_.jpg" alt="Vagisil Protect Plus Higiene íntima diária, 500 ml | Higiene íntima diária com a"><span class="adeal-disc">-51%</span></div>
     <div class="adeal-t">Vagisil Protect Plus Higiene íntima diária, 500 ml | Higiene ínt</div>
@@ -300,10 +301,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0BW18GXF5.01.LZZZZZZZ.jpg" alt="NALUI - Colchão Viscoelástico Reversível Gredos 200x200cm com Sistema VISCONFORT"><span class="adeal-disc">-50%</span></div>
     <div class="adeal-t">NALUI - Colchão Viscoelástico Reversível Gredos 200x200cm com Si</div>
     <div class="adeal-p"><span class="adeal-new">105,10€</span><span class="adeal-old">210,20€</span></div>
-  </a><a class="adeal" href="https://www.amazon.es/dp/B0BTMNGCLJ?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
-    <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51+DGV25L9L._SL500_.jpg" alt="Joma Camisola Crew V homem camisola homem"><span class="adeal-disc">-50%</span></div>
-    <div class="adeal-t">Joma Camisola Crew V homem camisola homem</div>
-    <div class="adeal-p"><span class="adeal-new">12,99€</span><span class="adeal-old">25,98€</span></div>
   </a><a class="adeal" href="https://www.amazon.es/dp/B0BRCRKBCK?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
     <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0BRCRKBCK.01.LZZZZZZZ.jpg" alt="L'Oréal Paris Men Expert Power Age Sérum Hialurónico Anti-Idade, 30 ml"><span class="adeal-disc">-49%</span></div>
     <div class="adeal-t">L'Oréal Paris Men Expert Power Age Sérum Hialurónico Anti-Idade,</div>
@@ -364,6 +361,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="adeal-img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71qT7+MQnbL._SL500_.jpg" alt="Skechers Mulher Glide-Step Serene Newport Slip-In Treinador"><span class="adeal-disc">-48%</span></div>
     <div class="adeal-t">Skechers Mulher Glide-Step Serene Newport Slip-In Treinador</div>
     <div class="adeal-p"><span class="adeal-new">47,03€</span><span class="adeal-old">89,95€</span></div>
+  </a><a class="adeal" href="https://www.amazon.es/dp/B0DHZTBTW6?tag=descontoseopo-21" target="_blank" rel="sponsored nofollow noopener">
+    <div class="adeal-img"><img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DHZTBTW6.01.LZZZZZZZ.jpg" alt="ZAPATILLAS ADIDAS BREAKNET #Amazon #Moda"><span class="adeal-disc">-47%</span></div>
+    <div class="adeal-t">ZAPATILLAS ADIDAS BREAKNET #Amazon #Moda</div>
+    <div class="adeal-p"><span class="adeal-new">31,74€</span><span class="adeal-old">60,00€</span></div>
   </a></div>
       <p class="bf-note">Os links desta página são links de afiliado: se comprares, recebemos uma pequena comissão, sem custo extra para ti.</p>
     </article>
@@ -409,7 +410,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
               style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
             <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
-          </form>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
           <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
         </div>
         <div class="footer-col">
@@ -497,7 +498,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   window.toggleHeaderMenu=toggleHeaderMenu;
   var darkbtn=document.getElementById('darkbtn');
-  function setDark(on){document.documentElement.classList.toggle('dark',on);darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
   var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
   setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
   if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};

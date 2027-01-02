@@ -1,20 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<!-- Google Tag (gtag.js) GA4 & GTM -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0RQ6J310VG"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0RQ6J310VG');
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GN8283Q"></script>
+<script>window.__dpGa='G-0RQ6J310VG';window.__dpGtm='GTM-5GN8283Q';window.__dpMaybeLoad();</script>
 <meta charset="UTF-8"/>
 <meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>👖 Calças de treino adidas Workout Essentials homem, tam. L por 29,47€ (-36%) | Descontos PT</title>
-<meta name="description" content="👖 Calças de treino adidas Workout Essentials homem, tam. L em promoção por 29,47€ (antes 45,74€) — desconto de 36%, com histórico de preço."/>
+<title>Oferta já não disponível | Descontos PT</title>
+<meta name="description" content="Este desconto expirou, mas temos muitas outras ofertas ativas em Portugal."/>
 <meta name="robots" content="noindex, follow"/>
 <meta name="google-site-verification" content="-yT-AuIAjHED98mj0rGiJLF47AGgtcY5w-Jc3wNH540"/>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"/>
@@ -25,19 +58,55 @@
 <meta name="theme-color" content="#ff6a00"/>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
 <link rel="canonical" href="https://descontospt.pt/d/1kpzdwx.html"/>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
-     crossorigin="anonymous"></script>
-<meta property="og:type" content="product"/>
+<meta property="og:type" content="article"/>
 <meta property="og:locale" content="pt_PT"/>
-<meta property="og:site_name" content="Promoções PT"/>
-<meta property="og:title" content="👖 Calças de treino adidas Workout Essentials homem, tam. L | Descontos PT"/>
-<meta property="og:description" content="👖 Calças de treino adidas Workout Essentials homem, tam. L em promoção por 29,47€ (antes 45,74€) — poupança com histórico de preço."/>
+<meta property="og:title" content="Oferta já não disponível"/>
+<meta property="og:description" content="Este desconto expirou, mas temos muitas outras ofertas ativas em Portugal."/>
 <meta property="og:url" content="https://descontospt.pt/d/1kpzdwx.html"/>
-<meta property="og:image" content="https://images-eu.ssl-images-amazon.com/images/P/B0F57T3CC2.01.LZZZZZZZ.jpg"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"👖 Calças de treino adidas Workout Essentials homem, tam. L","image":"https://images-eu.ssl-images-amazon.com/images/P/B0F57T3CC2.01.LZZZZZZZ.jpg","description":"Oferta verificada: 👖 Calças de treino adidas Workout Essentials homem, tam. L disponível por 29,47€ em Amazon. Poupança direta de 16,27€ (-36%). Preço analisado com histórico e garantia de compra em Portugal.","sku":"SKU-1kpzdwx","mpn":"MPN-1kpzdwx","brand":{"@type":"Brand","name":"Adidas"},"url":"https://descontospt.pt/d/1kpzdwx.html","offers":{"@type":"Offer","price":"29.47","priceCurrency":"EUR","validFrom":"2026-12-30","priceValidUntil":"2027-01-30","itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","url":"https://www.amazon.es/dp/B0F57T3CC2?tag=descontoseopo-21","seller":{"@type":"Organization","name":"Amazon"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":4,"unitCode":"DAY"}}}}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/d.css?v=9eed83b9e9">
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
+     crossorigin="anonymous"></script>
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/c.css?v=f2ac4aaa1b">
 </head>
 <body>
   <div class="wrap">
@@ -67,220 +136,24 @@
       </div>
     </header>
 
-    <div class="bread"><a href="../">← Todas as ofertas</a> · ⚽ Desporto</div>
-
-    <div class="product">
-      <div class="pimg">
-        <span class="disc disc-fair">-36%</span>
-        <span class="store">Amazon</span>
-        <img src="https://images-eu.ssl-images-amazon.com/images/P/B0F57T3CC2.01.LZZZZZZZ.jpg" alt="👖 Calças de treino adidas Workout Essentials homem, tam. L">
+    
+    <style>.exp-top{padding:20px 0 4px}.exp-top h1{margin:0 0 8px}.exp-top p{color:var(--muted);margin:0 0 16px;max-width:680px;line-height:1.5}#expirada{min-height:100vh}</style>
+    <main class="content-page exp">
+      <div class="exp-top"><h1>Esta promoção terminou, mas há alternativas</h1><p>«👖 Calças de treino adidas Workout Essentials homem, tam. L» já saiu da nossa lista de ofertas.</p></div>
+      <div id="expirada" data-t="👖 Calças de treino adidas Workout Essentials homem, tam. L" data-c="sports" data-p="29.47">
+        <p class="exp-load"><a href="/">Ver as ofertas de hoje →</a></p>
       </div>
-      <div class="pinfo">
-        <span class="cat">⚽ Desporto</span>
-        <h1>👖 Calças de treino adidas Workout Essentials homem, tam. L</h1>
-        <div class="bigprices">
-          <span class="bignew">29,47€</span>
-          <span class="bigold">45,74€</span>
-        </div>
-        <span class="bigsave">Poupas 16,27€ (-36%)</span>
-        
-        <div class="freshness-warn" style="margin:6px 0;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:var(--text,#0f172a);font-size:12.5px;line-height:1.45;max-width:380px;">⏳ <strong>Oferta publicada há mais de 24 horas:</strong> os preços na Amazon mudam ao minuto. Confirma o valor atual no botão abaixo ou vê as <strong>alternativas ativas verificadas</strong> mais abaixo nesta página.</div>
-        <a class="btn" href="https://www.amazon.es/dp/B0F57T3CC2?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">🛒 Ver oferta na Amazon →</a>
-        <button class="sharebtn" data-t="👖 Calças de treino adidas Workout Essentials homem, tam. L" data-d="29,47€ (era 45,74€, -36%)" data-u="https://www.amazon.es/dp/B0F57T3CC2?tag=descontoseopo-21" data-i="https://images-eu.ssl-images-amazon.com/images/P/B0F57T3CC2.01.LZZZZZZZ.jpg">🔗 Partilhar esta oferta</button>
-        <a class="cat-alert-cta" href="https://t.me/DescontosPT_pt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:9px 12px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.25);color:var(--accent2);font-size:12.5px;font-weight:700;text-decoration:none;text-align:center;max-width:380px;">🔔 Receber alertas de Desporto no Telegram</a>
-        <span class="meta">Preço verificado quando publicámos a oferta — pode mudar a qualquer momento.</span>
-      </div>
-    </div>
-
-    <!-- AI Editorial Description (AdSense Compliance) -->
-    <div class="panel editorial-panel">
-      <div class="editorial-desc">
-        
-      <div class="review-body">
-        <div class="article-lead-box">
-          <h3 class="article-subtitle">📰 Calças Adidas Workout Essentials para treino masculino</h3>
-          <p class="article-lead-p">Estas calças da linha Workout Essentials da Adidas são uma opção básica e funcional para o teu dia a dia desportivo. Tratam-se de um modelo clássico em tamanho L, pensado para quem procura conforto sem complicações.</p>
-          <p class="article-body-p">Espera um corte reto e confortável que permite liberdade de movimento durante exercícios leves ou caminhadas. O tecido tende a ser leve e respirável, ideal para sessões de treino moderado.</p>
-          <p class="article-body-p">A construção segue o padrão das linhas essenciais da Adidas, focada na durabilidade e simplicidade. Geralmente incluem bolsos frontais e um cós com cordão ajustável para melhor ajuste.</p>
-        </div>
-        
-        <div class="specs-box">
-          <p class="specs-title">📋 <strong>Ficha Técnica &amp; Especificações Detalhadas:</strong></p>
-          <div class="specs-table">
-            
-      <div class="spec-item">
-        <span class="spec-k">Marca</span>
-        <span class="spec-v">Adidas</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Linha</span>
-        <span class="spec-v">Workout Essentials</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Género</span>
-        <span class="spec-v">Homem</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Tamanho</span>
-        <span class="spec-v">L</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Tipo</span>
-        <span class="spec-v">Calças de treino</span>
-      </div>
-          </div>
-        </div>
-
-        <div class="review-section-title">👥 <strong>Perfil de Utilização Recomendado</strong></div>
-        <div class="profile-grid">
-          <div class="target-box">
-            <h4>🎯 Para Quem É Ideal</h4>
-            <p>Ideal para quem quer uma calça de ginásio simples, versátil e de boa relação qualidade-preço para uso regular.</p>
-          </div>
-          <div class="avoid-box">
-            <h4>⚠️ A Considerar / Menos Indicado</h4>
-            <p>Quem procura tecidos de alta compressão, secagem ultrarrápida ou calças específicas para treino de alta intensidade pode preferir linhas mais técnicas.</p>
-          </div>
-        </div>
-
-        <div class="review-section-title">⚖️ <strong>Balanço Crítico: Pontos Fortes vs. Cuidados</strong></div>
-        <div class="pros-cons-grid">
-          <div class="pros-box">
-            <h4>✅ Vantagens &amp; Destaques</h4>
-            <ul>
-              <li>Preços acessíveis</li>
-              <li>Conforto comprovado</li>
-              <li>Versatilidade para treino e casual</li>
-            </ul>
-          </div>
-          <div class="cons-box">
-            <h4>⚠️ Aspetos a Notar</h4>
-            <ul>
-              <li>Acabamento mais básico</li>
-              <li>Menos tecnologia no tecido</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="verdict-box">
-          <h4>💡 Veredito Editorial Descontos PT: Vale a Pena Comprar?</h4>
-          <p>Por <strong>29,47€</strong> (desconto de 36% face aos 45,74€ anteriores). Vê acima se este é ou não o melhor preço que já vimos.</p>
-          <p style="margin-top:8px;font-size:13.5px;color:var(--text,#334155);">
-            Verificação automática: comparámos este preço com o que já registámos para o mesmo artigo na <strong>Amazon</strong>. Não testámos o produto.
-          </p>
-        </div>
-
-        <div class="guarantee-box">
-          🛡️ <strong>Os teus direitos:</strong> garantia legal de <strong>3 anos</strong> (DL 84/2021) e <strong>14 dias</strong> para devolver sem justificação (DL 24/2014). A Amazon pode dar prazos maiores — confirma na loja.
-        </div>
-      </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>📈 Histórico de preço</h2>
-      <p class="histnote">⏳ Ainda poucas observações — o gráfico aparece quando o nosso robô voltar a ver este produto.</p>
-      
-    <div class="tiles">
-      <div class="tile"><span class="tlbl">Mínimo visto</span><span class="tval" style="color:var(--green)">29,47€</span></div>
-      <div class="tile"><span class="tlbl">Preço médio</span><span class="tval">29,47€</span></div>
-      <div class="tile"><span class="tlbl">Máximo visto</span><span class="tval">29,47€</span></div>
-      <div class="tile"><span class="tlbl">Observações</span><span class="tval">1× desde 30/12/2026</span></div>
-    </div>
-      <div class="verdict-wrap"><span class="verdict-lbl">🏷️ Veredicto Descontos PT</span><div class="verdict verdict-good">🟢 <strong>Desconto de 36%</strong> face ao preço de referência (45,74€). Ainda não temos histórico próprio deste produto — começamos a acompanhá-lo a partir de agora para confirmar se o desconto é real.</div></div>
-      <p class="disclaimer">Histórico próprio: registamos o preço cada vez que o nosso robô encontra este produto. Não é o histórico completo da loja.</p>
-    </div>
-
-    <div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin:0;">🛍️ Mais em Desporto</h2></div>
-    <div class="grid"><div class="card"><a class="imglink" href="./lg4wbi.html"><div class="imgwrap">
-    <span class="disc disc-med">-50%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CZTRVZ92.01.LZZZZZZZ.jpg" alt="adidas Men's Calções Essentials Chelsea 3 bandas"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./lg4wbi.html"><div class="title">adidas Men's Calções Essentials Chelsea 3 bandas</div></a>
-    <div class="prices">
-      <span class="new">14,23€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">28,46€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 14,23€ (-50%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0CZTRVZ92?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./B0HWCZSH2G.html"><div class="imgwrap">
-    <span class="disc disc-hot">-67%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/71SGSCHndDL._SL500_.jpg" alt="ZOVIMAX Auriculares de condução óssea Bluetooth 6.0, auriculares de natação IPX8"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./B0HWCZSH2G.html"><div class="title">ZOVIMAX Auriculares de condução óssea Bluetooth 6.0, auriculares de natação IPX8, MP3 de 8 GB, auriculares para natação, 20 horas de autonomia, auriculares abertos sem fios para correr, ciclismo</div></a>
-    <div class="prices">
-      <span class="new">60,98€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">182,96€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 121,98€ (-67%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0HWCZSH2G?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1np4teo.html"><div class="imgwrap">
-    <span class="disc disc-fair">-20%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FV55LRBZ.01.LZZZZZZZ.jpg" alt="PUMA Luvas de guarda-redes FUTURE Match Unisex, Luvas de guarda-redes unisex par"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./1np4teo.html"><div class="title">PUMA Luvas de guarda-redes FUTURE Match Unisex, Luvas de guarda-redes unisex para todas as idades</div></a>
-    <div class="prices">
-      <span class="new">16,06€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">19,99€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 3,93€ (-20%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0FV55LRBZ?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./af5gb9.html"><div class="imgwrap">
-    <span class="disc disc-med">-40%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FW47QMKD.01.LZZZZZZZ.jpg" alt="adidas Running Essential Climacool 6 Panel Baseball Boné de basebol unissexo adu"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./af5gb9.html"><div class="title">adidas Running Essential Climacool 6 Panel Baseball Boné de basebol unissexo adulto</div></a>
-    <div class="prices">
-      <span class="new">12,19€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">20,33€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 8,14€ (-40%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0FW47QMKD?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1otgt14.html"><div class="imgwrap">
-    <span class="disc disc-med">-40%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0H4MCXYNM.01.LZZZZZZZ.jpg" alt="Asics Gel-Pulse 17 SneakerMujer"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./1otgt14.html"><div class="title">Asics Gel-Pulse 17 SneakerMujer</div></a>
-    <div class="prices">
-      <span class="new">67,10€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">111,82€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 44,72€ (-40%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0H4MCXYNM?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./qdah7f.html"><div class="imgwrap">
-    <span class="disc disc-hot">-60%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G27HB88Q.01.LZZZZZZZ.jpg" alt="Reebok Viva Speed Sapatilhas para homem"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./qdah7f.html"><div class="title">Reebok Viva Speed Sapatilhas para homem</div></a>
-    <div class="prices">
-      <span class="new">24,39€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">61,00€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 36,61€ (-60%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0G27HB88Q?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./15dqoho.html"><div class="imgwrap">
-    <span class="disc disc-med">-55%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0F2FWLTR5.01.LZZZZZZZ.jpg" alt="adidas Men's Duramo Sapatilha SL 2 Running"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./15dqoho.html"><div class="title">adidas Men's Duramo Sapatilha SL 2 Running</div></a>
-    <div class="prices">
-      <span class="new">29,43€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">66,07€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 36,64€ (-55%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0F2FWLTR5?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./7isree.html"><div class="imgwrap">
-    <span class="disc disc-fair">-38%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DLBGPXD1.01.LZZZZZZZ.jpg" alt="Salomon Ultra Flow Sapatilhas de trail running para homem"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./7isree.html"><div class="title">Salomon Ultra Flow Sapatilhas de trail running para homem</div></a>
-    <div class="prices">
-      <span class="new">82,32€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">132,15€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 49,83€ (-38%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0DLBGPXD1?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
+      <section class="exp-nl">
+        <div><strong>Não percas a próxima</strong><p>As 10 melhores ofertas da semana no teu email, à sexta-feira. Para avisos na hora, segue o <a href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">canal de WhatsApp</a>.</p></div>
+        <form class="newsletter-ajax-form">
+          <input type="text" name="hp" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="email" name="email" required placeholder="o-teu-email@exemplo.com" aria-label="Email">
+          <button type="submit">Subscrever</button>
+          <div class="nl-status" style="display:none"></div>
+        <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
+      </section>
+    </main>
+    <script src="/expirada.js" defer></script>
 
     
     <footer>
@@ -323,7 +196,7 @@
             <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
               style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
             <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
-          </form>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
           <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
         </div>
         <div class="footer-col">
@@ -343,38 +216,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras.</p>
+        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras. · <a href="#" data-dp-cookies>Gerir cookies</a></p>
       </div>
     </footer>
 
-    <!-- Banner de Consentimento de Cookies e Privacidade (RGPD / Google AdSense) -->
-    <div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Aviso de Cookies e Privacidade">
-      <div class="cookie-text">
-        🍪 <strong>A tua privacidade é prioridade:</strong> Utilizamos cookies essenciais, analíticos e de publicidade (incluindo <strong>Google AdSense</strong>) para personalizar anúncios e garantir a melhor experiência de poupança em conformidade com o RGPD. Consulta a nossa <a href="../privacy-policy/">Política de Privacidade</a>.
-      </div>
-      <div class="cookie-actions">
-        <button id="cookie-accept" class="cookie-btn-accept">Aceitar Todos</button>
-        <button id="cookie-essential" class="cookie-btn-essential">Apenas Essenciais</button>
-      </div>
-    </div>
     <script>
-      (function(){
-        try {
-          var consent = localStorage.getItem('descontos_cookie_consent');
-          var el = document.getElementById('cookie-consent');
-          if (!consent && el) {
-            el.style.display = 'flex';
-            document.getElementById('cookie-accept').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'all');
-              el.style.display = 'none';
-            };
-            document.getElementById('cookie-essential').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'essential');
-              el.style.display = 'none';
-            };
-          }
-        } catch(e) {}
-      })();
       (function(){
         document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
           form.addEventListener('submit', function(e){
@@ -438,56 +284,10 @@
   }
   window.toggleHeaderMenu=toggleHeaderMenu;
   var darkbtn=document.getElementById('darkbtn');
-  function setDark(on){document.documentElement.classList.toggle('dark',on);darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
   var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
   setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
   if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};
-
-</script>
-<script>
-(function(){
-  function legenda(t,d,u){ return t + (d? '\n\n'+d : '') + '\n\n👉 ' + u; }
-  function menu(t,d,u,i){
-    var texto = legenda(t,d,u);
-    var enc = encodeURIComponent, encT = enc(texto), encU = enc(u), encTt = enc(t);
-    var ov = document.createElement('div'); ov.className='shovl';
-    ov.innerHTML =
-      '<div class="shbox" role="dialog">' +
-        '<h3>Partilhar</h3>' +
-        '<p class="shsub">'+t.replace(/</g,'&lt;')+'</p>' +
-        '<div class="shgrid">' +
-          '<a href="https://www.facebook.com/sharer/sharer.php?u='+encU+'&quote='+encT+'" target="_blank" rel="noopener">📘 Facebook</a>' +
-          '<a href="https://wa.me/?text='+enc(texto)+'" target="_blank" rel="noopener">💬 WhatsApp</a>' +
-          '<a href="https://t.me/share/url?url='+encU+'&text='+encTt+'" target="_blank" rel="noopener">📢 Telegram</a>' +
-          '<a href="https://twitter.com/intent/tweet?text='+encTt+'&url='+encU+'" target="_blank" rel="noopener">✖️ X / Twitter</a>' +
-          '<button type="button" data-copy="1">📋 Copiar legenda</button>' +
-          (i? '<a href="'+i+'" target="_blank" rel="noopener">🖼️ Abrir imagem</a>' : '') +
-        '</div>' +
-        '<p class="shhint">Para TikTok, YouTube ou Instagram: copia a legenda e guarda a imagem, depois publica na app. Estas não permitem pré-preencher o post por link.</p>' +
-        '<button class="shclose" type="button">Fechar</button>' +
-      '</div>';
-    document.body.appendChild(ov);
-    ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
-    ov.querySelector('.shclose').onclick = function(){ ov.remove(); };
-    var cp = ov.querySelector('[data-copy]');
-    if(cp) cp.onclick = function(){
-      navigator.clipboard.writeText(texto).then(function(){ cp.textContent='✅ Copiado!'; }, function(){ cp.textContent='Copia manualmente'; });
-    };
-  }
-  // Delegação: apanha cliques em .sharebtn mesmo nos cartões criados dinamicamente.
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('.sharebtn');
-    if(!b) return;
-    e.preventDefault();
-    var t=b.dataset.t, d=b.dataset.d||'', u=b.dataset.u, i=b.dataset.i||'';
-    if(navigator.share){
-      // url separado do texto para o link não aparecer duplicado no menu nativo.
-      navigator.share({ title: t, text: t + (d? '\n\n'+d : ''), url: u }).catch(function(){});
-    } else {
-      menu(t,d,u,i);
-    }
-  });
-})();
 </script>
 </body>
 </html>

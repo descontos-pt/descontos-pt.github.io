@@ -1,15 +1,48 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<!-- Google Tag (gtag.js) GA4 & GTM -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0RQ6J310VG"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0RQ6J310VG');
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GN8283Q"></script>
+<script>window.__dpGa='G-0RQ6J310VG';window.__dpGtm='GTM-5GN8283Q';window.__dpMaybeLoad();</script>
 <meta charset="UTF-8"/>
 <meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -25,7 +58,47 @@
 <meta name="theme-color" content="#ff6a00"/>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
 <link rel="canonical" href="https://descontospt.pt/d/q8kv7.html"/>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
      crossorigin="anonymous"></script>
 <meta property="og:type" content="product"/>
 <meta property="og:locale" content="pt_PT"/>
@@ -34,10 +107,9 @@
 <meta property="og:description" content="Puma 655921 05, t-shirt de manga comprida para crianças em promoção por 18,50€ (antes 34,95€) — poupança com histórico de preço."/>
 <meta property="og:url" content="https://descontospt.pt/d/q8kv7.html"/>
 <meta property="og:image" content="https://m.media-amazon.com/images/I/71OaeK2-xWL._SL500_.jpg"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Puma 655921 05, t-shirt de manga comprida para crianças","image":"https://m.media-amazon.com/images/I/71OaeK2-xWL._SL500_.jpg","description":"Oferta verificada: Puma 655921 05, t-shirt de manga comprida para crianças disponível por 18,50€ em Amazon. Poupança direta de 16,45€ (-47%). Preço analisado com histórico e garantia de compra em Portugal.","sku":"SKU-q8kv7","mpn":"MPN-q8kv7","brand":{"@type":"Brand","name":"Puma"},"url":"https://descontospt.pt/d/q8kv7.html","offers":{"@type":"Offer","price":"18.50","priceCurrency":"EUR","validFrom":"2027-01-01","priceValidUntil":"2027-01-31","itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","url":"https://www.amazon.es/dp/B077SSZY6F?tag=descontoseopo-21","seller":{"@type":"Organization","name":"Amazon"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":4,"unitCode":"DAY"}}}}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/d.css?v=9eed83b9e9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Puma 655921 05, t-shirt de manga comprida para crianças","image":"https://m.media-amazon.com/images/I/71OaeK2-xWL._SL500_.jpg","description":"Oferta verificada: Puma 655921 05, t-shirt de manga comprida para crianças disponível por 18,50€ em Amazon. Poupança direta de 16,45€ (-47%). Preço analisado com histórico e garantia de compra em Portugal.","sku":"SKU-q8kv7","mpn":"MPN-q8kv7","brand":{"@type":"Brand","name":"Puma"},"url":"https://descontospt.pt/d/q8kv7.html","offers":{"@type":"Offer","price":"18.50","priceCurrency":"EUR","validFrom":"2027-01-01","priceValidUntil":"2027-02-01","itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","url":"https://www.amazon.es/dp/B077SSZY6F?tag=descontoseopo-21","seller":{"@type":"Organization","name":"Amazon"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":4,"unitCode":"DAY"}}}}}</script>
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/d.css?v=c6ba409c27">
 </head>
 <body>
   <div class="wrap">
@@ -192,95 +264,95 @@
     </div>
 
     <div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin:0;">🛍️ Mais em Bebé &amp; Criança</h2></div>
-    <div class="grid"><div class="card"><a class="imglink" href="./1f6xmns.html"><div class="imgwrap">
-    <span class="disc disc-med">-50%</span>
+    <div class="grid"><div class="card"><a class="imglink" href="./s5t0qg.html"><div class="imgwrap">
+    <span class="disc disc-hot">-65%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G95P5L8Z.01.LZZZZZZZ.jpg" alt="Geox Sapatilhas Sem Cordones Ciberdron ZapatillasNiños"></div></a>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B00DG9SEEG.01.LZZZZZZZ.jpg" alt="KEEN Sandália unissexo para crianças Newport H2"></div></a>
     <div class="body">
-    <a class="titlelink" href="./1f6xmns.html"><div class="title">Geox Sapatilhas Sem Cordones Ciberdron ZapatillasNiños</div></a>
+    <a class="titlelink" href="./s5t0qg.html"><div class="title">KEEN Sandália unissexo para crianças Newport H2</div></a>
     <div class="prices">
-      <span class="new">33,04€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">66,08€</span></span>
+      <span class="new">24,91€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">71,16€</span></span>
     </div>
-    <div class="savings">💸 Poupas 33,04€ (-50%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0G95P5L8Z?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./15rbwgl.html"><div class="imgwrap">
-    <span class="disc disc-med">-54%</span>
+    <div class="savings">💸 Poupas 46,25€ (-65%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B00DG9SEEG?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./135uvkn.html"><div class="imgwrap">
+    <span class="disc disc-med">-55%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G95QZ9RJ.01.LZZZZZZZ.jpg" alt="Geox Sapatilhas Sem Cordones Ciberdron ZapatillasNiños"></div></a>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B083VMJHTC.01.LZZZZZZZ.jpg" alt="VTech Switch &amp; Go Dinos Barro, o Tiranossauro Rex 4x4, Dinossauro eletrônico"></div></a>
     <div class="body">
-    <a class="titlelink" href="./15rbwgl.html"><div class="title">Geox Sapatilhas Sem Cordones Ciberdron ZapatillasNiños</div></a>
+    <a class="titlelink" href="./135uvkn.html"><div class="title">VTech Switch &amp; Go Dinos Barro, o Tiranossauro Rex 4x4, Dinossauro eletrônico interativo transformável em carro com voz, Funções, mais de 60 Sons e Frases, Cor Verde (80-197222)</div></a>
     <div class="prices">
-      <span class="new">33,04€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">71,06€</span></span>
+      <span class="new">15,24€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">33,53€</span></span>
     </div>
-    <div class="savings">💸 Poupas 38,02€ (-54%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0G95QZ9RJ?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./a725kd.html"><div class="imgwrap">
-    <span class="disc disc-fair">-32%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G44P3BC6.01.LZZZZZZZ.jpg" alt="NICI Elefante de peluche - flora, 18 cm, cinzento - 62737"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./a725kd.html"><div class="title">NICI Elefante de peluche - flora, 18 cm, cinzento - 62737</div></a>
-    <div class="prices">
-      <span class="new">11,33€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">16,66€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 5,33€ (-32%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0G44P3BC6?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./amdh9.html"><div class="imgwrap">
+    <div class="savings">💸 Poupas 18,29€ (-55%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B083VMJHTC?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1j2v6ad.html"><div class="imgwrap">
     <span class="disc disc-fair">-34%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FFHGHN66.01.LZZZZZZZ.jpg" alt="Canal Toys - So Slime - máquina Slime Mixer Machine Yummy"></div></a>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G7LG7HZK.01.LZZZZZZZ.jpg" alt="PLAYMOBIL My Life Estádio de futebol"></div></a>
     <div class="body">
-    <a class="titlelink" href="./amdh9.html"><div class="title">Canal Toys - So Slime - máquina Slime Mixer Machine Yummy</div></a>
+    <a class="titlelink" href="./1j2v6ad.html"><div class="title">PLAYMOBIL My Life Estádio de futebol</div></a>
     <div class="prices">
-      <span class="new">23,43€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">35,57€</span></span>
+      <span class="new">21,34€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">32,12€</span></span>
     </div>
-    <div class="savings">💸 Poupas 12,14€ (-34%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0FFHGHN66?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./12ai0sb.html"><div class="imgwrap">
-    <span class="disc disc-fair">-31%</span>
+    <div class="savings">💸 Poupas 10,78€ (-34%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0G7LG7HZK?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1xqznko.html"><div class="imgwrap">
+    <span class="disc disc-fair">-38%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G6FCLB5R.01.LZZZZZZZ.jpg" alt="Skechers Go Run 400 V2 Quanta-Stride Sapatilhas para criança"></div></a>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0B26LWKTL.01.LZZZZZZZ.jpg" alt="Blue Ocean LEGO Star Wars AT-AT Conjunto de papel de alumínio 912282 (embalado)"></div></a>
     <div class="body">
-    <a class="titlelink" href="./12ai0sb.html"><div class="title">Skechers Go Run 400 V2 Quanta-Stride Sapatilhas para criança</div></a>
+    <a class="titlelink" href="./1xqznko.html"><div class="title">Blue Ocean LEGO Star Wars AT-AT Conjunto de papel de alumínio 912282 (embalado)</div></a>
     <div class="prices">
-      <span class="new">24,39€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">35,52€</span></span>
+      <span class="new">11,22€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">18,24€</span></span>
     </div>
-    <div class="savings">💸 Poupas 11,13€ (-31%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0G6FCLB5R?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1jhmah8.html"><div class="imgwrap">
-    <span class="disc disc-fair">-35%</span>
+    <div class="savings">💸 Poupas 7,02€ (-38%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0B26LWKTL?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./n0y38z.html"><div class="imgwrap">
+    <span class="disc disc-med">-48%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0C4V27SQR.01.LZZZZZZZ.jpg" alt="Educa - Conjunto de quatro quebra-cabeças progressivos de 12 a 25 peças com pers"></div></a>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/61LvBJ8lrBL._SL500_.jpg" alt="adidas Ténis unissexo para crianças, tamanho 3,0 K"></div></a>
     <div class="body">
-    <a class="titlelink" href="./1jhmah8.html"><div class="title">Educa - Conjunto de quatro quebra-cabeças progressivos de 12 a 25 peças com personagens de Bluey | apresentado numa magnífica mala para poder armazená-los. Recomendado a partir de 3 anos (19830)</div></a>
+    <a class="titlelink" href="./n0y38z.html"><div class="title">adidas Ténis unissexo para crianças, tamanho 3,0 K</div></a>
     <div class="prices">
-      <span class="new">8,63€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">13,21€</span></span>
+      <span class="new">20,94€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">40,00€</span></span>
     </div>
-    <div class="savings">💸 Poupas 4,58€ (-35%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0C4V27SQR?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1kut0lo.html"><div class="imgwrap">
-    <span class="disc disc-fair">-29%</span>
+    <div class="savings">💸 Poupas 19,06€ (-48%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0F2B3WGXP?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1w1z7gn.html"><div class="imgwrap">
+    <span class="disc disc-med">-52%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/71NT1B071eL._SL500_.jpg" alt="ESAKO Telescópio para crianças e principiantes, telescópio refrator astronómico "></div></a>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/71OUMvqpXuL._SL500_.jpg" alt="FullMarks Kit tratamento anti-piolhos para crianças, elimina os piolhos, contém "></div></a>
     <div class="body">
-    <a class="titlelink" href="./1kut0lo.html"><div class="title">ESAKO Telescópio para crianças e principiantes, telescópio refrator astronómico portátil com abertura de 70 mm com 3 oculares, adaptador de telefone, tripé ajustável em altura</div></a>
+    <a class="titlelink" href="./1w1z7gn.html"><div class="title">FullMarks Kit tratamento anti-piolhos para crianças, elimina os piolhos, contém loção de 100 ml, champô pós-tratamento 150 ml e lendreira metálica</div></a>
     <div class="prices">
-      <span class="new">49,99€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">69,99€</span></span>
+      <span class="new">11,07€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">23,19€</span></span>
     </div>
-    <div class="savings">💸 Poupas 20,00€ (-29%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0D8Y3DMZ9?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./t6fb8v.html"><div class="imgwrap">
-    <span class="disc disc-med">-47%</span>
+    <div class="savings">💸 Poupas 12,12€ (-52%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B01BMLRSGO?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./19e31k3.html"><div class="imgwrap">
+    <span class="disc disc-med">-54%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0D8JZXT2Q.01.LZZZZZZZ.jpg" alt="adidas Gamespec Kids Tennis Sapatilhas de ténis unissexo para crianças"></div></a>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/71cFuITH8kL._SL500_.jpg" alt="HEX BOTS Robotic Rhino Beetle, Autonomous Mechanic Insect Toys for Kids, Adjusta"></div></a>
     <div class="body">
-    <a class="titlelink" href="./t6fb8v.html"><div class="title">adidas Gamespec Kids Tennis Sapatilhas de ténis unissexo para crianças</div></a>
+    <a class="titlelink" href="./19e31k3.html"><div class="title">HEX BOTS Robotic Rhino Beetle, Autonomous Mechanic Insect Toys for Kids, Adjustable Robotic Rhino Beetle Figure, Robot Toys for Boys &amp; Girls Ages 4 &amp; Up, Blue</div></a>
     <div class="prices">
-      <span class="new">24,34€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">45,74€</span></span>
+      <span class="new">5,93€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">12,99€</span></span>
     </div>
-    <div class="savings">💸 Poupas 21,40€ (-47%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0D8JZXT2Q?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
+    <div class="savings">💸 Poupas 7,06€ (-54%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0F672RGXM?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1c3kimj.html"><div class="imgwrap">
+    <span class="disc disc-hot">-64%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/81kyi7tGTtL._SL500_.jpg" alt="Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, presente para criança 4"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./1c3kimj.html"><div class="title">Ravensburger - Puzzles Beyblade | Puzzle 4 anos ou mais, presente para criança 4 anos ou mais de 60 peças, quebra-cabeças para crianças de 70 x 50 cm, Ravensburger Puzzle</div></a>
+    <div class="prices">
+      <span class="new">5,58€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">15,55€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 9,97€ (-64%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0DP38CW99?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
 
     
     <footer>
@@ -323,7 +395,7 @@
             <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
               style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
             <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
-          </form>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
           <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
         </div>
         <div class="footer-col">
@@ -343,38 +415,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras.</p>
+        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras. · <a href="#" data-dp-cookies>Gerir cookies</a></p>
       </div>
     </footer>
 
-    <!-- Banner de Consentimento de Cookies e Privacidade (RGPD / Google AdSense) -->
-    <div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Aviso de Cookies e Privacidade">
-      <div class="cookie-text">
-        🍪 <strong>A tua privacidade é prioridade:</strong> Utilizamos cookies essenciais, analíticos e de publicidade (incluindo <strong>Google AdSense</strong>) para personalizar anúncios e garantir a melhor experiência de poupança em conformidade com o RGPD. Consulta a nossa <a href="../privacy-policy/">Política de Privacidade</a>.
-      </div>
-      <div class="cookie-actions">
-        <button id="cookie-accept" class="cookie-btn-accept">Aceitar Todos</button>
-        <button id="cookie-essential" class="cookie-btn-essential">Apenas Essenciais</button>
-      </div>
-    </div>
     <script>
-      (function(){
-        try {
-          var consent = localStorage.getItem('descontos_cookie_consent');
-          var el = document.getElementById('cookie-consent');
-          if (!consent && el) {
-            el.style.display = 'flex';
-            document.getElementById('cookie-accept').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'all');
-              el.style.display = 'none';
-            };
-            document.getElementById('cookie-essential').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'essential');
-              el.style.display = 'none';
-            };
-          }
-        } catch(e) {}
-      })();
       (function(){
         document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
           form.addEventListener('submit', function(e){
@@ -438,7 +483,7 @@
   }
   window.toggleHeaderMenu=toggleHeaderMenu;
   var darkbtn=document.getElementById('darkbtn');
-  function setDark(on){document.documentElement.classList.toggle('dark',on);darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
   var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
   setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
   if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};

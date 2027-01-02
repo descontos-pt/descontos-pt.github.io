@@ -37,7 +37,8 @@ function aviso(){
 }
 window.__dpAbrirCookies=aviso;
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
-function pronto(){window.__dpMaybeLoad();if(!v)aviso();}
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script>
@@ -98,14 +99,14 @@ function aviso(){
 }
 window.__dpAbrirCookies=aviso;
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
-function pronto(){window.__dpMaybeLoad();if(!v)aviso();}
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
 })();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
      crossorigin="anonymous"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/c.css?v=5ea080ff87">
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/c.css?v=f2ac4aaa1b">
 </head>
 <body>
   <div class="wrap">
@@ -156,29 +157,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <li><strong>AliExpress Affiliate & Outras Redes:</strong> Ao clicares em links de produtos e concluíres uma compra elegível, poderemos receber uma pequena comissão da plataforma parceira. <strong>Isto nunca tem qualquer custo adicional para ti</strong> — o preço final que pagas é rigorosamente o mesmo.</li>
 </ul>
 
-<h2>4. Informações que Recolhemos Automaticamente</h2>
-<p>Como a maioria dos websites na Internet, recolhemos e utilizamos informação contida em registos de tráfego e servidores (ficheiros de log):</p>
+<h2>4. Que dados tratamos, para quê e durante quanto tempo</h2>
 <ul>
-  <li>Endereço IP (anonimizado e truncado de acordo com as normas europeias);</li>
-  <li>Tipo e versão do navegador (browser) e sistema operativo;</li>
-  <li>Páginas visitadas, hora da visita e tempo de permanência;</li>
-  <li>Preferências de navegação locais (como a escolha de Modo Claro ou Modo Escuro, guardada localmente no teu próprio dispositivo via <code>localStorage</code>).</li>
+  <li><strong>Alojamento do site:</strong> o site está alojado no GitHub Pages. Como em qualquer site, o servidor do GitHub regista dados técnicos da visita (por exemplo, o endereço IP e o navegador) para segurança e funcionamento. Nós não temos acesso a esses registos.</li>
+  <li><strong>Estatísticas (Google Analytics 4):</strong> só são ativadas se carregares em «Aceitar» no aviso de cookies. Servem para saber que páginas são mais vistas. Sem o teu consentimento, o Google Analytics não é carregado.</li>
+  <li><strong>Publicidade (Google AdSense):</strong> se aceitares, a Google pode mostrar anúncios personalizados. Se recusares, continuam a aparecer anúncios, mas não personalizados e sem cookies de publicidade.</li>
+  <li><strong>Newsletter:</strong> se subscreveres, guardamos o teu email (e o primeiro nome, se o indicares) para te enviar emails com ofertas, no máximo 1 por semana. A base legal é o teu consentimento. Os emails são enviados através da Brevo (Sendinblue SAS, França, UE). Guardamos estes dados até cancelares a subscrição, o que podes fazer no link que está no fim de cada email. Não guardamos o teu endereço IP quando subscreves.</li>
+  <li><strong>Emails que nos envias</strong> (por exemplo, pedidos de parceria): usados só para te responder e tratar o assunto, e apagados no máximo 24 meses depois do último contacto, salvo se a lei (por exemplo, a faturação) obrigar a guardar mais tempo.</li>
+  <li><strong>Preferências no teu dispositivo:</strong> a escolha do aviso de cookies e do modo claro/escuro ficam guardadas só no teu navegador (<code>localStorage</code>), não nos são enviadas.</li>
+</ul>
+<p>Não vendemos dados pessoais e não os usamos para outros fins.</p>
+
+<h2>5. Cookies: como mudar de ideias</h2>
+<p>Na primeira visita perguntamos se aceitas cookies de estatística e de publicidade. Podes mudar a tua escolha a qualquer momento em <a href="#" data-dp-cookies>Gerir cookies</a> (também no fundo de cada página). Podes ainda apagar os cookies nas definições do teu navegador (Chrome, Firefox, Safari, Edge).</p>
+<ul>
+  <li><code>descontos_cookie_consent</code> e <code>dark</code> (no teu navegador): guardam a tua escolha de cookies e o modo claro/escuro. Necessários, sem prazo.</li>
+  <li><code>_ga</code>, <code>_ga_*</code> (Google Analytics): só com consentimento; a Google guarda-os até 2 anos.</li>
+  <li>Cookies da Google para publicidade (por exemplo <code>IDE</code>, <code>__gads</code>): só com consentimento.</li>
 </ul>
 
-<h2>5. Como Gerir e Desativar Cookies no Teu Navegador</h2>
-<p>Podes a qualquer momento desativar ou apagar cookies através das definições do teu navegador web (Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge). Tem em atenção que desativar certos cookies pode afetar algumas funcionalidades de navegação do site.</p>
+<h2>5.1 Menores</h2>
+<p>O site e a newsletter não se destinam a menores de 16 anos. Não recolhemos dados de menores de forma consciente. Se souberes que um menor nos deu dados, escreve-nos e apagamo-los.</p>
 
 <h2>6. Direitos do Titular dos Dados (RGPD)</h2>
 <p>Ao abrigo do RGPD, tens o direito de:</p>
 <ul>
   <li>Solicitar o acesso, confirmação e retificação de eventuais dados pessoais que nos tenhas fornecido;</li>
-  <li>Exigir o apagamento («direito a ser esquecido») ou a limitação do tratamento dos teus dados;</li>
+  <li>Exigir o apagamento («direito a ser esquecido») ou a limitação do tratamento dos teus dados. Para apagar o teu email da newsletter e de todos os nossos registos, basta escreveres para contacto@descontospt.pt;</li>
   <li>Opor-te ao tratamento para efeitos de marketing direto ou medição de audiências;</li>
   <li>Apresentar reclamação junto da autoridade de controlo competente em Portugal (<strong>Comissão Nacional de Proteção de Dados - CNPD</strong>).</li>
 </ul>
 
 <h2>7. Atualizações a Esta Política</h2>
 <p>Reservamo-nos o direito de atualizar esta Política de Privacidade sempre que necessário para refletir alterações legislativas ou nas nossas práticas operacionais. A versão mais recente estará sempre disponível nesta página com a respetiva data de revisão.</p>
+<p><strong>Última revisão:</strong> 2 de janeiro de 2027.</p>
 
 <h2>8. Contacto do Responsável pelo Tratamento</h2>
 <p>Para qualquer questão relacionada com a privacidade, exercício de direitos RGPD ou esclarecimentos legais, envia-nos um email para: <a href="mailto:contacto@descontospt.pt" style="font-weight:700;color:var(--accent,#ff5500);">contacto@descontospt.pt</a>.</p>
@@ -225,7 +237,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
               style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
             <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
-          </form>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
           <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
         </div>
         <div class="footer-col">
@@ -313,7 +325,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   window.toggleHeaderMenu=toggleHeaderMenu;
   var darkbtn=document.getElementById('darkbtn');
-  function setDark(on){document.documentElement.classList.toggle('dark',on);darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
   var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
   setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
   if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};

@@ -1,15 +1,48 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<!-- Google Tag (gtag.js) GA4 & GTM -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0RQ6J310VG"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0RQ6J310VG');
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GN8283Q"></script>
+<script>window.__dpGa='G-0RQ6J310VG';window.__dpGtm='GTM-5GN8283Q';window.__dpMaybeLoad();</script>
 <meta charset="UTF-8"/>
 <meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -32,8 +65,7 @@
 <meta property="og:url" content="https://descontospt.pt/noticias/xiaomi-lanca-aparelho-que-purifica-e-humidifica/"/>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
      crossorigin="anonymous"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/c.css?v=e18bb3a287">
 </head>
 <body>
@@ -303,35 +335,7 @@
         <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras.</p>
       </div>
     </footer>
-
-    <!-- Banner de Consentimento de Cookies e Privacidade (RGPD / Google AdSense) -->
-    <div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Aviso de Cookies e Privacidade">
-      <div class="cookie-text">
-        🍪 <strong>A tua privacidade é prioridade:</strong> Utilizamos cookies essenciais, analíticos e de publicidade (incluindo <strong>Google AdSense</strong>) para personalizar anúncios e garantir a melhor experiência de poupança em conformidade com o RGPD. Consulta a nossa <a href="../../privacy-policy/">Política de Privacidade</a>.
-      </div>
-      <div class="cookie-actions">
-        <button id="cookie-accept" class="cookie-btn-accept">Aceitar Todos</button>
-        <button id="cookie-essential" class="cookie-btn-essential">Apenas Essenciais</button>
-      </div>
-    </div>
     <script>
-      (function(){
-        try {
-          var consent = localStorage.getItem('descontos_cookie_consent');
-          var el = document.getElementById('cookie-consent');
-          if (!consent && el) {
-            el.style.display = 'flex';
-            document.getElementById('cookie-accept').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'all');
-              el.style.display = 'none';
-            };
-            document.getElementById('cookie-essential').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'essential');
-              el.style.display = 'none';
-            };
-          }
-        } catch(e) {}
-      })();
       (function(){
         document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
           form.addEventListener('submit', function(e){

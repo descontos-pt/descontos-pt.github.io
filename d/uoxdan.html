@@ -1,15 +1,48 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<!-- Google Tag (gtag.js) GA4 & GTM -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0RQ6J310VG"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0RQ6J310VG');
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GN8283Q"></script>
+<script>window.__dpGa='G-0RQ6J310VG';window.__dpGtm='GTM-5GN8283Q';window.__dpMaybeLoad();</script>
 <meta charset="UTF-8"/>
 <meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -25,7 +58,47 @@
 <meta name="theme-color" content="#ff6a00"/>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
 <link rel="canonical" href="https://descontospt.pt/d/uoxdan.html"/>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
      crossorigin="anonymous"></script>
 <meta property="og:type" content="product"/>
 <meta property="og:locale" content="pt_PT"/>
@@ -34,10 +107,9 @@
 <meta property="og:description" content="Victorinox Tesouras profissionais para casa e trabalho, lâmina extra afiada, 23 cm, cabo de plástico robusto, aço inoxidável, preto em promoção por 13,86€ (antes 30,49€) — poupança com histórico de preço."/>
 <meta property="og:url" content="https://descontospt.pt/d/uoxdan.html"/>
 <meta property="og:image" content="https://images-eu.ssl-images-amazon.com/images/P/B001KTRTTU.01.LZZZZZZZ.jpg"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Victorinox Tesouras profissionais para casa e trabalho, lâmina extra afiada, 23 cm, cabo de plástico robusto, aço inoxidável, preto","image":"https://images-eu.ssl-images-amazon.com/images/P/B001KTRTTU.01.LZZZZZZZ.jpg","description":"Oferta verificada: Victorinox Tesouras profissionais para casa e trabalho, lâmina extra afiada, 23 cm, cabo de plástico robusto, aço inoxidável, preto disponível por 13,86€ em Amazon. Poupança direta de 16,63€ (-55%). Preço analisado com histórico e garantia de compra em Portugal.","sku":"SKU-uoxdan","mpn":"MPN-uoxdan","brand":{"@type":"Brand","name":"Victorinox"},"url":"https://descontospt.pt/d/uoxdan.html","offers":{"@type":"Offer","price":"13.86","priceCurrency":"EUR","validFrom":"2026-12-30","priceValidUntil":"2027-01-30","itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","url":"https://www.amazon.es/dp/B001KTRTTU?tag=descontoseopo-21","seller":{"@type":"Organization","name":"Amazon"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":4,"unitCode":"DAY"}}}}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/d.css?v=9eed83b9e9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Victorinox Tesouras profissionais para casa e trabalho, lâmina extra afiada, 23 cm, cabo de plástico robusto, aço inoxidável, preto","image":"https://images-eu.ssl-images-amazon.com/images/P/B001KTRTTU.01.LZZZZZZZ.jpg","description":"Oferta verificada: Victorinox Tesouras profissionais para casa e trabalho, lâmina extra afiada, 23 cm, cabo de plástico robusto, aço inoxidável, preto disponível por 13,86€ em Amazon. Poupança direta de 16,63€ (-55%). Preço analisado com histórico e garantia de compra em Portugal.","sku":"SKU-uoxdan","mpn":"MPN-uoxdan","brand":{"@type":"Brand","name":"Victorinox"},"url":"https://descontospt.pt/d/uoxdan.html","offers":{"@type":"Offer","price":"13.86","priceCurrency":"EUR","validFrom":"2026-12-30","priceValidUntil":"2027-02-01","itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","url":"https://www.amazon.es/dp/B001KTRTTU?tag=descontoseopo-21","seller":{"@type":"Organization","name":"Amazon"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":4,"unitCode":"DAY"}}}}}</script>
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/d.css?v=c6ba409c27">
 </head>
 <body>
   <div class="wrap">
@@ -192,95 +264,95 @@
     </div>
 
     <div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin:0;">🛍️ Mais em Casa</h2></div>
-    <div class="grid"><div class="card"><a class="imglink" href="./s6op7d.html"><div class="imgwrap">
-    <span class="disc disc-med">-42%</span>
+    <div class="grid"><div class="card"><a class="imglink" href="./1b3gmde.html"><div class="imgwrap">
+    <span class="disc disc-fair">-30%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/41StMtBazjL._SL500_.jpg" alt="Maul MAULpolaris - Cabide com suporte para guarda-chuva e 8 ganchos (36,5 x 36,5"></div></a>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FPXGD4DQ.01.LZZZZZZZ.jpg" alt="LEGO Botanicals ramo de girassóis 11502"></div></a>
     <div class="body">
-    <a class="titlelink" href="./s6op7d.html"><div class="title">Maul MAULpolaris - Cabide com suporte para guarda-chuva e 8 ganchos (36,5 x 36,5 x 177 cm), cor cromada</div></a>
+    <a class="titlelink" href="./1b3gmde.html"><div class="title">LEGO Botanicals ramo de girassóis 11502</div></a>
     <div class="prices">
-      <span class="new">57,60€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">99,31€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 41,71€ (-42%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0DNJTK3TW?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./yu44y6.html"><div class="imgwrap">
-    <span class="disc disc-fair">-27%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B01MYEMKEU.01.LZZZZZZZ.jpg" alt="🔌 Ladrão de tomadas SIMON BRICO com 2 tomadas Schuko 16 A"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./yu44y6.html"><div class="title">🔌 Ladrão de tomadas SIMON BRICO com 2 tomadas Schuko 16 A</div></a>
-    <div class="prices">
-      <span class="new">5,58€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">7,68€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 2,10€ (-27%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B01MYEMKEU?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./ejqtr2.html"><div class="imgwrap">
-    <span class="disc disc-fair">-31%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0711SFKZG.01.LZZZZZZZ.jpg" alt="Pack de 2 downlights LED extraplanos wonderlamp, 18 W"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./ejqtr2.html"><div class="title">Pack de 2 downlights LED extraplanos wonderlamp, 18 W</div></a>
-    <div class="prices">
-      <span class="new">9,25€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">13,34€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 4,09€ (-31%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0711SFKZG?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./aa8vvq.html"><div class="imgwrap">
-    <span class="disc disc-fair">-33%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0B9SZCNZS.01.LZZZZZZZ.jpg" alt="DAGA Aquecedor de pés confortáveis, tecnologia inteligente, forma confortável e "></div></a>
-    <div class="body">
-    <a class="titlelink" href="./aa8vvq.html"><div class="title">DAGA Aquecedor de pés confortáveis, tecnologia inteligente, forma confortável e versátil, 5 temperaturas, 52 x 54 cm</div></a>
-    <div class="prices">
-      <span class="new">40,65€</span>
+      <span class="new">42,68€</span>
       <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">60,98€</span></span>
     </div>
-    <div class="savings">💸 Poupas 20,33€ (-33%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0B9SZCNZS?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1pmb65b.html"><div class="imgwrap">
-    <span class="disc disc-med">-41%</span>
+    <div class="savings">💸 Poupas 18,30€ (-30%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0FPXGD4DQ?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1khyh7c.html"><div class="imgwrap">
+    <span class="disc disc-hot">-62%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B08CB3YWYF.01.LZZZZZZZ.jpg" alt="Bestway Lay-Z-SPA, verde, 180 x 180 x 66 cm"></div></a>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0F79LS1PB.01.LZZZZZZZ.jpg" alt="Furn. Tropicala Conjunto de capa nórdica - reversível Tropical Pastel Holiday po"></div></a>
     <div class="body">
-    <a class="titlelink" href="./1pmb65b.html"><div class="title">Bestway Lay-Z-SPA, verde, 180 x 180 x 66 cm</div></a>
+    <a class="titlelink" href="./1khyh7c.html"><div class="title">Furn. Tropicala Conjunto de capa nórdica - reversível Tropical Pastel Holiday poliéster algodão (multicolorido - duplo)</div></a>
     <div class="prices">
-      <span class="new">333,86€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">569,21€</span></span>
+      <span class="new">15,62€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">40,65€</span></span>
     </div>
-    <div class="savings">💸 Poupas 235,35€ (-41%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B08CB3YWYF?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./6z6pg8.html"><div class="imgwrap">
-    <span class="disc disc-med">-43%</span>
+    <div class="savings">💸 Poupas 25,03€ (-62%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0F79LS1PB?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./17tmfu4.html"><div class="imgwrap">
+    <span class="disc disc-fair">-30%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0DZ5HDXSN.01.LZZZZZZZ.jpg" alt="Porta-chaves de parede de madeira com 9 ganchos para chaves com prateleira para "></div></a>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0CHDXZVD1.01.LZZZZZZZ.jpg" alt="Beurer HK 123 Cosy Grey Green Planet Almofada Elétrica, Parte Superior e Inferio"></div></a>
     <div class="body">
-    <a class="titlelink" href="./6z6pg8.html"><div class="title">Porta-chaves de parede de madeira com 9 ganchos para chaves com prateleira para correio, telefone, decoração pequena, ideal para entrada, escritório e corredor</div></a>
+    <a class="titlelink" href="./17tmfu4.html"><div class="title">Beurer HK 123 Cosy Grey Green Planet Almofada Elétrica, Parte Superior e Inferior de Material Reciclado Aconchegante, 6 Ajustes de Temperatura e Desligamento Automático, Lavável na Máquina, 60 x 30 cm</div></a>
     <div class="prices">
-      <span class="new">12,09€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">21,21€</span></span>
+      <span class="new">31,50€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">44,72€</span></span>
     </div>
-    <div class="savings">💸 Poupas 9,12€ (-43%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0DZ5HDXSN?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./3qu15b.html"><div class="imgwrap">
-    <span class="disc disc-fair">-36%</span>
+    <div class="savings">💸 Poupas 13,22€ (-30%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0CHDXZVD1?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./16ld3f9.html"><div class="imgwrap">
+    <span class="disc disc-med">-46%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B008AUY602.01.LZZZZZZZ.jpg" alt="Brabantia - Estendal Rotary Lift-O-Matic - com suporte para jardim - Ajustá-lo f"></div></a>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/81k1mSvwrVL._SL500_.jpg" alt="Grbsy Colchão de 150 x 190, 30,5 cm, híbrido de molas ensacadas e Visco Gel | Fi"></div></a>
     <div class="body">
-    <a class="titlelink" href="./3qu15b.html"><div class="title">Brabantia - Estendal Rotary Lift-O-Matic - com suporte para jardim - Ajustá-lo facilmente à sua altura - cordas resistentes a raios UV, antiderrapantes, cinzento metálico - 50 m</div></a>
+    <a class="titlelink" href="./16ld3f9.html"><div class="title">Grbsy Colchão de 150 x 190, 30,5 cm, híbrido de molas ensacadas e Visco Gel | Firmeza média, 7 zonas, tecido respirável com grafeno, menos transferência, bordas reforçadas, OEKO-TEX e CertiPUR-US</div></a>
     <div class="prices">
-      <span class="new">106,22€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">165,69€</span></span>
+      <span class="new">158,06€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">294,78€</span></span>
     </div>
-    <div class="savings">💸 Poupas 59,47€ (-36%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B008AUY602?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1g4gzm9.html"><div class="imgwrap">
-    <span class="disc disc-med">-48%</span>
+    <div class="savings">💸 Poupas 136,72€ (-46%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0H5WQ1H3D?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./15bp068.html"><div class="imgwrap">
+    <span class="disc disc-fair">-35%</span>
     <span class="store">Amazon</span>
-    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B08QJP5VQ2.01.LZZZZZZZ.jpg" alt="GARDINIA Estore plissado apenas para clarabóias sem perfuração, com ventosas, Es"></div></a>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/71fvjY8OWBL._SL500_.jpg" alt="SpaceAid Bolsas de vacío de viaje para equipaje con bomba eléctrica, paquete de "></div></a>
     <div class="body">
-    <a class="titlelink" href="./1g4gzm9.html"><div class="title">GARDINIA Estore plissado apenas para clarabóias sem perfuração, com ventosas, Estore plissado opaca, Incl. Todas as peças de montagem, branco, 47,3 x 100 cm</div></a>
+    <a class="titlelink" href="./15bp068.html"><div class="title">SpaceAid Bolsas de vacío de viaje para equipaje con bomba eléctrica, paquete de 24 bolsas de sellado al vacío para ropa de viaje, bolsa de compresión ahorradora de espacio para mochila y Mala de viagem</div></a>
     <div class="prices">
-      <span class="new">14,40€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">27,95€</span></span>
+      <span class="new">26,42€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">40,65€</span></span>
     </div>
-    <div class="savings">💸 Poupas 13,55€ (-48%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B08QJP5VQ2?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
+    <div class="savings">💸 Poupas 14,23€ (-35%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0FNCW99YG?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./13ldcil.html"><div class="imgwrap">
+    <span class="disc disc-med">-51%</span>
+    <span class="store">AliExpress</span>
+    <img loading="lazy" src="https://ae-pic-a1.aliexpress-media.com/kf/S5df35cc4892b40b680854ccc85ebf180w.jpg" alt="Decoração de cabine de telefone de Natal com Papai Noel, boneco de neve e árvore"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./13ldcil.html"><div class="title">Decoração de cabine de telefone de Natal com Papai Noel, boneco de neve e árvore - Ornamento de cabine de telefone retrô vermelho com decoração de casa leve</div></a>
+    <div class="prices">
+      <span class="new">6,24€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">12,80€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 6,56€ (-51%)</div>
+    <a class="btn" href="https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLe5mOF3ZxRkgXTxDel4NhdR1WLVYSoygR9Mm1fajL9UmwmCVRVHwLPp0N3C23mhdba7onIeNvVCR2eGbLAyVgm2bgwGiQHNWIiqiklJT9pg8248Hfv6eCBDClZPKIlFca6e2Qew78KBi7u9tiNoQFaQUnMhjuzlO8fwURcsdjRrM9JP3FpzFSNc8kAhVP5bxZxn5R9S4Y01P2fjxejVECzMegc3V9SLqL6fEsKTDWAMWlWFnujf5EwG1xQpCaBBWf9jTim31qSNfYPtEFFFBLfEUGfgNUv4YU3MLTXsot1dBDl4tWdqPNQuSRvjEgKSfWfT3TjCE1DVopIU5n95R41bVt9vsxfTlz9UwlqSCOVAWsua9eyOkipolTyVcHAMTmx83Bu88OfKu2EpbxizuyrBcm69V5QEGiamysSL35d6zW7oNYZQSJivIAqQAQokSEGkiAmp6PagWlB0v9XqygfLatqoSXJb2b8bVwGvBNFSJxU9IwUrqTG6AqPJfDZYXxMG945TMH0reUuFLTlYIvXIWXe5fjimVChVIrAB6hjhcqOUZWQwMinf47LEY1xLRDWefFOimwZ5Tiktiiyn9d5QbwrnuvCsY5CoLETrFJR5fBsqAHE4aHd4qNle26IwDgvXDHLXfi7jfkBtD2W2taN6heWs7G3VJ5xsuYgRa3fqQZ52oFAk7gWjMtDIyz1UAFZWobPK1nSvUEVWM5uT3LyETZjoVEkYVgkhdBTavEEYI98oBPONLtPxllOf3UowpRlO1uJib" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./d0ktf0.html"><div class="imgwrap">
+    <span class="disc disc-fair">-33%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B004ZC0SGA.01.LZZZZZZZ.jpg" alt="Rayher Caixa classificada com alça, sortido, 15,5 x 15,5 x 12,9 cm, 3 x 6 compar"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./d0ktf0.html"><div class="title">Rayher Caixa classificada com alça, sortido, 15,5 x 15,5 x 12,9 cm, 3 x 6 compartimentos</div></a>
+    <div class="prices">
+      <span class="new">7,52€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">11,17€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 3,65€ (-33%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B004ZC0SGA?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1bj4btz.html"><div class="imgwrap">
+    <span class="disc disc-hot">-76%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0794YPZH8.01.LZZZZZZZ.jpg" alt="DII - Saca-rolhas de algodão, água-marinha, 60 x 84 polegadas"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./1bj4btz.html"><div class="title">DII - Saca-rolhas de algodão, água-marinha, 60 x 84 polegadas</div></a>
+    <div class="prices">
+      <span class="new">15,50€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">64,58€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 49,08€ (-76%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0794YPZH8?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
 
     
     <footer>
@@ -323,7 +395,7 @@
             <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
               style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
             <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
-          </form>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
           <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
         </div>
         <div class="footer-col">
@@ -343,38 +415,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras.</p>
+        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras. · <a href="#" data-dp-cookies>Gerir cookies</a></p>
       </div>
     </footer>
 
-    <!-- Banner de Consentimento de Cookies e Privacidade (RGPD / Google AdSense) -->
-    <div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Aviso de Cookies e Privacidade">
-      <div class="cookie-text">
-        🍪 <strong>A tua privacidade é prioridade:</strong> Utilizamos cookies essenciais, analíticos e de publicidade (incluindo <strong>Google AdSense</strong>) para personalizar anúncios e garantir a melhor experiência de poupança em conformidade com o RGPD. Consulta a nossa <a href="../privacy-policy/">Política de Privacidade</a>.
-      </div>
-      <div class="cookie-actions">
-        <button id="cookie-accept" class="cookie-btn-accept">Aceitar Todos</button>
-        <button id="cookie-essential" class="cookie-btn-essential">Apenas Essenciais</button>
-      </div>
-    </div>
     <script>
-      (function(){
-        try {
-          var consent = localStorage.getItem('descontos_cookie_consent');
-          var el = document.getElementById('cookie-consent');
-          if (!consent && el) {
-            el.style.display = 'flex';
-            document.getElementById('cookie-accept').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'all');
-              el.style.display = 'none';
-            };
-            document.getElementById('cookie-essential').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'essential');
-              el.style.display = 'none';
-            };
-          }
-        } catch(e) {}
-      })();
       (function(){
         document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
           form.addEventListener('submit', function(e){
@@ -438,7 +483,7 @@
   }
   window.toggleHeaderMenu=toggleHeaderMenu;
   var darkbtn=document.getElementById('darkbtn');
-  function setDark(on){document.documentElement.classList.toggle('dark',on);darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
   var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
   setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
   if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};

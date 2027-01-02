@@ -38,8 +38,8 @@
     var porCat={},INT=/\b(bragas?|braguitas?|sut[ií][ãa]|balconette|sost[eé]n|soutien|sujetador|lingerie|cuecas?|tangas?|b[oó]xers?|calzoncillos?|bikini|vibrador|durex|satisfyer)/i;
     var novas=l.filter(function(d){if(usados[d.id]||INT.test(d.t))return false;porCat[d.c]=(porCat[d.c]||0)+1;return porCat[d.c]<=2;}).slice(0,8);
     var verCat=cat!=='other'&&j.cats[cat]?'<p class="exp-mais"><a href="/categoria/'+e(cat)+'/">Ver tudo em '+e(j.cats[cat])+' →</a></p>':'';
-    if(!l.length)return;
+    if(!l.length){box.style.minHeight='0';return;}
     box.innerHTML=(j.parceria||'')+seccao('Promoções parecidas',sim,verCat)+seccao('Descontos novos',novas,'<p class="exp-mais"><a href="/">Ver todas as ofertas de hoje →</a></p>')
       +'<p class="exp-aviso">Publicidade: os links para as lojas são de afiliado. Podemos receber comissão, sem custo extra para ti.</p>';
-  }).catch(function(){});
+  }).catch(function(){box.style.minHeight='0';});
 })();

@@ -1,20 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<!-- Google Tag (gtag.js) GA4 & GTM -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0RQ6J310VG"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0RQ6J310VG');
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GN8283Q"></script>
+<script>window.__dpGa='G-0RQ6J310VG';window.__dpGtm='GTM-5GN8283Q';window.__dpMaybeLoad();</script>
 <meta charset="UTF-8"/>
 <meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1) por 15,22€ (-50%) | Descontos PT</title>
-<meta name="description" content="Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1) em promoção por 15,22€ (antes 30,49€) — desconto de 50%, com histórico de preço."/>
+<title>Oferta já não disponível | Descontos PT</title>
+<meta name="description" content="Este desconto expirou, mas temos muitas outras ofertas ativas em Portugal."/>
 <meta name="robots" content="noindex, follow"/>
 <meta name="google-site-verification" content="-yT-AuIAjHED98mj0rGiJLF47AGgtcY5w-Jc3wNH540"/>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"/>
@@ -25,19 +58,55 @@
 <meta name="theme-color" content="#ff6a00"/>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
 <link rel="canonical" href="https://descontospt.pt/d/1aaonuf.html"/>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
-     crossorigin="anonymous"></script>
-<meta property="og:type" content="product"/>
+<meta property="og:type" content="article"/>
 <meta property="og:locale" content="pt_PT"/>
-<meta property="og:site_name" content="Promoções PT"/>
-<meta property="og:title" content="Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1) | Descontos PT"/>
-<meta property="og:description" content="Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1) em promoção por 15,22€ (antes 30,49€) — poupança com histórico de preço."/>
+<meta property="og:title" content="Oferta já não disponível"/>
+<meta property="og:description" content="Este desconto expirou, mas temos muitas outras ofertas ativas em Portugal."/>
 <meta property="og:url" content="https://descontospt.pt/d/1aaonuf.html"/>
-<meta property="og:image" content="https://m.media-amazon.com/images/I/71bVn7eBMrL._SL500_.jpg"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1)","image":"https://m.media-amazon.com/images/I/71bVn7eBMrL._SL500_.jpg","description":"Oferta verificada: Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1) disponível por 15,22€ em Amazon. Poupança direta de 15,27€ (-50%). Preço analisado com histórico e garantia de compra em Portugal.","sku":"SKU-1aaonuf","mpn":"MPN-1aaonuf","brand":{"@type":"Brand","name":"Under"},"url":"https://descontospt.pt/d/1aaonuf.html","offers":{"@type":"Offer","price":"15.22","priceCurrency":"EUR","validFrom":"2026-12-23","priceValidUntil":"2027-01-23","itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","url":"https://www.amazon.es/dp/B07R9MM45R?tag=descontoseopo-21","seller":{"@type":"Organization","name":"Amazon"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":4,"unitCode":"DAY"}}}}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/d.css?v=9eed83b9e9">
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+window.__dpAbrirCookies=aviso;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();aviso();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){window.__dpMaybeLoad();saltar();if(!v)aviso();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
+     crossorigin="anonymous"></script>
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/c.css?v=f2ac4aaa1b">
 </head>
 <body>
   <div class="wrap">
@@ -67,220 +136,24 @@
       </div>
     </header>
 
-    <div class="bread"><a href="../">← Todas as ofertas</a> · ⚽ Desporto</div>
-
-    <div class="product">
-      <div class="pimg">
-        <span class="disc disc-med">-50%</span>
-        <span class="store">Amazon</span>
-        <img src="https://m.media-amazon.com/images/I/71bVn7eBMrL._SL500_.jpg" alt="Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1)">
+    
+    <style>.exp-top{padding:20px 0 4px}.exp-top h1{margin:0 0 8px}.exp-top p{color:var(--muted);margin:0 0 16px;max-width:680px;line-height:1.5}#expirada{min-height:100vh}</style>
+    <main class="content-page exp">
+      <div class="exp-top"><h1>Esta promoção terminou, mas há alternativas</h1><p>«Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1)» já saiu da nossa lista de ofertas.</p></div>
+      <div id="expirada" data-t="Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1)" data-c="sports" data-p="15.22">
+        <p class="exp-load"><a href="/">Ver as ofertas de hoje →</a></p>
       </div>
-      <div class="pinfo">
-        <span class="cat">⚽ Desporto</span>
-        <h1>Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1)</h1>
-        <div class="bigprices">
-          <span class="bignew">15,22€</span>
-          <span class="bigold">30,49€</span>
-        </div>
-        <span class="bigsave">Poupas 15,27€ (-50%)</span>
-        
-        <div class="freshness-warn" style="margin:6px 0;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:var(--text,#0f172a);font-size:12.5px;line-height:1.45;max-width:380px;">⏳ <strong>Oferta publicada há mais de 24 horas:</strong> os preços na Amazon mudam ao minuto. Confirma o valor atual no botão abaixo ou vê as <strong>alternativas ativas verificadas</strong> mais abaixo nesta página.</div>
-        <a class="btn" href="https://www.amazon.es/dp/B07R9MM45R?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">🛒 Ver oferta na Amazon →</a>
-        <button class="sharebtn" data-t="Under Armour Left Chest Cut-Off Tank-Top Casaco para homem (pacote de 1)" data-d="15,22€ (era 30,49€, -50%)" data-u="https://www.amazon.es/dp/B07R9MM45R?tag=descontoseopo-21" data-i="https://m.media-amazon.com/images/I/71bVn7eBMrL._SL500_.jpg">🔗 Partilhar esta oferta</button>
-        <a class="cat-alert-cta" href="https://t.me/DescontosPT_pt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:9px 12px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.25);color:var(--accent2);font-size:12.5px;font-weight:700;text-decoration:none;text-align:center;max-width:380px;">🔔 Receber alertas de Desporto no Telegram</a>
-        <span class="meta">Preço verificado quando publicámos a oferta — pode mudar a qualquer momento.</span>
-      </div>
-    </div>
-
-    <!-- AI Editorial Description (AdSense Compliance) -->
-    <div class="panel editorial-panel">
-      <div class="editorial-desc">
-        
-      <div class="review-body">
-        <div class="article-lead-box">
-          <h3 class="article-subtitle">📰 Topo sem mangas Under Armour com decote no peito esquerdo</h3>
-          <p class="article-lead-p">Este é o modelo Left Chest Cut-Off Tank-Top da Under Armour, desenhado para homens que procuram um visual desportivo com um toque de estilo urbano. O corte específico no peito esquerdo distingue-o dos t-shirts básicos, oferecendo uma silhueta mais moderna e arrojada.</p>
-          <p class="article-body-p">Ao vesti-lo, sentes o tecido a adaptar-se ao corpo, proporcionando liberdade de movimento típica da marca. O decote assimétrico num dos lados cria um ponto focal visual que se destaca em qualquer outfit desportivo ou casual.</p>
-          <p class="article-body-p">A construção segue as linhas clássicas dos tops de treino da Under Armour, focando-se no conforto e na gestão do suor durante a atividade física. O design "Cut-Off" refere-se ao recorte no tecido no lado esquerdo do peito, enquanto o termo "Tank-Top" indica a ausência de mangas.</p>
-        </div>
-        
-        <div class="specs-box">
-          <p class="specs-title">📋 <strong>Ficha Técnica &amp; Especificações Detalhadas:</strong></p>
-          <div class="specs-table">
-            
-      <div class="spec-item">
-        <span class="spec-k">Marca</span>
-        <span class="spec-v">Under Armour</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Género</span>
-        <span class="spec-v">Homem</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Tipo</span>
-        <span class="spec-v">Tank-Top</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Detalhe</span>
-        <span class="spec-v">Recorte no peito esquerdo</span>
-      </div>
-      <div class="spec-item">
-        <span class="spec-k">Conteúdo</span>
-        <span class="spec-v">1 peça</span>
-      </div>
-          </div>
-        </div>
-
-        <div class="review-section-title">👥 <strong>Perfil de Utilização Recomendado</strong></div>
-        <div class="profile-grid">
-          <div class="target-box">
-            <h4>🎯 Para Quem É Ideal</h4>
-            <p>É ideal para quem já usa roupa da Under Armour e quer variar com um design mais ousado e menos convencional para o ginásio ou para o dia a dia.</p>
-          </div>
-          <div class="avoid-box">
-            <h4>⚠️ A Considerar / Menos Indicado</h4>
-            <p>Quem prefere peças totalmente simétricas e clássicas, ou quem procura um top exclusivamente para atividades de alta intensidade onde a estabilidade do tecido é crítica.</p>
-          </div>
-        </div>
-
-        <div class="review-section-title">⚖️ <strong>Balanço Crítico: Pontos Fortes vs. Cuidados</strong></div>
-        <div class="pros-cons-grid">
-          <div class="pros-box">
-            <h4>✅ Vantagens &amp; Destaques</h4>
-            <ul>
-              <li>Design distinto com recorte assimétrico</li>
-              <li>Marca reconhecida pela qualidade técnica</li>
-              <li>Versatilidade entre treino e casual</li>
-            </ul>
-          </div>
-          <div class="cons-box">
-            <h4>⚠️ Aspetos a Notar</h4>
-            <ul>
-              <li>Decote assimétrico pode não agradar a todos</li>
-              <li>Corte específico pode limitar a combinação com certas camisas</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="verdict-box">
-          <h4>💡 Veredito Editorial Descontos PT: Vale a Pena Comprar?</h4>
-          <p>Por <strong>15,22€</strong> (desconto de 50% face aos 30,49€ anteriores). Vê acima se este é ou não o melhor preço que já vimos.</p>
-          <p style="margin-top:8px;font-size:13.5px;color:var(--text,#334155);">
-            Verificação automática: comparámos este preço com o que já registámos para o mesmo artigo na <strong>Amazon</strong>. Não testámos o produto.
-          </p>
-        </div>
-
-        <div class="guarantee-box">
-          🛡️ <strong>Os teus direitos:</strong> garantia legal de <strong>3 anos</strong> (DL 84/2021) e <strong>14 dias</strong> para devolver sem justificação (DL 24/2014). A Amazon pode dar prazos maiores — confirma na loja.
-        </div>
-      </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>📈 Histórico de preço</h2>
-      <p class="histnote">⏳ Ainda poucas observações — o gráfico aparece quando o nosso robô voltar a ver este produto.</p>
-      
-    <div class="tiles">
-      <div class="tile"><span class="tlbl">Mínimo visto</span><span class="tval" style="color:var(--green)">15,22€</span></div>
-      <div class="tile"><span class="tlbl">Preço médio</span><span class="tval">15,22€</span></div>
-      <div class="tile"><span class="tlbl">Máximo visto</span><span class="tval">15,22€</span></div>
-      <div class="tile"><span class="tlbl">Observações</span><span class="tval">1× desde 23/12/2026</span></div>
-    </div>
-      <div class="verdict-wrap"><span class="verdict-lbl">🏷️ Veredicto Descontos PT</span><div class="verdict verdict-good">🟢 <strong>Desconto de 50%</strong> face ao preço de referência (30,49€). Ainda não temos histórico próprio deste produto — começamos a acompanhá-lo a partir de agora para confirmar se o desconto é real.</div></div>
-      <p class="disclaimer">Histórico próprio: registamos o preço cada vez que o nosso robô encontra este produto. Não é o histórico completo da loja.</p>
-    </div>
-
-    <div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin:0;">🛍️ Mais em Desporto</h2></div>
-    <div class="grid"><div class="card"><a class="imglink" href="./B0HWP3HP9K.html"><div class="imgwrap">
-    <span class="disc disc-hot">-73%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/71LePqVOHyL._SL500_.jpg" alt="ZOVIMAX Auriculares Conducción Ósea Natación, IPX8, MP3 8 GB, Bluetooth 6.0"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./B0HWP3HP9K.html"><div class="title">ZOVIMAX Auriculares Conducción Ósea Natación, IPX8, MP3 8 GB, Bluetooth 6.0</div></a>
-    <div class="prices">
-      <span class="new">43,70€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">162,63€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 118,93€ (-73%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0HWP3HP9K?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./10szy1c.html"><div class="imgwrap">
-    <span class="disc disc-hot">-62%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/41XnEQLjd7L._SL500_.jpg" alt="Odlo Damen | Ropa interior térmica com aislamiento, gestión de la humedad e Zero"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./10szy1c.html"><div class="title">Odlo Damen | Ropa interior térmica com aislamiento, gestión de la humedad e ZeroScent; poliéster reciclado para esquí e senderismo</div></a>
-    <div class="prices">
-      <span class="new">23,00€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">59,95€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 36,95€ (-62%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B089LLFTCJ?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./5n4qs1.html"><div class="imgwrap">
-    <span class="disc disc-fair">-35%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/31lGhh8+K3L._SL500_.jpg" alt="Ferrino 55972H17 Boné unissexo adulto laranja, tamanho único"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./5n4qs1.html"><div class="title">Ferrino 55972H17 Boné unissexo adulto laranja, tamanho único</div></a>
-    <div class="prices">
-      <span class="new">16,03€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">24,66€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 8,63€ (-35%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B07VVRRG6M?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./9h0grt.html"><div class="imgwrap">
-    <span class="disc disc-fair">-30%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/71fijFzvgSL._SL500_.jpg" alt="Wilson NFL Team Tailgate Football"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./9h0grt.html"><div class="title">Wilson NFL Team Tailgate Football</div></a>
-    <div class="prices">
-      <span class="new">14,22€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">20,28€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 6,06€ (-30%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0BXPLP5X6?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./dhsr5z.html"><div class="imgwrap">
-    <span class="disc disc-med">-51%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/71RCrVDXItL._SL500_.jpg" alt="Reebok Engine Lt Sapatilhas unissexo para adulto"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./dhsr5z.html"><div class="title">Reebok Engine Lt Sapatilhas unissexo para adulto</div></a>
-    <div class="prices">
-      <span class="new">36,00€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">73,47€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 37,47€ (-51%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0G26DV2X4?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1166lm8.html"><div class="imgwrap">
-    <span class="disc disc-med">-48%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/51Kiq5nDwgL._SL500_.jpg" alt="Under Armour Men's Blitzing 30 Boné para homem | Fácil de limpar, regula a humid"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./1166lm8.html"><div class="title">Under Armour Men's Blitzing 30 Boné para homem | Fácil de limpar, regula a humidade, secagem rápida, 100% poliéster</div></a>
-    <div class="prices">
-      <span class="new">12,97€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">25,00€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 12,03€ (-48%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0D15SNTMD?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1hg0zzy.html"><div class="imgwrap">
-    <span class="disc disc-med">-45%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/61UuO6+2W7L._SL500_.jpg" alt="Adidas Bball 3s Cap New Logo - boné de beisebol unissexo para adulto"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./1hg0zzy.html"><div class="title">Adidas Bball 3s Cap New Logo - boné de beisebol unissexo para adulto</div></a>
-    <div class="prices">
-      <span class="new">11,00€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">20,00€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 9,00€ (-45%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B0CZCKSXDD?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./169hi8o.html"><div class="imgwrap">
-    <span class="disc disc-med">-54%</span>
-    <span class="store">Amazon</span>
-    <img loading="lazy" src="https://m.media-amazon.com/images/I/61-BSqeh2zL._SL500_.jpg" alt="adidas Men's Strutter Sapatilhas"></div></a>
-    <div class="body">
-    <a class="titlelink" href="./169hi8o.html"><div class="title">adidas Men's Strutter Sapatilhas</div></a>
-    <div class="prices">
-      <span class="new">29,94€</span>
-      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">65,00€</span></span>
-    </div>
-    <div class="savings">💸 Poupas 35,06€ (-54%)</div>
-    <a class="btn" href="https://www.amazon.es/dp/B07SBXW81T?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
+      <section class="exp-nl">
+        <div><strong>Não percas a próxima</strong><p>As 10 melhores ofertas da semana no teu email, à sexta-feira. Para avisos na hora, segue o <a href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">canal de WhatsApp</a>.</p></div>
+        <form class="newsletter-ajax-form">
+          <input type="text" name="hp" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="email" name="email" required placeholder="o-teu-email@exemplo.com" aria-label="Email">
+          <button type="submit">Subscrever</button>
+          <div class="nl-status" style="display:none"></div>
+        <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
+      </section>
+    </main>
+    <script src="/expirada.js" defer></script>
 
     
     <footer>
@@ -294,6 +167,7 @@
           <ul>
             <li><a href="../">🔥 Melhores Ofertas</a></li>
             <li><a href="../promocoes/">🎯 Promoções por Nicho</a></li>
+            <li><a href="../amazon-portugal/">📦 Amazon em Portugal</a></li>
             <li><a href="../categoria/">🗂️ Ofertas por Categoria</a></li>
             <li><a href="../noticias/">📰 Notícias Tech</a></li>
             <li><a href="../guias/">📚 Guias de Poupança</a></li>
@@ -322,7 +196,7 @@
             <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
               style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
             <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
-          </form>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
           <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
         </div>
         <div class="footer-col">
@@ -342,38 +216,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras.</p>
+        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras. · <a href="#" data-dp-cookies>Gerir cookies</a></p>
       </div>
     </footer>
 
-    <!-- Banner de Consentimento de Cookies e Privacidade (RGPD / Google AdSense) -->
-    <div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Aviso de Cookies e Privacidade">
-      <div class="cookie-text">
-        🍪 <strong>A tua privacidade é prioridade:</strong> Utilizamos cookies essenciais, analíticos e de publicidade (incluindo <strong>Google AdSense</strong>) para personalizar anúncios e garantir a melhor experiência de poupança em conformidade com o RGPD. Consulta a nossa <a href="../privacy-policy/">Política de Privacidade</a>.
-      </div>
-      <div class="cookie-actions">
-        <button id="cookie-accept" class="cookie-btn-accept">Aceitar Todos</button>
-        <button id="cookie-essential" class="cookie-btn-essential">Apenas Essenciais</button>
-      </div>
-    </div>
     <script>
-      (function(){
-        try {
-          var consent = localStorage.getItem('descontos_cookie_consent');
-          var el = document.getElementById('cookie-consent');
-          if (!consent && el) {
-            el.style.display = 'flex';
-            document.getElementById('cookie-accept').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'all');
-              el.style.display = 'none';
-            };
-            document.getElementById('cookie-essential').onclick = function() {
-              localStorage.setItem('descontos_cookie_consent', 'essential');
-              el.style.display = 'none';
-            };
-          }
-        } catch(e) {}
-      })();
       (function(){
         document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
           form.addEventListener('submit', function(e){
@@ -437,56 +284,10 @@
   }
   window.toggleHeaderMenu=toggleHeaderMenu;
   var darkbtn=document.getElementById('darkbtn');
-  function setDark(on){document.documentElement.classList.toggle('dark',on);darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
   var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
   setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
   if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};
-
-</script>
-<script>
-(function(){
-  function legenda(t,d,u){ return t + (d? '\n\n'+d : '') + '\n\n👉 ' + u; }
-  function menu(t,d,u,i){
-    var texto = legenda(t,d,u);
-    var enc = encodeURIComponent, encT = enc(texto), encU = enc(u), encTt = enc(t);
-    var ov = document.createElement('div'); ov.className='shovl';
-    ov.innerHTML =
-      '<div class="shbox" role="dialog">' +
-        '<h3>Partilhar</h3>' +
-        '<p class="shsub">'+t.replace(/</g,'&lt;')+'</p>' +
-        '<div class="shgrid">' +
-          '<a href="https://www.facebook.com/sharer/sharer.php?u='+encU+'&quote='+encT+'" target="_blank" rel="noopener">📘 Facebook</a>' +
-          '<a href="https://wa.me/?text='+enc(texto)+'" target="_blank" rel="noopener">💬 WhatsApp</a>' +
-          '<a href="https://t.me/share/url?url='+encU+'&text='+encTt+'" target="_blank" rel="noopener">📢 Telegram</a>' +
-          '<a href="https://twitter.com/intent/tweet?text='+encTt+'&url='+encU+'" target="_blank" rel="noopener">✖️ X / Twitter</a>' +
-          '<button type="button" data-copy="1">📋 Copiar legenda</button>' +
-          (i? '<a href="'+i+'" target="_blank" rel="noopener">🖼️ Abrir imagem</a>' : '') +
-        '</div>' +
-        '<p class="shhint">Para TikTok, YouTube ou Instagram: copia a legenda e guarda a imagem, depois publica na app. Estas não permitem pré-preencher o post por link.</p>' +
-        '<button class="shclose" type="button">Fechar</button>' +
-      '</div>';
-    document.body.appendChild(ov);
-    ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
-    ov.querySelector('.shclose').onclick = function(){ ov.remove(); };
-    var cp = ov.querySelector('[data-copy]');
-    if(cp) cp.onclick = function(){
-      navigator.clipboard.writeText(texto).then(function(){ cp.textContent='✅ Copiado!'; }, function(){ cp.textContent='Copia manualmente'; });
-    };
-  }
-  // Delegação: apanha cliques em .sharebtn mesmo nos cartões criados dinamicamente.
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('.sharebtn');
-    if(!b) return;
-    e.preventDefault();
-    var t=b.dataset.t, d=b.dataset.d||'', u=b.dataset.u, i=b.dataset.i||'';
-    if(navigator.share){
-      // url separado do texto para o link não aparecer duplicado no menu nativo.
-      navigator.share({ title: t, text: t + (d? '\n\n'+d : ''), url: u }).catch(function(){});
-    } else {
-      menu(t,d,u,i);
-    }
-  });
-})();
 </script>
 </body>
 </html>

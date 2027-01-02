@@ -949,6 +949,21 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important;}
   .event-btn{background:var(--accent);box-shadow:none;border-radius:26px;font-weight:600;}
   .event-btn:hover{background:var(--accent2);color:#ffffff !important;transform:none;box-shadow:none;}
 
+/* 2-jan-2027: letra alojada no site, acessibilidade e movimento */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/pjs-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/pjs-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:10001;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip-link:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+button:active,.btn:active,.cookie-btn-accept:active,.partner-card-btn:active,.hx-tg-btn:active{transform:scale(.97)}
+html:not(.dark) .imgwrap img,html:not(.dark) .hx-rank-item img,html:not(.dark) .rec-img img,html:not(.dark) .adeal-img img,html:not(.dark) .recomenda-img img{mix-blend-mode:multiply}
+.nl-legal{font-size:11.5px;line-height:1.4;color:var(--muted,#64748b);margin:6px 0 0;width:100%}
+.nl-legal a{color:inherit;text-decoration:underline}
+html.dp-sem-transicoes,html.dp-sem-transicoes *,html.dp-sem-transicoes *::before,html.dp-sem-transicoes *::after{transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
   .bread{margin:14px 2px 10px;font-size:13.5px;font-weight:700;}
   .bread a{color:var(--accent);text-decoration:none;}
   .product{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px;}
