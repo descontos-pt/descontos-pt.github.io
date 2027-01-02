@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script>
+<script>window.__dpGa='G-0RQ6J310VG';window.__dpGtm='GTM-5GN8283Q';window.__dpMaybeLoad();</script>
+<meta charset="UTF-8"/>
+<meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave,  por 10,44€ (-48%) | Descontos PT</title>
+<meta name="description" content="Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha subtil, inte em promoção por 10,44€ (antes 19,99€) — desconto de 48%, com histórico de preço."/>
+<meta name="robots" content="noindex, follow"/>
+<meta name="google-site-verification" content="-yT-AuIAjHED98mj0rGiJLF47AGgtcY5w-Jc3wNH540"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="manifest" href="/manifest.json"/>
+<meta name="theme-color" content="#ff6a00"/>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
+<link rel="canonical" href="https://descontospt.pt/d/1lrad18.html"/>
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
+     crossorigin="anonymous"></script>
+<meta property="og:type" content="product"/>
+<meta property="og:locale" content="pt_PT"/>
+<meta property="og:site_name" content="Promoções PT"/>
+<meta property="og:title" content="Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha subtil, interior ligeiramente felpado, corte ajustado, uso diário, casual e elegante | Descontos PT"/>
+<meta property="og:description" content="Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha subtil, interior ligeiramente felpado, corte ajustad em promoção por 10,44€ (antes 19,99€) — poupança com histórico de preço."/>
+<meta property="og:url" content="https://descontospt.pt/d/1lrad18.html"/>
+<meta property="og:image" content="https://m.media-amazon.com/images/I/71jlkDabLcL._SL500_.jpg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha subtil, interior ligeiramente felpado, corte ajustad","image":"https://m.media-amazon.com/images/I/71jlkDabLcL._SL500_.jpg","description":"Oferta verificada: Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha subtil, interior ligeiramente felpado, corte ajustado, uso diário, casual e elegante disponível por 10,44€ em Amazon. Poupança direta de 9,55€ (-48%). Preço analisado com histórico e garantia de compra em Portugal.","sku":"SKU-1lrad18","mpn":"MPN-1lrad18","brand":{"@type":"Brand","name":"Terecey"},"url":"https://descontospt.pt/d/1lrad18.html","offers":{"@type":"Offer","price":"10.44","priceCurrency":"EUR","validFrom":"2027-01-02","priceValidUntil":"2027-02-01","itemCondition":"https://schema.org/NewCondition","availability":"https://schema.org/InStock","url":"https://www.amazon.es/dp/B0H398VYSN?tag=descontoseopo-21","seller":{"@type":"Organization","name":"Amazon"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PT","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":4,"unitCode":"DAY"}}}}}</script>
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/d.css?v=f669a12ea6">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-topbar">
+        <a class="wa-channel-pill" href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">🟢 Canal WhatsApp</a>
+        <div class="header-actions">
+          <button class="darkbtn" id="darkbtn" title="Modo claro/escuro">🌙</button>
+          <button class="menubtn" id="menubtn" onclick="toggleHeaderMenu(this)" aria-label="Abrir Menu" aria-expanded="false"><span class="menu-icon">☰</span><span class="menu-label">Menu</span></button>
+        </div>
+      </div>
+      <div class="logo"><a href="../" class="px-brand" aria-label="Descontos PT"><img src="/mascot.png" width="36" height="36" alt=""><span>Descontos<b>PT</b><i>.PT</i></span></a></div>
+      <div class="tag">As melhores ofertas da Amazon e AliExpress em Portugal 🔥</div>
+      <div class="header-collapsible" id="header-menu">
+        
+      <nav class="topnav">
+        <a href="../">🔥 Melhores Ofertas</a>
+        <a href="../categoria/">🗂️ Categorias</a>
+        <a href="../noticias/">📰 Notícias Tech</a>
+        <a href="../guias/">📚 Guias de Poupança</a>
+        <a href="../artigos/">🛡️ Segurança &amp; Golpes</a>
+        <a href="../recomendados/">🎁 Recomendados</a>
+        <a href="../subscreve/">📩 Newsletter</a>
+        <a href="../sobre/">ℹ️ Sobre Nós</a>
+        <a href="../como-funciona/">📈 Como Funciona</a>
+      </nav>
+      </div>
+    </header>
+
+    <div class="bread"><a href="../">← Todas as ofertas</a> · 👕 Moda</div>
+
+    <div class="product">
+      <div class="pimg">
+        <span class="disc disc-med">-48%</span>
+        <span class="store">Amazon</span>
+        <img src="https://m.media-amazon.com/images/I/71jlkDabLcL._SL500_.jpg" alt="Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha su">
+      </div>
+      <div class="pinfo">
+        <span class="cat">👕 Moda</span>
+        <h1>Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha subtil, interior ligeiramente felpado, corte ajustado, uso diário, casual e elegante</h1>
+        <div class="bigprices">
+          <span class="bignew">10,44€</span>
+          <span class="bigold">19,99€</span>
+        </div>
+        <span class="bigsave">Poupas 9,55€ (-48%)</span>
+        
+        
+        <a class="btn" href="https://www.amazon.es/dp/B0H398VYSN?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">🛒 Ver oferta na Amazon →</a>
+        <button class="sharebtn" data-t="Terecey T-shirt térmica para mulher, manga comprida, decote em V | Toque suave, decote em , calha subtil, interior ligeiramente felpado, corte ajustado, uso diário, casual e elegante" data-d="10,44€ (era 19,99€, -48%)" data-u="https://www.amazon.es/dp/B0H398VYSN?tag=descontoseopo-21" data-i="https://m.media-amazon.com/images/I/71jlkDabLcL._SL500_.jpg">🔗 Partilhar esta oferta</button>
+        <a class="cat-alert-cta" href="https://t.me/DescontosPT_pt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:9px 12px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.25);color:var(--accent2);font-size:12.5px;font-weight:700;text-decoration:none;text-align:center;max-width:380px;">🔔 Receber alertas de Moda no Telegram</a>
+        <span class="meta">Preço verificado quando publicámos a oferta — pode mudar a qualquer momento.</span>
+      </div>
+    </div>
+
+    <!-- AI Editorial Description (AdSense Compliance) -->
+    <div class="panel editorial-panel">
+      <div class="editorial-desc">
+        
+      <div class="review-body">
+        <div class="article-lead-box">
+          <h3 class="article-subtitle">📰 T-shirt térmica Terecey com toque suave e interior felpado</h3>
+          <p class="article-lead-p">Esta t-shirt da Terecey foi desenhada para oferecer calor extra sem abdicar do estilo, combinando um corte ajustado com um interior ligeiramente felpado. É uma peça versátil que funciona bem tanto para looks casuais como para momentos que pedem um toque mais elegante no dia a dia.</p>
+          <p class="article-body-p">Ao vesti-la, sentires logo o conforto do tecido de toque suave em contacto com a pele, graças ao revestimento interno que retém o calor corporal. O decote em V e a manga comprida garantem uma silhueta equilibrada, enquanto o corte ajustado evita que a peça fique volumosa ou desajeitada sob a roupa exterior.</p>
+          <p class="article-body-p">O destaque vai para o interior ligeiramente felpado, ideal para dias mais frios, e para a calha subtil que acrescenta um detalhe visual sem ser intrusivo. O design em manga comprida com decote em V é pensado para facilitar a combinação com casacos e blazers, mantendo a versatilidade da peça.</p>
+        </div>
+        
+        <div class="specs-box">
+          <p class="specs-title">📋 <strong>Ficha Técnica &amp; Especificações Detalhadas:</strong></p>
+          <div class="specs-table">
+            
+      <div class="spec-item">
+        <span class="spec-k">Marca</span>
+        <span class="spec-v">Terecey</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">Tipo</span>
+        <span class="spec-v">T-shirt Térmica</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">Decote</span>
+        <span class="spec-v">Em V</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">Manga</span>
+        <span class="spec-v">Comprida</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-k">Interior</span>
+        <span class="spec-v">Ligeiramente felpado</span>
+      </div>
+          </div>
+        </div>
+
+        <div class="review-section-title">👥 <strong>Perfil de Utilização Recomendado</strong></div>
+        <div class="profile-grid">
+          <div class="target-box">
+            <h4>🎯 Para Quem É Ideal</h4>
+            <p>É a escolha certa para quem procura uma base térmica confortável e discreta para o inverno, sem querer usar camadas de malha grossa.</p>
+          </div>
+          <div class="avoid-box">
+            <h4>⚠️ A Considerar / Menos Indicado</h4>
+            <p>Se necessitas de uma peça muito larga ou de um tecido extremadamente quente para climas gélidos, talvez devas procurar um suéter mais grosso ou uma segunda camada dedicada.</p>
+          </div>
+        </div>
+
+        <div class="review-section-title">⚖️ <strong>Balanço Crítico: Pontos Fortes vs. Cuidados</strong></div>
+        <div class="pros-cons-grid">
+          <div class="pros-box">
+            <h4>✅ Vantagens &amp; Destaques</h4>
+            <ul>
+              <li>Interior felpado que proporciona calor extra</li>
+              <li>Toque suave e confortável na pele</li>
+              <li>Corte ajustado que não engrossa o visual</li>
+            </ul>
+          </div>
+          <div class="cons-box">
+            <h4>⚠️ Aspetos a Notar</h4>
+            <ul>
+              <li>Corte justo pode limitar a liberdade de movimento</li>
+              <li>Estilo casual-elegante pode não servir para desporto intenso</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="verdict-box">
+          <h4>💡 Veredito Editorial Descontos PT: Vale a Pena Comprar?</h4>
+          <p>Por <strong>10,44€</strong> (desconto de 48% face aos 19,99€ anteriores). Vê acima se este é ou não o melhor preço que já vimos.</p>
+          <p style="margin-top:8px;font-size:13.5px;color:var(--text,#334155);">
+            Verificação automática: comparámos este preço com o que já registámos para o mesmo artigo na <strong>Amazon</strong>. Não testámos o produto.
+          </p>
+        </div>
+
+        <div class="guarantee-box">
+          🛡️ <strong>Os teus direitos:</strong> garantia legal de <strong>3 anos</strong> (DL 84/2021) e <strong>14 dias</strong> para devolver sem justificação (DL 24/2014). A Amazon pode dar prazos maiores — confirma na loja.
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>📈 Histórico de preço</h2>
+      <p class="histnote">⏳ Ainda poucas observações — o gráfico aparece quando o nosso robô voltar a ver este produto.</p>
+      
+    <div class="tiles">
+      <div class="tile"><span class="tlbl">Mínimo visto</span><span class="tval" style="color:var(--green)">10,44€</span></div>
+      <div class="tile"><span class="tlbl">Preço médio</span><span class="tval">10,44€</span></div>
+      <div class="tile"><span class="tlbl">Máximo visto</span><span class="tval">10,44€</span></div>
+      <div class="tile"><span class="tlbl">Observações</span><span class="tval">1× desde 02/01/2027</span></div>
+    </div>
+      <div class="verdict-wrap"><span class="verdict-lbl">🏷️ Veredicto Descontos PT</span><div class="verdict verdict-good">🟢 <strong>Desconto de 48%</strong> face ao preço de referência (19,99€). Ainda não temos histórico próprio deste produto — começamos a acompanhá-lo a partir de agora para confirmar se o desconto é real.</div></div>
+      <p class="disclaimer">Histórico próprio: registamos o preço cada vez que o nosso robô encontra este produto. Não é o histórico completo da loja.</p>
+    </div>
+
+    <div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin:0;">🛍️ Mais em Moda</h2></div>
+    <div class="grid"><div class="card"><a class="imglink" href="./o88oyy.html"><div class="imgwrap">
+    <span class="disc disc-med">-46%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/71aTE5NidPL._SL500_.jpg" alt="TACVASEN T-shirt Henley homem de algodão de manga comprida básica com aba de bot"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./o88oyy.html"><div class="title">TACVASEN T-shirt Henley homem de algodão de manga comprida básica com aba de botões corte regular camisa casual</div></a>
+    <div class="prices">
+      <span class="new">19,99€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">36,98€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 16,99€ (-46%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0FLPBJZRP?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1p8xdza.html"><div class="imgwrap">
+    <span class="disc disc-med">-47%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/61PTL6jzJ9L._SL500_.jpg" alt="PUMA Club Light Sapatilhas unissexo"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./1p8xdza.html"><div class="title">PUMA Club Light Sapatilhas unissexo</div></a>
+    <div class="prices">
+      <span class="new">29,00€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">54,99€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 25,99€ (-47%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0FTMP8QZL?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./reyzzd.html"><div class="imgwrap">
+    <span class="disc disc-hot">-77%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FVX62Q1K.01.LZZZZZZZ.jpg" alt="Tommy Hilfiger Calças chino para homem"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./reyzzd.html"><div class="title">Tommy Hilfiger Calças chino para homem</div></a>
+    <div class="prices">
+      <span class="new">23,06€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">101,55€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 78,49€ (-77%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0FVX62Q1K?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./1c534d6.html"><div class="imgwrap">
+    <span class="disc disc-med">-50%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://m.media-amazon.com/images/I/41q83Lxj3uL._SL500_.jpg" alt="Levi's T-shirt The Perfect Tee para mulher"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./1c534d6.html"><div class="title">Levi's T-shirt The Perfect Tee para mulher</div></a>
+    <div class="prices">
+      <span class="new">12,71€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">25,41€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 12,70€ (-50%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B07856TG1T?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./2vmzsn.html"><div class="imgwrap">
+    <span class="disc disc-med">-50%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0D8WPRDL2.01.LZZZZZZZ.jpg" alt="G-STAR Homem Morry Tapered Chino"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./2vmzsn.html"><div class="title">G-STAR Homem Morry Tapered Chino</div></a>
+    <div class="prices">
+      <span class="new">50,80€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">101,60€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 50,80€ (-50%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0D8WPRDL2?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./kdk65d.html"><div class="imgwrap">
+    <span class="disc disc-med">-50%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0D79DX1VJ.01.LZZZZZZZ.jpg" alt="Camper Peu Rambla vulcanizado 21897 Sapatilhas de mulher"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./kdk65d.html"><div class="title">Camper Peu Rambla vulcanizado 21897 Sapatilhas de mulher</div></a>
+    <div class="prices">
+      <span class="new">50,52€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">100,64€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 50,12€ (-50%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0D79DX1VJ?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./eq6uqk.html"><div class="imgwrap">
+    <span class="disc disc-hot">-63%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0FVX4LBLZ.01.LZZZZZZZ.jpg" alt="Tommy Hilfiger Packable Ivy Jacket Mw0mw40582 Outros casacos para homem (pack de"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./eq6uqk.html"><div class="title">Tommy Hilfiger Packable Ivy Jacket Mw0mw40582 Outros casacos para homem (pack de 1)</div></a>
+    <div class="prices">
+      <span class="new">74,88€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">203,21€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 128,33€ (-63%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0FVX4LBLZ?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div><div class="card"><a class="imglink" href="./iwe5yg.html"><div class="imgwrap">
+    <span class="disc disc-med">-45%</span>
+    <span class="store">Amazon</span>
+    <img loading="lazy" src="https://images-eu.ssl-images-amazon.com/images/P/B0G26XL8F7.01.LZZZZZZZ.jpg" alt="Reebok Forte Lounger Sapatilhas unissexo para adulto"></div></a>
+    <div class="body">
+    <a class="titlelink" href="./iwe5yg.html"><div class="title">Reebok Forte Lounger Sapatilhas unissexo para adulto</div></a>
+    <div class="prices">
+      <span class="new">36,19€</span>
+      <span class="old"><span class="old-lbl">Antes:</span> <span class="old-val">66,08€</span></span>
+    </div>
+    <div class="savings">💸 Poupas 29,89€ (-45%)</div>
+    <a class="btn" href="https://www.amazon.es/dp/B0G26XL8F7?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta →</a></div></div></div></div>
+
+    
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Sobre o Descontos PT</h4>
+          <p>Monitorizamos descontos, notícias tech e histórico de preços em Portugal. Registamos o preço de cada artigo sempre que o encontramos, para se perceber quando um desconto é real.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação Rápida</h4>
+          <ul>
+            <li><a href="../">🔥 Melhores Ofertas</a></li>
+            <li><a href="../promocoes/">🎯 Promoções por Nicho</a></li>
+            <li><a href="../amazon-portugal/">📦 Amazon em Portugal</a></li>
+            <li><a href="../categoria/">🗂️ Ofertas por Categoria</a></li>
+            <li><a href="../noticias/">📰 Notícias Tech</a></li>
+            <li><a href="../guias/">📚 Guias de Poupança</a></li>
+            <li><a href="../artigos/">🛡️ Segurança &amp; Golpes</a></li>
+            <li><a href="../recomendados/">🎁 Produtos Recomendados</a></li>
+            <li><a href="../como-funciona/">📈 Metodologia de Preços</a></li>
+            <li><a href="../sobre/">ℹ️ Sobre Nós</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Comunidade &amp; Redes</h4>
+          <ul>
+            <li><a href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">🟢 Canal no WhatsApp</a></li>
+            <li><a href="https://t.me/DescontosPT_pt" target="_blank" rel="noopener">📢 Canal no Telegram</a></li>
+            <li><a href="https://t.me/+P8kL0G8M5Xw4Zjdk" target="_blank" rel="noopener">💬 Grupo de Chat Telegram</a></li>
+            <li><a href="https://www.threads.net/@descontospontuais" target="_blank" rel="noopener">🧵 Seguir no Threads</a></li>
+            <li><a href="https://instagram.com/" target="_blank" rel="noopener">📸 Instagram</a></li>
+            
+            <li><a href="https://tipme.to/smmc_pro" target="_blank" rel="noopener">❤️ Apoiar o projeto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>📩 Newsletter</h4>
+          <p style="font-size:13px;margin-bottom:8px;">As melhores ofertas da semana, direto ao email. Sem spam.</p>
+          <form id="newsletter-form" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
+              style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
+            <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
+          <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto &amp; Legal</h4>
+          <ul>
+            <li><a href="../anunciar/">🤝 Anunciar / Parcerias para marcas</a></li>
+            <li><a href="mailto:contacto@descontospt.pt">✉️ contacto@descontospt.pt</a></li>
+            <li><a href="../privacy-policy/">🔒 Política de Privacidade</a></li>
+            <li><a href="../terms-of-service/">⚖️ Termos e Condições</a></li>
+            <li><a href="../cookies/">🍪 Política de Cookies</a></li>
+          </ul>
+          <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" aria-label="Livro de Reclamações Eletrónico" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border-radius:8px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;text-decoration:none;font-size:11.5px;font-weight:700;line-height:1.2;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#dc2626;color:#fff;font-size:10px;font-weight:900;">LR</span>
+            <span>Livro de Reclamações<br><span style="font-size:10px;font-weight:500;color:#475569;">livroreclamacoes.pt</span></span>
+          </a>
+          <p style="margin-top:10px;font-size:12px;color:var(--muted);">Agregador independente com links de afiliado (sem venda direta). Podemos receber uma comissão por compras qualificadas, sem custo extra para ti. Por proteção de dados, a identificação fiscal/legal completa do responsável é facultada mediante pedido para contacto@descontospt.pt ou em contexto de faturação/parcerias.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras. · <a href="#" data-dp-cookies>Gerir cookies</a></p>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            var statusEl = form.querySelector('.nl-status') || form.querySelector('#newsletter-msg') || document.getElementById('newsletter-msg');
+            var emailInput = form.querySelector('input[type="email"]') || document.getElementById('newsletter-email');
+            var nameInput = form.querySelector('input[name="nome"]');
+            var hpInput = form.querySelector('input[name="hp"]');
+
+            var email = emailInput ? emailInput.value.trim() : '';
+            var nome = nameInput ? nameInput.value.trim() : '';
+            var hp = hpInput ? hpInput.value.trim() : '';
+
+            if (!email) return;
+
+            if (statusEl) {
+              statusEl.style.display = 'block';
+              statusEl.style.color = 'var(--muted)';
+              statusEl.textContent = '⏳ A registar subscrição...';
+            }
+
+            fetch('https://go.descontospt.pt/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, nome: nome, hp: hp, source: 'descontospt-site' })
+            }).then(function(r){
+              return r.json().catch(function(){ return { ok: r.ok }; });
+            }).then(function(data){
+              if (data && data.ok) {
+                if (statusEl) {
+                  statusEl.style.color = '#10b981';
+                  statusEl.textContent = '✅ Subscrição confirmada com sucesso! A próxima edição chega à sexta-feira.';
+                }
+                form.reset();
+              } else {
+                throw new Error((data && data.error) || 'Falha ao subscrever');
+              }
+            }).catch(function(err){
+              if (statusEl) {
+                statusEl.style.color = '#ef4444';
+                statusEl.textContent = '❌ ' + (err.message || 'Erro ao processar. Tenta novamente.');
+              }
+            });
+          });
+        });
+      })();
+    </script>
+  </div>
+<script>
+  function toggleHeaderMenu(btn){
+    var b=btn||document.getElementById('menubtn');
+    var m=document.getElementById('header-menu');
+    if(!b||!m)return;
+    var open=m.classList.toggle('open');
+    b.classList.toggle('active',open);
+    b.setAttribute('aria-expanded',open?'true':'false');
+    var icon=b.querySelector('.menu-icon');
+    var lbl=b.querySelector('.menu-label');
+    if(icon)icon.textContent=open?'✕':'☰';
+    if(lbl)lbl.textContent=open?'Fechar':'Menu';
+  }
+  window.toggleHeaderMenu=toggleHeaderMenu;
+  var darkbtn=document.getElementById('darkbtn');
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
+  setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
+  if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};
+
+</script>
+<script>
+(function(){
+  function legenda(t,d,u){ return t + (d? '\n\n'+d : '') + '\n\n👉 ' + u; }
+  function menu(t,d,u,i){
+    var texto = legenda(t,d,u);
+    var enc = encodeURIComponent, encT = enc(texto), encU = enc(u), encTt = enc(t);
+    var ov = document.createElement('div'); ov.className='shovl';
+    ov.innerHTML =
+      '<div class="shbox" role="dialog">' +
+        '<h3>Partilhar</h3>' +
+        '<p class="shsub">'+t.replace(/</g,'&lt;')+'</p>' +
+        '<div class="shgrid">' +
+          '<a href="https://www.facebook.com/sharer/sharer.php?u='+encU+'&quote='+encT+'" target="_blank" rel="noopener">📘 Facebook</a>' +
+          '<a href="https://wa.me/?text='+enc(texto)+'" target="_blank" rel="noopener">💬 WhatsApp</a>' +
+          '<a href="https://t.me/share/url?url='+encU+'&text='+encTt+'" target="_blank" rel="noopener">📢 Telegram</a>' +
+          '<a href="https://twitter.com/intent/tweet?text='+encTt+'&url='+encU+'" target="_blank" rel="noopener">✖️ X / Twitter</a>' +
+          '<button type="button" data-copy="1">📋 Copiar legenda</button>' +
+          (i? '<a href="'+i+'" target="_blank" rel="noopener">🖼️ Abrir imagem</a>' : '') +
+        '</div>' +
+        '<p class="shhint">Para TikTok, YouTube ou Instagram: copia a legenda e guarda a imagem, depois publica na app. Estas não permitem pré-preencher o post por link.</p>' +
+        '<button class="shclose" type="button">Fechar</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
+    ov.querySelector('.shclose').onclick = function(){ ov.remove(); };
+    var cp = ov.querySelector('[data-copy]');
+    if(cp) cp.onclick = function(){
+      navigator.clipboard.writeText(texto).then(function(){ cp.textContent='✅ Copiado!'; }, function(){ cp.textContent='Copia manualmente'; });
+    };
+  }
+  // Delegação: apanha cliques em .sharebtn mesmo nos cartões criados dinamicamente.
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.sharebtn');
+    if(!b) return;
+    e.preventDefault();
+    var t=b.dataset.t, d=b.dataset.d||'', u=b.dataset.u, i=b.dataset.i||'';
+    if(navigator.share){
+      // url separado do texto para o link não aparecer duplicado no menu nativo.
+      navigator.share({ title: t, text: t + (d? '\n\n'+d : ''), url: u }).catch(function(){});
+    } else {
+      menu(t,d,u,i);
+    }
+  });
+})();
+</script>
+</body>
+</html>
