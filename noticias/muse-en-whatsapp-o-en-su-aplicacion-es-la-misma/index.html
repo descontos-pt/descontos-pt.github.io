@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script>
+<script>window.__dpGa='G-0RQ6J310VG';window.__dpGtm='GTM-5GN8283Q';window.__dpMaybeLoad();</script>
+<meta charset="UTF-8"/>
+<meta name="google-adsense-account" content="ca-pub-5696036221694738"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muse chega ao WhatsApp: a IA da Meta na nuvem, mas o que muda para ti em Portugal? | Descontos PT</title>
+<meta name="description" content="A Meta vai integrar o assistente virtual Muse ao WhatsApp, mas funciona a partir da nuvem; descobre o impacto no teu bolso e na tua privacidade."/>
+<meta name="robots" content="index, follow"/>
+<meta name="google-site-verification" content="-yT-AuIAjHED98mj0rGiJLF47AGgtcY5w-Jc3wNH540"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="manifest" href="/manifest.json"/>
+<meta name="theme-color" content="#ff6a00"/>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
+<link rel="canonical" href="https://descontospt.pt/noticias/muse-en-whatsapp-o-en-su-aplicacion-es-la-misma/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:locale" content="pt_PT"/>
+<meta property="og:title" content="Muse chega ao WhatsApp: a IA da Meta na nuvem, mas o que muda para ti em Portugal?"/>
+<meta property="og:description" content="A Meta vai integrar o assistente virtual Muse ao WhatsApp, mas funciona a partir da nuvem; descobre o impacto no teu bolso e na tua privacidade."/>
+<meta property="og:url" content="https://descontospt.pt/noticias/muse-en-whatsapp-o-en-su-aplicacion-es-la-misma/"/>
+<script>
+(function(){
+if(window.__dpc)return;window.__dpc=1;
+var K='descontos_cookie_consent',v=null;try{v=localStorage.getItem(K);}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+var carregado=false;
+function conceder(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+function js(u){var e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e);}
+function carregar(){
+  if(carregado||!(window.__dpGa||window.__dpGtm))return;carregado=true;
+  if(window.__dpGa){gtag('js',new Date());gtag('config',window.__dpGa);js('https://www.googletagmanager.com/gtag/js?id='+window.__dpGa);}
+  if(window.__dpGtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+window.__dpGtm);}
+}
+if(v==='all')conceder();
+window.__dpMaybeLoad=function(){if(v==='all')carregar();};
+function escolher(ok){
+  var antes=v;v=ok?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+  var b=document.getElementById('dp-ck');if(b)b.remove();
+  if(ok){conceder();carregar();}
+  else if(antes==='all'){location.reload();}
+}
+function aviso(){
+  if(document.getElementById('dp-ck'))return;
+  var st=document.createElement('style');
+  st.textContent='#dp-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;z-index:10000;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}html.dark #dp-ck{background:#1e293b;color:#e2e8f0;border-color:rgba(255,255,255,.12)}#dp-ck p{margin:0 0 12px}#dp-ck a{color:inherit;font-weight:700}#dp-ck .dp-b{display:flex;gap:10px;flex-wrap:wrap}#dp-ck button{flex:1;min-width:130px;min-height:44px;border-radius:10px;font:700 14px system-ui,sans-serif;cursor:pointer;border:2px solid #ea580c;background:#ea580c;color:#fff}#dp-ck button.dp-n{background:transparent;color:inherit}#dp-ck button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.id='dp-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p>🍪 Usamos cookies de <strong>estatística</strong> (Google Analytics) e de <strong>publicidade</strong> (Google AdSense) só se aceitares. Se recusares, o site funciona igual e os anúncios deixam de ser personalizados. Podes mudar de ideias em "Gerir cookies", no fundo da página. <a href="/privacy-policy/">Política de Privacidade</a></p><div class="dp-b"><button type="button" class="dp-n">Recusar</button><button type="button" class="dp-s">Aceitar</button></div>';
+  document.body.appendChild(d);
+  d.querySelector('.dp-s').onclick=function(){escolher(true);};
+  d.querySelector('.dp-n').onclick=function(){escolher(false);};
+}
+// Mensagem RGPD da Google (AdSense, certificada IAB TCF), publicada a 2-jan-2027: quando está
+// presente é ela que decide; o nosso aviso só aparece se ela não carregar (ex.: bloqueador).
+var tcf=false;
+function ouvirTcf(){
+  if(tcf||typeof window.__tcfapi!=='function')return tcf;tcf=true;
+  window.__tcfapi('addEventListener',2,function(t,ok){
+    if(!ok||!t||(t.eventStatus!=='tcloaded'&&t.eventStatus!=='useractioncomplete'))return;
+    var b=document.getElementById('dp-ck');if(b)b.remove();
+    if(t.gdprApplies===false){conceder();carregar();return;}
+    var sim=!!(t.purpose&&t.purpose.consents&&t.purpose.consents[1]);
+    var antes=v;v=sim?'all':'essential';try{localStorage.setItem(K,v);}catch(e){}
+    if(sim){conceder();carregar();}else if(antes==='all'&&carregado){location.reload();}
+  });
+  return true;
+}
+function gerir(){
+  if(ouvirTcf()&&window.googlefc&&window.googlefc.showRevocationMessage){window.googlefc.showRevocationMessage();return;}
+  aviso();
+}
+window.__dpAbrirCookies=gerir;
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-dp-cookies]');if(t){e.preventDefault();gerir();}});
+function saltar(){if(document.querySelector('.skip-link'))return;var a=document.createElement('a');a.className='skip-link';a.href='#conteudo';a.textContent='Saltar para o conteúdo';a.onclick=function(e){var m=document.getElementById('conteudo')||document.querySelector('main')||document.querySelector('h1');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView();}};document.body.insertBefore(a,document.body.firstChild);}
+function pronto(){
+  window.__dpMaybeLoad();saltar();
+  var n=0,i=setInterval(function(){n++;if(ouvirTcf()){clearInterval(i);return;}if(n>=16){clearInterval(i);if(!v)aviso();}},250);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pronto);else pronto();
+})();
+</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5696036221694738"
+     crossorigin="anonymous"></script>
+<link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/c.css?v=aaf049a68c">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-topbar">
+        <a class="wa-channel-pill" href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">🟢 Canal WhatsApp</a>
+        <div class="header-actions">
+          <button class="darkbtn" id="darkbtn" title="Modo claro/escuro">🌙</button>
+          <button class="menubtn" id="menubtn" onclick="toggleHeaderMenu(this)" aria-label="Abrir Menu" aria-expanded="false"><span class="menu-icon">☰</span><span class="menu-label">Menu</span></button>
+        </div>
+      </div>
+      <div class="logo"><a href="../../" class="px-brand" aria-label="Descontos PT"><img src="/mascot.png" width="36" height="36" alt=""><span>Descontos<b>PT</b><i>.PT</i></span></a></div>
+      <div class="tag">As melhores ofertas da Amazon e AliExpress em Portugal 🔥</div>
+      <div class="header-collapsible" id="header-menu">
+        
+      <nav class="topnav">
+        <a href="../../">🔥 Melhores Ofertas</a>
+        <a href="../../categoria/">🗂️ Categorias</a>
+        <a href="../../noticias/">📰 Notícias Tech</a>
+        <a href="../../guias/">📚 Guias de Poupança</a>
+        <a href="../../artigos/">🛡️ Segurança &amp; Golpes</a>
+        <a href="../../recomendados/">🎁 Recomendados</a>
+        <a href="../../subscreve/">📩 Newsletter</a>
+        <a href="../../sobre/">ℹ️ Sobre Nós</a>
+        <a href="../../como-funciona/">📈 Como Funciona</a>
+      </nav>
+      </div>
+    </header>
+
+    
+    <style>
+  .nr-live{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;padding:14px 18px;margin:6px 0 22px;box-shadow:var(--shadow,0 4px 14px rgba(0,0,0,.05));}
+  .nr-live-dot{width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:nrPulse 1.6s infinite;flex:none;}
+  @keyframes nrPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+  @media (prefers-reduced-motion:reduce){.nr-live-dot{animation:none}}
+  .nr-live-txt{flex:1;min-width:220px;}
+  .nr-live-k{display:block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#dc2626;text-transform:uppercase;}
+  .nr-live-t{display:block;font-weight:700;color:var(--text,#0f172a);text-decoration:none;line-height:1.35;margin-top:2px;}
+  .nr-live-t:hover{text-decoration:underline;}
+  .nr-live-btn{background:var(--accent,#ff5500);color:#fff!important;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:10px;text-decoration:none;white-space:nowrap;}
+  .nr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px;}
+  .nr-head h2{font-size:clamp(22px,3.2vw,32px);line-height:1.15;margin:0;text-wrap:balance;color:var(--text,#0f172a);}
+  .nr-head p{margin:6px 0 0;color:var(--muted,#64748b);font-size:14.5px;max-width:58ch;}
+  .nr-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .nr-chip{border:1px solid var(--line,#e2e8f0);background:var(--card,#fff);color:var(--text,#334155);font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:999px;cursor:pointer;letter-spacing:.02em;}
+  .nr-chip.active,.nr-chip:hover{background:#0f172a;color:#fff;border-color:#0f172a;}
+  .nr-chip:focus-visible{outline:2px solid var(--accent,#ff5500);outline-offset:2px;}
+  .nr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+  .nr-card{display:flex;flex-direction:column;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text,#0f172a);transition:transform .15s ease,box-shadow .15s ease;}
+  .nr-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,42,.10);}
+  .nr-card:focus-visible{outline:2px solid var(--accent,#ff5500);outline-offset:2px;}
+  .nr-card-img{aspect-ratio:16/9;background:#f1f5f9;overflow:hidden;}
+  .nr-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .nr-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .nr-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .nr-tag{font-size:10.5px;font-weight:900;letter-spacing:.07em;padding:3px 9px;border-radius:7px;border:1px solid;}
+  .nr-time{font-size:12px;color:var(--muted,#64748b);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .nr-time::before{content:"🕒 ";}
+  .nr-card-title{font-size:16px;line-height:1.3;margin:0;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .nr-card-desc{font-size:13.5px;line-height:1.5;color:var(--muted,#64748b);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .nr-card-foot{margin-top:auto;font-size:12px;color:var(--muted,#94a3b8);padding-top:6px;}
+  @media(min-width:900px){.nr-card--feat{grid-column:span 2;flex-direction:row;}.nr-card--feat .nr-card-img{aspect-ratio:auto;flex:1.15;min-height:240px;}.nr-card--feat .nr-card-body{flex:1;padding:22px;}.nr-card--feat .nr-card-title{font-size:21px;}.nr-card--feat .nr-card-desc{-webkit-line-clamp:7;font-size:14.5px;}}
+  .nr-article{max-width:760px;margin:0 auto;}
+  .nr-crumb{font-size:13.5px;color:var(--muted,#64748b);margin:4px 0 16px;}
+  .nr-crumb a{color:inherit;text-decoration:none;}
+  .nr-crumb a:hover{text-decoration:underline;}
+  .nr-figure{margin:0 0 20px;border-radius:16px;overflow:hidden;border:1px solid var(--line,#e2e8f0);box-shadow:0 10px 28px rgba(15,23,42,.10);}
+  .nr-figure img{width:100%;max-height:420px;object-fit:cover;display:block;}
+  .nr-figure figcaption{background:#0f172a;color:#e2e8f0;font-size:12px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;}
+  .nr-article h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:12px 0 10px;text-wrap:balance;}
+  .nr-meta{color:var(--muted,#64748b);font-size:14px;margin-bottom:22px;}
+  .nr-meta a{color:inherit;}
+  .nr-article p,.nr-article li{font-size:17px;line-height:1.75;}
+  .nr-article .article-hero,.nr-article .article-hero-img{display:none;} /* o cabeçalho novo já mostra a imagem e a fonte */
+  .nr-related{margin-top:40px;border-top:1px solid var(--line,#e2e8f0);padding-top:24px;}
+</style>
+    <article class="article nr-article">
+      <nav class="nr-crumb" aria-label="Caminho"><a href="../../">Início</a> › <a href="../">Notícias</a></nav>
+      
+      <figure class="nr-figure">
+        <img src="/img/news/muse-en-whatsapp-o-en-su-aplicacion-es-la-misma.jpg" alt="Muse chega ao WhatsApp: a IA da Meta na nuvem, mas o que muda para ti em Portugal?">
+        <figcaption><span>Imagem: Xataka</span><span>Radar Descontos PT</span></figcaption>
+      </figure>
+      <span class="nr-tag" style="color:#0369a1;background:#e0f2fe;border-color:#0369a133">TECNOLOGIA</span>
+      <h1>Muse chega ao WhatsApp: a IA da Meta na nuvem, mas o que muda para ti em Portugal?</h1>
+      <div class="nr-meta"><time class="nr-time" data-ts="1798909228506" data-exact="1" datetime="2027-01-02T17:00:28.506Z">2 de janeiro de 2027</time> · 5 min de leitura · Redação Descontos PT · Fonte: <a href="https://www.xataka.com/robotica-e-ia/muse-whatsapp-su-aplicacion-ia-no-da-donde-uses" target="_blank" rel="noopener nofollow">Xataka</a></div>
+      <figure class="article-hero"><img class="article-hero-img" src="/img/news/muse-en-whatsapp-o-en-su-aplicacion-es-la-misma.jpg" alt="Muse chega ao WhatsApp: a IA da Meta na nuvem, mas o que muda para ti em Portugal?"><figcaption class="img-credit">Imagem: Xataka</figcaption></figure>
+<p>A Meta anunciou que o seu agente de inteligência artificial, chamado Muse, vai ser integrado ao WhatsApp e à própria aplicação da Meta. Embora o assistente pareça estar “dentro” da aplicação, o seu cérebro está alojado num servidor remoto na nuvem da empresa. Esta estratégia tem como objetivo levar a tecnologia a milhares de milhões de utilizadores, mas levanta questões sobre a experiência real, a privacidade e, sobretudo, o custo‑benefício para quem compra tecnologia em Portugal.</p>
+
+<h2>O que precisas de saber</h2>
+<ul>
+  <li>O Muse não está instalado no teu telemóvel; funciona a partir de um computador virtual na nuvem da Meta.</li>
+  <li>O assistente pode ser acedido tanto através do WhatsApp como da aplicação própria da Meta.</li>
+  <li>A Meta pretende disponibilizar a IA a todos os utilizadores da plataforma, sem custos adicionais de subscrição.</li>
+  <li>Os dados das conversas são processados nos servidores da Meta, o que implica implicações de privacidade segundo a legislação da UE.</li>
+  <li>O desempenho depende da qualidade da ligação à internet e da carga dos servidores da Meta.</li>
+</ul>
+
+<h2>Análise: prós, contras e alternativas no mercado português</h2>
+<p>Ao considerar o Muse como potencial ferramenta diária, é importante ponderar os aspetos positivos e negativos, bem como comparar com outras opções disponíveis em Portugal.</p>
+
+<h3>Prós</h3>
+<ul>
+  <li><strong>Integração nativa no WhatsApp:</strong> como a maioria dos portugueses usa o WhatsApp para comunicação pessoal e profissional, ter a IA ao alcance de um clique pode simplificar tarefas como redação de mensagens, lembretes ou traduções.</li>
+  <li><strong>Acesso gratuito:</strong> a Meta não pretende cobrar subscrições, o que pode ser atraente para quem procura funcionalidades avançadas sem custos adicionais.</li>
+  <li><strong>Atualizações automáticas:</strong> por estar na nuvem, a IA recebe melhorias de forma contínua, sem necessidade de instalar novas versões.</li>
+</ul>
+
+<h3>Contras</h3>
+<ul>
+  <li><strong>Dependência de conexão à internet:</strong> o Muse só funciona enquanto houver ligação estável; em áreas rurais de Portugal, onde a cobertura pode ser intermitente, a experiência pode ser limitada.</li>
+  <li><strong>Privacidade dos dados:</strong> as conversas são enviadas para os servidores da Meta para processamento, o que pode gerar preocupações à luz do RGPD e das recentes investigações sobre o uso de dados por grandes plataformas.</li>
+  <li><strong>Desempenho variável:</strong> a latência pode ser maior do que a de assistentes locais, sobretudo nos períodos de pico de tráfego nos data‑centres da Meta.</li>
+</ul>
+
+<h3>Alternativas disponíveis em Portugal</h3>
+<p>Se preferires soluções com maior controlo de dados ou com funcionamento offline, tens algumas opções:</p>
+<ul>
+  <li><strong>Google Assistant:</strong> integrado em dispositivos Android e disponível em iOS; funciona em parte offline e tem políticas de privacidade distintas.</li>
+  <li><strong>Apple Siri:</strong> para utilizadores de iPhone, oferece respostas rápidas e integração profunda com o ecossistema da Apple.</li>
+  <li><strong>ChatGPT (OpenAI):</strong> acessível via web ou aplicações de terceiros; oferece um modelo de linguagem avançado, embora também dependa de servidores externos.</li>
+  <li><strong>Assistentes locais:</strong> alguns smartphones de gama média/alta (por exemplo, Samsung Galaxy S23, Xiaomi 13) incluem IA própria que pode operar sem enviar tudo para a nuvem.</li>
+</ul>
+
+<h3>Contexto de consumo em Portugal</h3>
+<p>No mercado português, a maioria dos consumidores adquire dispositivos através de lojas online com entrega em Portugal ou em Espanha (Amazon.es, AliExpress Choice). Estas plataformas oferecem portes gratuitos a partir de um determinado valor e garantem a cobertura de garantia legal de três anos, obrigatória na UE. Ao escolher um telemóvel ou tablet para usar o Muse, verifica‑se que os preços variam conforme a marca, mas que os modelos de gama média‑alta costumam ter processadores capazes de lidar com aplicações de IA de forma fluida.</p>
+
+<h2>Vale a pena?</h2>
+<p>Se já utilizas o WhatsApp como principal ferramenta de comunicação e procuras um assistente que te ajude a escrever mensagens, organizar ideias ou traduzir rapidamente, o Muse pode ser uma adição útil, sobretudo porque não tem custo adicional. Contudo, se a tua prioridade é a privacidade ou se dependes de uma conexão constante e rápida, talvez valha a pena considerar alternativas que ofereçam maior controlo de dados ou funcionamento offline.</p>
+
+<h2>Conclusão e conselho de compra</h2>
+<p>Para quem pretende experimentar o Muse, a recomendação é começar por testar a funcionalidade no teu telemóvel atual, sem fazer qualquer investimento extra. Se a experiência for satisfatória, garante que o teu dispositivo tem uma boa ligação à internet (preferencialmente 4G/5G ou Wi‑Fi de alta velocidade). Caso te preocupes com a privacidade, avalia a possibilidade de usar um smartphone que permita desativar a partilha de dados com a Meta ou opta por um assistente alternativo que ofereça opções de processamento local.</p>
+<p>Em resumo, o Muse chega ao WhatsApp como mais um recurso gratuito da Meta, mas a sua utilidade real dependerá da tua situação de conexão e das tuas exigências de privacidade. Experimenta, compara com as alternativas e decide se vale a pena integrar esta IA ao teu dia a dia.</p>
+<p class="news-source"><strong>Fonte:</strong> <a href="https://www.xataka.com/robotica-e-ia/muse-whatsapp-su-aplicacion-ia-no-da-donde-uses" target="_blank" rel="noopener nofollow">Xataka</a> · <strong>Imagem:</strong> Xataka (via feed RSS). Este artigo é uma reescrita própria em pt-PT com contexto para o mercado português.</p>
+      
+  <div class="recomenda-box">
+    <div class="recomenda-tag">🏷️ Descontos PT Recomenda</div>
+    <div class="recomenda-inner">
+      <a class="recomenda-img" href="../../d/B0HW1272L7.html"><img loading="lazy" src="https://m.media-amazon.com/images/I/61S-E2ufiuL._SL500_.jpg" alt="Donerton Auriculares sem fios, Bluetooth 5.4, com cancelamento de ruído, estéreo"></a>
+      <div class="recomenda-info">
+        <a class="recomenda-title" href="../../d/B0HW1272L7.html">Donerton Auriculares sem fios, Bluetooth 5.4, com cancelamento de ruído, estéreo de 45 h, auriculares sem fios, Bluetooth, ecrã LED/IP7, impermeável, carregamento rápido tipo C</a>
+        <div class="recomenda-prices"><span class="recomenda-new">24,13€</span><span class="recomenda-old">91,48€</span><span class="recomenda-disc">-74%</span></div>
+        <a class="recomenda-btn" href="https://www.amazon.es/dp/B0HW1272L7?tag=descontoseopo-21" target="_blank" rel="noopener sponsored">Ver oferta na loja →</a>
+      </div>
+    </div>
+  </div>
+
+      <div class="nr-related">
+        <div class="sectionh">📰 Mais notícias do radar</div>
+        <div class="nr-grid" style="margin-top:16px;">
+          
+    <a class="nr-card" href="../digi-comeca-2027-a-resolver-finalmente-a-maior/" data-category="📱 Gadgets &amp; Mobile">
+      <div class="nr-card-img"><img loading="lazy" src="/img/news/digi-comeca-2027-a-resolver-finalmente-a-maior.jpg" alt="DIGI lança antenas Ericsson AIR 3284 e promete acabar com a espera nos vídeos em 2027"></div>
+      <div class="nr-card-body">
+        <div class="nr-card-top">
+          <span class="nr-tag" style="color:#1d4ed8;background:#dbeafe;border-color:#1d4ed833">GADGETS</span>
+          <time class="nr-time" data-ts="1798909226470" data-exact="1" datetime="2027-01-02T17:00:26.470Z">2 de janeiro de 2027</time>
+        </div>
+        <h3 class="nr-card-title">DIGI lança antenas Ericsson AIR 3284 e promete acabar com a espera nos vídeos em 2027</h3>
+        <p class="nr-card-desc">A operadora substitui a rede por equipamentos mais modernos, melhorando a velocidade e a estabilidade para quem compra tecnologia em Portugal.</p>
+        <div class="nr-card-foot">Fonte: 4gnews · 5 min de leitura</div>
+      </div>
+    </a>
+    <a class="nr-card" href="../gabriel-bernal-dueno-de-siete-camiones/" data-category="🚀 Tecnologia &amp; Inovação">
+      <div class="nr-card-img"><img loading="lazy" src="/img/news/gabriel-bernal-dueno-de-siete-camiones.jpg" alt="Gabriel Bernal transforma 1.000 placas solares num “poço de petróleo” para a sua frota de camiões elétricos"></div>
+      <div class="nr-card-body">
+        <div class="nr-card-top">
+          <span class="nr-tag" style="color:#0369a1;background:#e0f2fe;border-color:#0369a133">TECNOLOGIA</span>
+          <time class="nr-time" data-ts="1798895612527" data-exact="1" datetime="2027-01-02T13:13:32.527Z">2 de janeiro de 2027</time>
+        </div>
+        <h3 class="nr-card-title">Gabriel Bernal transforma 1.000 placas solares num “poço de petróleo” para a sua frota de camiões elétricos</h3>
+        <p class="nr-card-desc">Empresário mexicano investe um milhão de euros em energia solar para abastecer sete camiões elétricos, mostrando um modelo de autonomia e economia que pode inspirar compradores em Portugal.</p>
+        <div class="nr-card-foot">Fonte: Xataka · 5 min de leitura</div>
+      </div>
+    </a>
+    <a class="nr-card" href="../netflix-termina-2026-com-novo-fenomeno-12-7/" data-category="📱 Gadgets &amp; Mobile">
+      <div class="nr-card-img"><img loading="lazy" src="/img/news/netflix-termina-2026-com-novo-fenomeno-12-7.jpg" alt="Emily in Paris bate recorde de visualizações na última semana de 2026 e impulsiona o consumo de streaming em Portugal"></div>
+      <div class="nr-card-body">
+        <div class="nr-card-top">
+          <span class="nr-tag" style="color:#1d4ed8;background:#dbeafe;border-color:#1d4ed833">GADGETS</span>
+          <time class="nr-time" data-ts="1798895610091" data-exact="1" datetime="2027-01-02T13:13:30.091Z">2 de janeiro de 2027</time>
+        </div>
+        <h3 class="nr-card-title">Emily in Paris bate recorde de visualizações na última semana de 2026 e impulsiona o consumo de streaming em Portugal</h3>
+        <p class="nr-card-desc">A sexta e última temporada de “Emily in Paris” liderou a Netflix com 12,7 milhões de visualizações em três dias, sinalizando oportunidades de compra de dispositivos de streaming e internet mais rápidos.</p>
+        <div class="nr-card-foot">Fonte: 4gnews · 5 min de leitura</div>
+      </div>
+    </a>
+        </div>
+      </div>
+    </article>
+    <script>
+(function(){
+  var now=Date.now(), d0=new Date(); d0.setHours(0,0,0,0);
+  var hoje=d0.getTime(), ontem=hoje-864e5;
+  var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  function hm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  document.querySelectorAll('.nr-time[data-ts]').forEach(function(el){
+    var ts=+el.getAttribute('data-ts'), exact=el.getAttribute('data-exact')==='1';
+    if(!ts) return; var d=new Date(ts), diff=now-ts, t;
+    if(exact && diff>=0 && diff<36e5) t='Há '+Math.max(1,Math.round(diff/6e4))+' min';
+    else if(ts>=hoje) t=exact?'Hoje, '+hm(d):'Hoje';
+    else if(ts>=ontem) t=exact?'Ontem, '+hm(d):'Ontem';
+    else if(diff<7*864e5) t='Há '+Math.max(2,Math.floor((hoje-ts)/864e5)+1)+' dias';
+    else t=d.getDate()+' '+meses[d.getMonth()]+' '+d.getFullYear();
+    el.textContent=t; el.title=d.toLocaleString('pt-PT');
+  });
+})();
+</script>
+
+    
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Sobre o Descontos PT</h4>
+          <p>Monitorizamos descontos, notícias tech e histórico de preços em Portugal. Registamos o preço de cada artigo sempre que o encontramos, para se perceber quando um desconto é real.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação Rápida</h4>
+          <ul>
+            <li><a href="../../">🔥 Melhores Ofertas</a></li>
+            <li><a href="../../promocoes/">🎯 Promoções por Nicho</a></li>
+            <li><a href="../../amazon-portugal/">📦 Amazon em Portugal</a></li>
+            <li><a href="../../categoria/">🗂️ Ofertas por Categoria</a></li>
+            <li><a href="../../noticias/">📰 Notícias Tech</a></li>
+            <li><a href="../../guias/">📚 Guias de Poupança</a></li>
+            <li><a href="../../artigos/">🛡️ Segurança &amp; Golpes</a></li>
+            <li><a href="../../recomendados/">🎁 Produtos Recomendados</a></li>
+            <li><a href="../../como-funciona/">📈 Metodologia de Preços</a></li>
+            <li><a href="../../sobre/">ℹ️ Sobre Nós</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Comunidade &amp; Redes</h4>
+          <ul>
+            <li><a href="https://whatsapp.com/channel/0029VbDZcRs545v4sFUTKh1h" target="_blank" rel="noopener">🟢 Canal no WhatsApp</a></li>
+            <li><a href="https://t.me/DescontosPT_pt" target="_blank" rel="noopener">📢 Canal no Telegram</a></li>
+            <li><a href="https://t.me/+P8kL0G8M5Xw4Zjdk" target="_blank" rel="noopener">💬 Grupo de Chat Telegram</a></li>
+            <li><a href="https://www.threads.net/@descontospontuais" target="_blank" rel="noopener">🧵 Seguir no Threads</a></li>
+            <li><a href="https://instagram.com/" target="_blank" rel="noopener">📸 Instagram</a></li>
+            
+            <li><a href="https://tipme.to/smmc_pro" target="_blank" rel="noopener">❤️ Apoiar o projeto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>📩 Newsletter</h4>
+          <p style="font-size:13px;margin-bottom:8px;">As melhores ofertas da semana, direto ao email. Sem spam.</p>
+          <form id="newsletter-form" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="email" id="newsletter-email" required placeholder="o-teu-email@exemplo.com"
+              style="flex:1;min-width:140px;padding:8px 10px;border-radius:6px;border:1px solid var(--border,#444);background:var(--bg-alt,#1a1a1a);color:inherit;font-size:13px;">
+            <button type="submit" style="padding:8px 14px;border-radius:6px;border:none;background:var(--accent,#ff5722);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">Subscrever</button>
+          <p class="nl-legal">Emails com ofertas (no máximo 1 por semana), para maiores de 16 anos. Cancelas quando quiseres, no fim de cada email. <a href="/privacy-policy/">Privacidade</a></p></form>
+          <p id="newsletter-msg" style="font-size:12px;margin-top:6px;"></p>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto &amp; Legal</h4>
+          <ul>
+            <li><a href="../../anunciar/">🤝 Anunciar / Parcerias para marcas</a></li>
+            <li><a href="mailto:contacto@descontospt.pt">✉️ contacto@descontospt.pt</a></li>
+            <li><a href="../../privacy-policy/">🔒 Política de Privacidade</a></li>
+            <li><a href="../../terms-of-service/">⚖️ Termos e Condições</a></li>
+            <li><a href="../../cookies/">🍪 Política de Cookies</a></li>
+          </ul>
+          <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" aria-label="Livro de Reclamações Eletrónico" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border-radius:8px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;text-decoration:none;font-size:11.5px;font-weight:700;line-height:1.2;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#dc2626;color:#fff;font-size:10px;font-weight:900;">LR</span>
+            <span>Livro de Reclamações<br><span style="font-size:10px;font-weight:500;color:#475569;">livroreclamacoes.pt</span></span>
+          </a>
+          <p style="margin-top:10px;font-size:12px;color:var(--muted);">Agregador independente com links de afiliado (sem venda direta). Podemos receber uma comissão por compras qualificadas, sem custo extra para ti. Por proteção de dados, a identificação fiscal/legal completa do responsável é facultada mediante pedido para contacto@descontospt.pt ou em contexto de faturação/parcerias.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Descontos PT · Todos os direitos reservados · Os preços e promoções apresentados podem sofrer alterações pelas lojas parceiras. · <a href="#" data-dp-cookies>Gerir cookies</a></p>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        document.querySelectorAll('.newsletter-ajax-form, #newsletter-form').forEach(function(form){
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            var statusEl = form.querySelector('.nl-status') || form.querySelector('#newsletter-msg') || document.getElementById('newsletter-msg');
+            var emailInput = form.querySelector('input[type="email"]') || document.getElementById('newsletter-email');
+            var nameInput = form.querySelector('input[name="nome"]');
+            var hpInput = form.querySelector('input[name="hp"]');
+
+            var email = emailInput ? emailInput.value.trim() : '';
+            var nome = nameInput ? nameInput.value.trim() : '';
+            var hp = hpInput ? hpInput.value.trim() : '';
+
+            if (!email) return;
+
+            if (statusEl) {
+              statusEl.style.display = 'block';
+              statusEl.style.color = 'var(--muted)';
+              statusEl.textContent = '⏳ A registar subscrição...';
+            }
+
+            fetch('https://go.descontospt.pt/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, nome: nome, hp: hp, source: 'descontospt-site' })
+            }).then(function(r){
+              return r.json().catch(function(){ return { ok: r.ok }; });
+            }).then(function(data){
+              if (data && data.ok) {
+                if (statusEl) {
+                  statusEl.style.color = '#10b981';
+                  statusEl.textContent = '✅ Subscrição confirmada com sucesso! A próxima edição chega à sexta-feira.';
+                }
+                form.reset();
+              } else {
+                throw new Error((data && data.error) || 'Falha ao subscrever');
+              }
+            }).catch(function(err){
+              if (statusEl) {
+                statusEl.style.color = '#ef4444';
+                statusEl.textContent = '❌ ' + (err.message || 'Erro ao processar. Tenta novamente.');
+              }
+            });
+          });
+        });
+      })();
+    </script>
+  </div>
+<script>
+  function toggleHeaderMenu(btn){
+    var b=btn||document.getElementById('menubtn');
+    var m=document.getElementById('header-menu');
+    if(!b||!m)return;
+    var open=m.classList.toggle('open');
+    b.classList.toggle('active',open);
+    b.setAttribute('aria-expanded',open?'true':'false');
+    var icon=b.querySelector('.menu-icon');
+    var lbl=b.querySelector('.menu-label');
+    if(icon)icon.textContent=open?'✕':'☰';
+    if(lbl)lbl.textContent=open?'Fechar':'Menu';
+  }
+  window.toggleHeaderMenu=toggleHeaderMenu;
+  var darkbtn=document.getElementById('darkbtn');
+  function setDark(on){var R=document.documentElement;R.classList.add('dp-sem-transicoes');R.classList.toggle('dark',on);requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('dp-sem-transicoes');});});darkbtn.textContent=on?'☀️':'🌙';try{localStorage.setItem('dark',on?'1':'0');}catch(e){}}
+  var pref=null;try{pref=localStorage.getItem('dark');}catch(e){}
+  setDark(pref!==null?pref==='1':matchMedia('(prefers-color-scheme: dark)').matches);
+  if(darkbtn)darkbtn.onclick=function(){setDark(!document.documentElement.classList.contains('dark'));};
+</script>
+</body>
+</html>
